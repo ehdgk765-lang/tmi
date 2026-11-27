@@ -2705,11 +2705,11 @@ const App = {
             </select>
           </div>
           <div class="flex gap-1 mt-1">
-            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="06:00" data-end="08:00">06~08</button>
-            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="08:00" data-end="10:00">08~10</button>
-            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="18:00" data-end="20:00">18~20</button>
-            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="18:00" data-end="21:00">18~21</button>
+            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="09:00" data-end="12:00">09~12</button>
+            <!--<button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="08:00" data-end="10:00">08~10</button>-->
+            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="19:00" data-end="22:00">19~22</button>
             <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="20:00" data-end="22:00">20~22</button>
+            <!--<button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="18:00" data-end="21:00">18~21</button>-->
           </div>
           <p id="time-info" class="text-[11px] text-gray-500 mt-0.5"></p>
         </div>
@@ -3025,7 +3025,8 @@ const App = {
     const renderSchRestView = () => {
       const s = getSchSettings();
       const allPlrs = [...s.selectedMales, ...s.selectedFemales];
-      const slots = Schedule.calculateTimeSlots(s.startTime, s.endTime, s.warmupMin, 25);
+      const breakSchedule = Schedule.getBreakSchedule(s.startTime, s.endTime);
+      const slots = Schedule.calculateTimeSlots(s.startTime, s.endTime, s.warmupMin, 25, breakSchedule);
       const playersPerCourt = s.isSingles ? 2 : 4;
       const restPerSlot = Math.max(0, allPlrs.length - (s.courts * playersPerCourt));
 
@@ -3191,7 +3192,8 @@ const App = {
       const isTeamMode = container.querySelector('#sch-team-mode')?.checked || false;
       const guests = Array.from(container.querySelectorAll('.guest-item input:checked')).map(cb => cb.value);
       const restPlanToUse = Object.keys(schRestPlan).length > 0 ? schRestPlan : null;
-      const timeSlots = Schedule.generate(s.selectedMales, s.selectedFemales, s.courts, s.startTime, s.endTime, s.allowMixed, s.isSingles, null, null, typeDistribution, s.warmupMin, 25, restPlanToUse);
+      const breakSchedule = Schedule.getBreakSchedule(s.startTime, s.endTime);
+      const timeSlots = Schedule.generate(s.selectedMales, s.selectedFemales, s.courts, s.startTime, s.endTime, s.allowMixed, s.isSingles, null, null, typeDistribution, s.warmupMin, 25, restPlanToUse, breakSchedule);
 
       if (timeSlots.length === 0) {
         Modal.alert('시간이 부족합니다. 몸풀기 ' + s.warmupMin + '분 + 최소 1게임(25분) 이상 설정해주세요.');
@@ -3222,6 +3224,7 @@ const App = {
         createdAt: new Date().toISOString(),
         completedAt: null,
         timeSlots,
+        breakSchedule,
         typeDistribution,
         guests,
         restPlan: restPlanToUse || undefined,
@@ -3299,7 +3302,8 @@ const App = {
       }
 
       const restPlanToUse = Object.keys(schRestPlan).length > 0 ? schRestPlan : null;
-      const timeSlots = Schedule.generate(selectedMales, selectedFemales, courts, startTime, endTime, allowMixed, isSingles, null, null, typeDistribution, warmupMin, 25, restPlanToUse);
+      const breakSchedule = Schedule.getBreakSchedule(startTime, endTime);
+      const timeSlots = Schedule.generate(selectedMales, selectedFemales, courts, startTime, endTime, allowMixed, isSingles, null, null, typeDistribution, warmupMin, 25, restPlanToUse, breakSchedule);
 
       if (timeSlots.length === 0) {
         Modal.alert('시간이 부족합니다. 몸풀기 ' + warmupMin + '분 + 최소 1게임(25분) 이상 설정해주세요.');
@@ -3330,6 +3334,7 @@ const App = {
         createdAt: new Date().toISOString(),
         completedAt: null,
         timeSlots,
+        breakSchedule,
         typeDistribution,
         guests,
         restPlan: restPlanToUse || undefined,
@@ -3361,10 +3366,12 @@ const App = {
     }
 
     const warmupMin = parseInt(container.querySelector('input[name="warmup-time"]:checked')?.value) || 15;
-    const slots = Schedule.calculateTimeSlots(startTime, endTime, warmupMin, 25);
+    const breakSchedule = Schedule.getBreakSchedule(startTime, endTime);
+    const slots = Schedule.calculateTimeSlots(startTime, endTime, warmupMin, 25, breakSchedule);
     const totalGamesMax = slots.length * courts;
 
-    timeInfo.textContent = `몸풀기 ${warmupMin}분 + ${slots.length}게임 (25분 × ${slots.length})`;
+    const breakDesc = breakSchedule.map(b => `쉬는시간 ${b.minutes}분`).join(' + ');
+    timeInfo.textContent = `몸풀기 ${warmupMin}분 + ${slots.length}게임 (25분 × ${slots.length})${breakDesc ? ' + ' + breakDesc : ''}`;
     timeInfo.className = 'text-xs text-gray-500 mt-1';
 
     const allowMixed = container.querySelector('#allow-mixed')?.checked || false;

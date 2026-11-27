@@ -55,23 +55,48 @@ const Schedule = {
     return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
   },
 
-  // 시간 슬롯 계산 (warmupMinutes 후 gameMinutes 단위)
-  calculateTimeSlots(startTime, endTime, warmupMinutes, gameMinutes) {
+  // 시간 슬롯 계산 (warmupMinutes 후 gameMinutes 단위, breakSchedule로 쉬는시간 삽입)
+  calculateTimeSlots(startTime, endTime, warmupMinutes, gameMinutes, breakSchedule) {
     warmupMinutes = warmupMinutes || 0;
     gameMinutes = gameMinutes || 30;
+    breakSchedule = breakSchedule || [];
     const slots = [];
     const [sh, sm] = startTime.split(':').map(Number);
     const [eh, em] = endTime.split(':').map(Number);
     let current = sh * 60 + sm + warmupMinutes;
     const end = eh * 60 + em;
+    // afterSlot → break minutes 맵
+    const breakMap = {};
+    breakSchedule.forEach(b => { breakMap[b.afterSlot] = b.minutes; });
 
+    let slotIdx = 0;
     while (current + gameMinutes <= end) {
       const h = Math.floor(current / 60);
       const m = current % 60;
       slots.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
       current += gameMinutes;
+      // 쉬는시간 삽입: 현재 슬롯 뒤에 쉬는시간이 있으면 offset 추가
+      if (breakMap.hasOwnProperty(slotIdx)) {
+        current += breakMap[slotIdx];
+      }
+      slotIdx++;
     }
     return slots;
+  },
+
+  // 총 시간 기준 쉬는시간 패턴 결정
+  // 2시간: 몸풀기(15) + 2게임 + 쉬는시간(5분) + 2게임
+  // 3시간: 몸풀기(15) + 1게임 + 쉬는시간(10분) + 3게임 + 쉬는시간(5분) + 2게임
+  getBreakSchedule(startTime, endTime) {
+    const [sh, sm] = startTime.split(':').map(Number);
+    const [eh, em] = endTime.split(':').map(Number);
+    const totalMinutes = (eh * 60 + em) - (sh * 60 + sm);
+    if (totalMinutes >= 180) {
+      return [{ afterSlot: 0, minutes: 10 }, { afterSlot: 3, minutes: 5 }];
+    } else if (totalMinutes >= 120) {
+      return [{ afterSlot: 1, minutes: 5 }];
+    }
+    return [];
   },
 
   // 가용 멤버로 가능한 게임 타입 확인
@@ -577,8 +602,9 @@ const Schedule = {
   },
 
   // 대진표 생성 (lateEntries: { playerName: "HH:MM" }, earlyLeaves: { playerName: "HH:MM" }, typeDistribution: { MD: 3, XD: 2, WD: 3 } | null, restPlan: { "HH:MM": ["선수1","선수2"] } | null)
-  generate(males, females, courts, startTime, endTime, allowMixed, isSingles, lateEntries, earlyLeaves, typeDistribution, warmupMinutes, gameMinutes, restPlan) {
-    const slots = this.calculateTimeSlots(startTime, endTime, warmupMinutes, gameMinutes);
+  generate(males, females, courts, startTime, endTime, allowMixed, isSingles, lateEntries, earlyLeaves, typeDistribution, warmupMinutes, gameMinutes, restPlan, breakSchedule) {
+    if (!breakSchedule) breakSchedule = this.getBreakSchedule(startTime, endTime);
+    const slots = this.calculateTimeSlots(startTime, endTime, warmupMinutes, gameMinutes, breakSchedule);
     const gameCounts = {};
     [...males, ...females].forEach(p => { gameCounts[p] = 0; });
     const usedTeams = new Map(); // 팀키 → 횟수
@@ -688,6 +714,12 @@ const Schedule = {
       [...slotMales, ...slotFemales].forEach(p => {
         consecutiveGames[p] = playedInSlot.has(p) ? (consecutiveGames[p] || 0) + 1 : 0;
       });
+
+      // 쉬는시간 후 연속경기 카운터 리셋
+      const breakAfter = breakSchedule.find(b => b.afterSlot === idx);
+      if (breakAfter) {
+        [...males, ...females].forEach(p => { consecutiveGames[p] = 0; });
+      }
 
       return { time, matches };
     });
@@ -909,6 +941,9 @@ const Schedule = {
             const gridCols = courtCount <= 1 ? 'grid-cols-1' : `grid-cols-2${courtCount > 2 ? ` sm:grid-cols-${courtCount}` : ''}`;
             const _gameMins = tournament.gameMinutes || 0;
             const _warmupMins = tournament.warmupMinutes || 0;
+            const _breakSchedule = tournament.breakSchedule || [];
+            const _breakMap = {};
+            _breakSchedule.forEach(b => { _breakMap[b.afterSlot] = b.minutes; });
             return tournament.timeSlots.map((slot, si) => {
               const courtMap = {};
               for (let c = 1; c <= courtCount; c++) courtMap[c] = [];
@@ -968,7 +1003,16 @@ const Schedule = {
                     ${resting.map(n => `<span class="resting-swap inline-block px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full cursor-pointer hover:bg-blue-100 hover:text-blue-700 transition" data-name="${Results.escapeHtml(n)}" data-slot-idx="${si}">${Results.escapeHtml(n)}</span>`).join('')}
                   </div>`;
                 })()}
-              </div>`;
+              </div>
+              ${_breakMap.hasOwnProperty(si) ? (() => {
+                const breakMins = _breakMap[si];
+                const breakStart = _gameMins > 0 ? Schedule._addMinutes(slot.time, _gameMins) : slot.time;
+                const breakEnd = Schedule._addMinutes(breakStart, breakMins);
+                return `<div class="flex items-center gap-2 mt-3 px-1 break-banner">
+                  <span class="text-sm font-semibold text-teal-600 bg-teal-50 px-3 py-1.5 rounded-full">${breakStart} ~ ${breakEnd} 쉬는시간 (${breakMins}분)</span>
+                  <div class="flex-1 border-t border-teal-200"></div>
+                </div>`;
+              })() : ''}`;
             }).join('');
           })()}
         </div>
@@ -1278,6 +1322,7 @@ const Schedule = {
             });
 
             // 대진표 재생성
+            const newBreakSchedule = Schedule.getBreakSchedule(tournament.startTime, tournament.endTime);
             const newTimeSlots = Schedule.generate(
               tournament.males, tournament.females, tournament.courts,
               tournament.startTime, tournament.endTime,
@@ -1286,10 +1331,12 @@ const Schedule = {
               Object.keys(earlyLeaves).length > 0 ? earlyLeaves : null,
               tournament.typeDistribution || null,
               tournament.warmupMinutes, tournament.gameMinutes,
-              tournament.restPlan || null
+              tournament.restPlan || null,
+              newBreakSchedule
             );
 
             tournament.timeSlots = newTimeSlots;
+            tournament.breakSchedule = newBreakSchedule;
             tournament.lateEntries = lateEntries;
             tournament.earlyLeaves = earlyLeaves;
             tournament.lastModified = Date.now();
@@ -1963,6 +2010,11 @@ const Schedule = {
       rosterH = rosterRows > 0 ? 28 + rosterRows * rosterCellH + 10 : 0;
     }
     const warmupH = (warmupMins > 0 && tournament.startTime) ? 36 : 0;
+    const _breakSchedule = tournament.breakSchedule || [];
+    const _breakMap = {};
+    _breakSchedule.forEach(b => { _breakMap[b.afterSlot] = b.minutes; });
+    const breakBannerH = 36;
+    const breakCount = _breakSchedule.filter(b => b.afterSlot < slots.length).length;
     const tblHeaderH = 40;
     const roundInfoW = 110;
     const rightInfoW = 100;
@@ -1992,7 +2044,7 @@ const Schedule = {
     const rightContentH = 10 + courtCount * 20 + (displayResting > 0 ? 14 + displayResting * 13 + restExtraH : 0);
     const rowH = Math.max(matchCellH, rightContentH) + 1;
 
-    const totalTableH = tblHeaderH + slots.length * rowH;
+    const totalTableH = tblHeaderH + slots.length * rowH + breakCount * (breakBannerH + 10);
     const footerH = 50;
     const H = PAD + headerH + 16 + rosterH + (warmupH > 0 ? warmupH + 10 : 0) + totalTableH + footerH + PAD;
 
@@ -2428,6 +2480,36 @@ const Schedule = {
       ctx.textAlign = 'left';
 
       rowY += rowH;
+
+      // ─ 쉬는시간 배너 (슬롯 사이) ─
+      if (_breakMap.hasOwnProperty(si)) {
+        const bMins = _breakMap[si];
+        const bStart = gameMins > 0 ? this._addMinutes(slot.time, gameMins) : slot.time;
+        const bEnd = this._addMinutes(bStart, bMins);
+        const bY = rowY + 5;
+        // 시간 박스
+        const bTimeBoxW = 110;
+        this._roundRect(ctx, tblX, bY, bTimeBoxW, breakBannerH, 8);
+        ctx.fillStyle = '#0d9488';
+        ctx.fill();
+        ctx.font = `bold 12px ${FONT}`;
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(bStart, tblX + bTimeBoxW / 2, bY + 12);
+        ctx.font = `10px ${FONT}`;
+        ctx.fillText(`~ ${bEnd}`, tblX + bTimeBoxW / 2, bY + 26);
+        ctx.textAlign = 'left';
+        // 내용 박스
+        this._roundRect(ctx, tblX + bTimeBoxW, bY, tblW - bTimeBoxW, breakBannerH, 8);
+        ctx.fillStyle = '#ccfbf1';
+        ctx.fill();
+        ctx.font = `bold 13px ${FONT}`;
+        ctx.fillStyle = '#0d9488';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`쉬는시간 (${bMins}분)`, tblX + bTimeBoxW + 14, bY + breakBannerH / 2);
+        rowY += breakBannerH + 10;
+      }
     });
 
     // 테이블 외곽선 (라운드)

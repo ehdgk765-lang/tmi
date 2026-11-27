@@ -1987,6 +1987,9 @@ html.dark .bg-white\/90 {
 html.dark .bg-indigo-100 {
   background-color: rgba(99, 102, 241, 0.15) !important;
 }
+html.dark .bg-teal-50 {
+  background-color: rgba(20, 184, 166, 0.1) !important;
+}
 html.dark .bg-teal-100 {
   background-color: rgba(20, 184, 166, 0.15) !important;
 }
