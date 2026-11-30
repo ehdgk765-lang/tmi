@@ -941,7 +941,7 @@ const Schedule = {
             const gridCols = courtCount <= 1 ? 'grid-cols-1' : `grid-cols-2${courtCount > 2 ? ` sm:grid-cols-${courtCount}` : ''}`;
             const _gameMins = tournament.gameMinutes || 0;
             const _warmupMins = tournament.warmupMinutes || 0;
-            const _breakSchedule = tournament.breakSchedule || [];
+            const _breakSchedule = tournament.breakSchedule || (tournament.startTime && tournament.endTime ? Schedule.getBreakSchedule(tournament.startTime, tournament.endTime) : []);
             const _breakMap = {};
             _breakSchedule.forEach(b => { _breakMap[b.afterSlot] = b.minutes; });
             return tournament.timeSlots.map((slot, si) => {
@@ -2010,7 +2010,7 @@ const Schedule = {
       rosterH = rosterRows > 0 ? 28 + rosterRows * rosterCellH + 10 : 0;
     }
     const warmupH = (warmupMins > 0 && tournament.startTime) ? 36 : 0;
-    const _breakSchedule = tournament.breakSchedule || [];
+    const _breakSchedule = tournament.breakSchedule || (tournament.startTime && tournament.endTime ? this.getBreakSchedule(tournament.startTime, tournament.endTime) : []);
     const _breakMap = {};
     _breakSchedule.forEach(b => { _breakMap[b.afterSlot] = b.minutes; });
     const breakBannerH = 36;
