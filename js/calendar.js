@@ -2268,7 +2268,8 @@ const Calendar = {
 
       if (codes.length === 0) { section.innerHTML = ''; return; }
 
-      var slots = Schedule.calculateTimeSlots(st, et, getWarmupMin(), 25);
+      var brkSch = Schedule.getBreakSchedule(st, et);
+      var slots = Schedule.calculateTimeSlots(st, et, getWarmupMin(), 25, brkSch);
       var totalGamesMax = slots.length * courts;
       if (totalGamesMax <= 0) { section.innerHTML = ''; return; }
 
@@ -2424,7 +2425,8 @@ const Calendar = {
 
     function renderRestView() {
       var s = getModalSettings();
-      var slots = Schedule.calculateTimeSlots(s.startTime, s.endTime, s.warmupMin, 25);
+      var brkSch = Schedule.getBreakSchedule(s.startTime, s.endTime);
+      var slots = Schedule.calculateTimeSlots(s.startTime, s.endTime, s.warmupMin, 25, brkSch);
       var playersPerCourt = s.isSingles ? 2 : 4;
       var restPerSlot = Math.max(0, participants.length - (s.courts * playersPerCourt));
 
@@ -2522,7 +2524,8 @@ const Calendar = {
     modal.querySelector('#bm-rest-auto').onclick = function() {
       var s = getModalSettings();
       // 임시 generate 호출로 자동 결과 추출
-      var tempSlots = Schedule.generate(males, females, s.courts, s.startTime, s.endTime, s.allowMixed, s.isSingles, null, null, null, s.warmupMin, 25);
+      var tempBreakSch = Schedule.getBreakSchedule(s.startTime, s.endTime);
+      var tempSlots = Schedule.generate(males, females, s.courts, s.startTime, s.endTime, s.allowMixed, s.isSingles, null, null, null, s.warmupMin, 25, null, tempBreakSch);
       if (!tempSlots || tempSlots.length === 0) return;
 
       var allSet = {};
@@ -2579,7 +2582,8 @@ const Calendar = {
       }
 
       var restPlanToUse = Object.keys(currentRestPlan).length > 0 ? currentRestPlan : null;
-      var timeSlots = Schedule.generate(males, females, s.courts, s.startTime, s.endTime, s.allowMixed, s.isSingles, null, null, typeDistribution, s.warmupMin, 25, restPlanToUse);
+      var breakSchedule = Schedule.getBreakSchedule(s.startTime, s.endTime);
+      var timeSlots = Schedule.generate(males, females, s.courts, s.startTime, s.endTime, s.allowMixed, s.isSingles, null, null, typeDistribution, s.warmupMin, 25, restPlanToUse, breakSchedule);
       if (timeSlots.length === 0) {
         Modal.alert('시간이 부족합니다. 몸풀기 ' + s.warmupMin + '분 + 최소 1게임(25분) 이상 설정해주세요.');
         return;
@@ -2608,6 +2612,7 @@ const Calendar = {
         createdAt: new Date().toISOString(),
         completedAt: null,
         timeSlots: timeSlots,
+        breakSchedule: breakSchedule,
         eventId: ev.id || null,
         guests: guestNames.length > 0 ? guestNames : undefined,
         restPlan: restPlanToUse || undefined,
@@ -2674,7 +2679,8 @@ const Calendar = {
         });
         var total = 0;
         for (var k in typeDistribution) { if (typeDistribution.hasOwnProperty(k)) total += typeDistribution[k]; }
-        var slotsForVal = Schedule.calculateTimeSlots(startTime, endTime, warmupMin, 25);
+        var brkSchVal = Schedule.getBreakSchedule(startTime, endTime);
+        var slotsForVal = Schedule.calculateTimeSlots(startTime, endTime, warmupMin, 25, brkSchVal);
         var expectedTotal = slotsForVal.length * courts;
         if (total !== expectedTotal) {
           Modal.alert('게임 종류 합계(' + total + ')가 총 경기수(' + expectedTotal + ')와 일치하지 않습니다.');
@@ -2689,7 +2695,8 @@ const Calendar = {
       }
 
       var restPlanToUse = Object.keys(currentRestPlan).length > 0 ? currentRestPlan : null;
-      var timeSlots = Schedule.generate(males, females, courts, startTime, endTime, allowMixed, isSingles, null, null, typeDistribution, warmupMin, 25, restPlanToUse);
+      var breakSchedule = Schedule.getBreakSchedule(startTime, endTime);
+      var timeSlots = Schedule.generate(males, females, courts, startTime, endTime, allowMixed, isSingles, null, null, typeDistribution, warmupMin, 25, restPlanToUse, breakSchedule);
       if (timeSlots.length === 0) {
         Modal.alert('시간이 부족합니다. 몸풀기 ' + warmupMin + '분 + 최소 1게임(25분) 이상 설정해주세요.');
         return;
@@ -2718,6 +2725,7 @@ const Calendar = {
         createdAt: new Date().toISOString(),
         completedAt: null,
         timeSlots: timeSlots,
+        breakSchedule: breakSchedule,
         eventId: ev.id || null,
         guests: guestNames.length > 0 ? guestNames : undefined,
         restPlan: restPlanToUse || undefined,
