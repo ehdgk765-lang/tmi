@@ -79,6 +79,7 @@ const Storage = {
   getCourts() { return this._data.courts; },
   getGroups() { return this._data.groups; },
   getReservations() { return this._data.reservations; },
+  getRegularGuests() { try { return JSON.parse(localStorage.getItem('tmi_regularGuests')) || {}; } catch(e) { return {}; } },
   getSettings() { return this._data.settings || {}; },
 
   getTournamentById(id) {
@@ -142,7 +143,7 @@ const Storage = {
       if (rtdbRef) {
         rtdbRef.once('value').then(function(snap) {
           if (!snap.exists()) {
-            rtdbRef.set({
+            var rtdbData = {
               participants: ev.participants || [],
               waitlist: ev.waitlist || [],
               cancelled: ev.cancelled || [],
@@ -150,7 +151,9 @@ const Storage = {
               maxParticipants: ev.maxParticipants || 0,
               maxMale: ev.maxMale || 0,
               maxFemale: ev.maxFemale || 0
-            });
+            };
+            if (ev.guests && ev.guests.length > 0) rtdbData.guests = ev.guests;
+            rtdbRef.set(rtdbData);
           }
         });
       }
@@ -182,6 +185,11 @@ const Storage = {
   saveReservations(data) {
     this._setLocal('reservations', data);
     this._syncToFirestore('reservations');
+    return true;
+  },
+
+  saveRegularGuests(data) {
+    try { localStorage.setItem('tmi_regularGuests', JSON.stringify(data || {})); } catch(e) {}
     return true;
   },
 
@@ -330,7 +338,9 @@ const Storage = {
     // RTDB 참석 노드 생성
     var rtdbRef = self._getAttendanceRef(newEvent.id);
     if (rtdbRef) {
-      rtdbRef.set({ participants: [], waitlist: [], cancelled: [], participantTimes: {}, maxParticipants: newEvent.maxParticipants || 0, maxMale: newEvent.maxMale || 0, maxFemale: newEvent.maxFemale || 0 })
+      var addRtdbData = { participants: [], waitlist: [], cancelled: [], participantTimes: {}, maxParticipants: newEvent.maxParticipants || 0, maxMale: newEvent.maxMale || 0, maxFemale: newEvent.maxFemale || 0 };
+      if (newEvent.guests && newEvent.guests.length > 0) addRtdbData.guests = newEvent.guests;
+      rtdbRef.set(addRtdbData)
         .catch(function(e) { console.error('addEvent RTDB node create error:', e); });
     }
     return true;

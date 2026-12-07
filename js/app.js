@@ -1785,6 +1785,8 @@ const App = {
       var isAllReg = registeredCount === totalEvents && totalEvents > 0;
       var isPartial = registeredCount > 0 && registeredCount < totalEvents;
 
+      var regGuests = Storage.getRegularGuests();
+
       html += '<div class="px-4 py-2.5 border-t border-gray-100">' +
         '<div class="flex items-center justify-between">' +
           '<div class="flex items-center gap-2">' +
@@ -1795,12 +1797,59 @@ const App = {
             (isPartial ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-yellow-100 text-yellow-600 font-medium">' + registeredCount + '/' + totalEvents + '</span>' : '') +
           '</div>' +
           '<div class="flex items-center gap-1">' +
+            '<button class="reg-toggle-btn text-gray-400 hover:text-gray-600 px-2 py-1 text-xs rounded-lg transition" data-week="' + wk + '">상세</button>' +
             (isAllReg
               ? '<button class="reg-week-btn px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-xs hover:bg-blue-50 hover:text-blue-500 transition font-medium" data-week="' + wk + '">재등록</button>'
               : '<button class="reg-week-btn px-3 py-1.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-lg text-xs hover:from-blue-600 hover:to-indigo-600 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
           '</div>' +
         '</div>' +
-      '</div>';
+        // 상세 (접힌 상태)
+        '<div class="reg-detail hidden mt-2 space-y-1.5" data-week="' + wk + '">';
+
+      weekDays.forEach(function(wd) {
+        wd.templates.forEach(function(tmpl, ti) {
+          var guestKey = wd.dateStr + '|' + tmpl.startTime + '|' + tmpl.endTime;
+          var guests = regGuests[guestKey] || [];
+          var guestCount = guests.length;
+          var guestBadge = guestCount > 0
+            ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-medium">' + guestCount + '</span>'
+            : '';
+          var dateShort = wd.dateStr.slice(5).replace('-', '/');
+          var timeLabel = tmpl.startTime.replace(':00', '') + '~' + tmpl.endTime.replace(':00', '');
+          var courtNames = tmpl.courts.join(', ');
+          html += '<div class="reg-ev-row" data-gkey="' + self._escapeHtml(guestKey) + '">' +
+            '<div class="ml-1 text-xs text-gray-500 flex items-center gap-1.5 flex-wrap">' +
+              '<span class="font-medium text-gray-600">' + dateShort + '(' + wd.dayName + ')</span>' +
+              '<span class="text-gray-700">' + timeLabel + '</span>' +
+              '<span class="text-gray-400">' + courtNames + '</span>' +
+              '<button type="button" class="reg-guest-btn flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg text-[10px] font-medium bg-gray-100 text-gray-500 hover:bg-amber-50 hover:text-amber-600 transition" data-gkey="' + self._escapeHtml(guestKey) + '">' +
+                '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>' +
+                '게스트' + guestBadge +
+              '</button>' +
+            '</div>' +
+            '<div class="reg-guest-panel hidden ml-3 mt-1 mb-1" data-gkey="' + self._escapeHtml(guestKey) + '">' +
+              '<div class="flex items-center gap-1 mb-1">' +
+                '<input type="text" class="reg-guest-name flex-1 min-w-0 px-2 py-1 border border-gray-200 rounded-md text-xs" placeholder="이름" autocomplete="off">' +
+                '<select class="reg-guest-gender px-1.5 py-1 border border-gray-200 rounded-md text-xs">' +
+                  '<option value="M">남</option><option value="F">여</option>' +
+                '</select>' +
+                '<button type="button" class="reg-guest-add-btn px-2 py-1 bg-amber-500 text-white rounded-md text-xs font-medium hover:bg-amber-600 transition" data-gkey="' + self._escapeHtml(guestKey) + '">추가</button>' +
+              '</div>' +
+              '<div class="reg-guest-list flex flex-wrap gap-1">' +
+                guests.map(function(g, gi) {
+                  return '<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium ' +
+                    (g.gender === 'F' ? 'bg-pink-100 text-pink-700' : 'bg-blue-100 text-blue-700') + '">' +
+                    self._escapeHtml(g.name) + '(' + (g.gender === 'F' ? '여' : '남') + ')' +
+                    '<button type="button" class="reg-guest-rm ml-0.5 text-gray-400 hover:text-red-500" data-gkey="' + self._escapeHtml(guestKey) + '" data-gi="' + gi + '">✕</button>' +
+                  '</span>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        });
+      });
+
+      html += '</div></div>';
     });
 
     area.innerHTML = html;
@@ -1814,10 +1863,85 @@ const App = {
         await self._registerRegularWeek(weekDays, container, year, month);
       };
     });
+    // 상세 토글
+    area.querySelectorAll('.reg-toggle-btn').forEach(function(btn) {
+      btn.onclick = function() {
+        var detail = area.querySelector('.reg-detail[data-week="' + btn.dataset.week + '"]');
+        if (detail) detail.classList.toggle('hidden');
+      };
+    });
+    // 게스트 버튼 토글
+    area.querySelectorAll('.reg-guest-btn').forEach(function(btn) {
+      btn.onclick = function() {
+        var panel = area.querySelector('.reg-guest-panel[data-gkey="' + btn.dataset.gkey + '"]');
+        if (panel) {
+          panel.classList.toggle('hidden');
+          if (!panel.classList.contains('hidden')) {
+            var input = panel.querySelector('.reg-guest-name');
+            if (input) input.focus();
+          }
+        }
+      };
+    });
+    // 게스트 추가
+    area.querySelectorAll('.reg-guest-add-btn').forEach(function(btn) {
+      var panel = btn.closest('.reg-guest-panel');
+      var addGuest = function() {
+        var nameInput = panel.querySelector('.reg-guest-name');
+        var genderSelect = panel.querySelector('.reg-guest-gender');
+        var name = nameInput.value.trim();
+        if (!name) { nameInput.focus(); return; }
+        var gkey = btn.dataset.gkey;
+        var regGuests = Storage.getRegularGuests();
+        if (!regGuests[gkey]) regGuests[gkey] = [];
+        if (regGuests[gkey].some(function(g) { return g.name === name; })) {
+          nameInput.value = '';
+          nameInput.focus();
+          return;
+        }
+        regGuests[gkey].push({ name: name, gender: genderSelect.value });
+        Storage.saveRegularGuests(regGuests);
+        self._renderRegularWeeks(container, year, month);
+        // 패널과 상세 다시 열기
+        var row = document.querySelector('.reg-ev-row[data-gkey="' + gkey + '"]');
+        if (row) {
+          var detail = row.closest('.reg-detail');
+          if (detail) detail.classList.remove('hidden');
+          var newPanel = row.querySelector('.reg-guest-panel');
+          if (newPanel) newPanel.classList.remove('hidden');
+        }
+      };
+      btn.onclick = addGuest;
+      var nameInput = panel.querySelector('.reg-guest-name');
+      if (nameInput) nameInput.onkeydown = function(e) { if (e.key === 'Enter') { e.preventDefault(); addGuest(); } };
+    });
+    // 게스트 삭제
+    area.querySelectorAll('.reg-guest-rm').forEach(function(btn) {
+      btn.onclick = function() {
+        var gkey = btn.dataset.gkey;
+        var gi = parseInt(btn.dataset.gi);
+        var regGuests = Storage.getRegularGuests();
+        if (regGuests[gkey] && regGuests[gkey].length > gi) {
+          regGuests[gkey].splice(gi, 1);
+          if (regGuests[gkey].length === 0) delete regGuests[gkey];
+          Storage.saveRegularGuests(regGuests);
+          self._renderRegularWeeks(container, year, month);
+          // 패널과 상세 다시 열기
+          var row = document.querySelector('.reg-ev-row[data-gkey="' + gkey + '"]');
+          if (row) {
+            var detail = row.closest('.reg-detail');
+            if (detail) detail.classList.remove('hidden');
+            var newPanel = row.querySelector('.reg-guest-panel');
+            if (newPanel) newPanel.classList.remove('hidden');
+          }
+        }
+      };
+    });
   },
 
   async _registerRegularWeek(weekDays, container, year, month) {
     var events = Storage.getEvents();
+    var regGuests = Storage.getRegularGuests();
     var added = 0, skipped = 0;
 
     for (var i = 0; i < weekDays.length; i++) {
@@ -1836,7 +1960,14 @@ const App = {
           : this._getCourtBaseName();
         var eventTitle = this._formatDateWithDay(wd.dateStr) + (baseName ? ' ' + baseName : '') + ' ' + timeLabel + ' 대진표';
 
-        events.push({
+        var guestKey = wd.dateStr + '|' + tmpl.startTime + '|' + tmpl.endTime;
+        var guestList = regGuests[guestKey] || [];
+        var guestNames = guestList.map(function(g) { return g.name; });
+        var now = Date.now();
+        var pTimes = {};
+        guestNames.forEach(function(n) { pTimes[n] = now; });
+
+        var newEvent = {
           id: Storage.generateId(),
           title: eventTitle,
           isRegular: true,
@@ -1849,9 +1980,14 @@ const App = {
           maxMale: is3h ? courtCount * 3 : courtCount * 2,
           maxFemale: is3h ? courtCount * 3 : courtCount * 2,
           courts: tmpl.courts,
-          participants: [],
+          participants: guestNames.slice(),
           waitlist: []
-        });
+        };
+        if (guestList.length > 0) {
+          newEvent.guests = guestList.slice();
+          newEvent.participantTimes = pTimes;
+        }
+        events.push(newEvent);
         added++;
       }
     }
@@ -1865,6 +2001,20 @@ const App = {
       if (result === false) {
         await Modal.alert('일정 저장에 실패했습니다. 관리자 권한을 확인해주세요.');
         return;
+      }
+      // 등록 완료된 주차의 게스트 데이터 정리
+      var keysToRemove = [];
+      for (var wi = 0; wi < weekDays.length; wi++) {
+        var wdClean = weekDays[wi];
+        for (var ti = 0; ti < wdClean.templates.length; ti++) {
+          var tClean = wdClean.templates[ti];
+          keysToRemove.push(wdClean.dateStr + '|' + tClean.startTime + '|' + tClean.endTime);
+        }
+      }
+      if (keysToRemove.length > 0) {
+        var updGuests = Storage.getRegularGuests();
+        keysToRemove.forEach(function(k) { delete updGuests[k]; });
+        Storage.saveRegularGuests(updGuests);
       }
     }
 
