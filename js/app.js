@@ -683,17 +683,45 @@ const App = {
         '</div>';
 
       // 상세 (접힌 상태)
-      html += '<div class="res-detail hidden mt-2 space-y-1" data-week="' + wk + '">';
-      week.events.forEach(function(ev) {
+      html += '<div class="res-detail hidden mt-2 space-y-1.5" data-week="' + wk + '">';
+      week.events.forEach(function(ev, ei) {
         var dateShort = ev.date.slice(5).replace('-', '/');
         var courtInfo = ev.courts.map(function(c) {
           var b = ev.courtBookers[c];
           return c + (b ? '(' + b + ')' : '');
         }).join(', ');
-        html += '<div class="ml-1 text-xs text-gray-500 flex items-center gap-1.5 flex-wrap">' +
-          '<span class="font-medium text-gray-600">' + dateShort + '(' + ev.dayName + ')</span>' +
-          '<span class="text-gray-700">' + ev.title + '</span>' +
-          '<span class="text-gray-400">' + courtInfo + '</span>' +
+        var guestCount = (ev.guests || []).length;
+        var guestBadge = guestCount > 0
+          ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-medium">' + guestCount + '</span>'
+          : '';
+        html += '<div class="res-ev-row" data-week="' + wk + '" data-ei="' + ei + '">' +
+          '<div class="ml-1 text-xs text-gray-500 flex items-center gap-1.5 flex-wrap">' +
+            '<span class="font-medium text-gray-600">' + dateShort + '(' + ev.dayName + ')</span>' +
+            '<span class="text-gray-700">' + ev.title + '</span>' +
+            '<span class="text-gray-400">' + courtInfo + '</span>' +
+            '<button type="button" class="res-guest-btn flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg text-[10px] font-medium bg-gray-100 text-gray-500 hover:bg-amber-50 hover:text-amber-600 transition" data-week="' + wk + '" data-ei="' + ei + '">' +
+              '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>' +
+              '게스트' + guestBadge +
+            '</button>' +
+          '</div>' +
+          '<div class="res-guest-panel hidden ml-3 mt-1 mb-1" data-week="' + wk + '" data-ei="' + ei + '">' +
+            '<div class="flex items-center gap-1 mb-1">' +
+              '<input type="text" class="res-guest-name flex-1 min-w-0 px-2 py-1 border border-gray-200 rounded-md text-xs" placeholder="이름" autocomplete="off">' +
+              '<select class="res-guest-gender px-1.5 py-1 border border-gray-200 rounded-md text-xs">' +
+                '<option value="M">남</option><option value="F">여</option>' +
+              '</select>' +
+              '<button type="button" class="res-guest-add-btn px-2 py-1 bg-amber-500 text-white rounded-md text-xs font-medium hover:bg-amber-600 transition">추가</button>' +
+            '</div>' +
+            '<div class="res-guest-list flex flex-wrap gap-1">' +
+              (ev.guests || []).map(function(g, gi) {
+                return '<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium ' +
+                  (g.gender === 'F' ? 'bg-pink-100 text-pink-700' : 'bg-blue-100 text-blue-700') + '">' +
+                  self._escapeHtml(g.name) + '(' + (g.gender === 'F' ? '여' : '남') + ')' +
+                  '<button type="button" class="res-guest-rm ml-0.5 text-gray-400 hover:text-red-500" data-week="' + wk + '" data-ei="' + ei + '" data-gi="' + gi + '">✕</button>' +
+                '</span>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
         '</div>';
       });
       html += '</div></div>';
@@ -727,6 +755,74 @@ const App = {
         self._renderReservationWeeks(container);
       };
     });
+    // 게스트 버튼 토글
+    area.querySelectorAll('.res-guest-btn').forEach(function(btn) {
+      btn.onclick = function() {
+        var panel = area.querySelector('.res-guest-panel[data-week="' + btn.dataset.week + '"][data-ei="' + btn.dataset.ei + '"]');
+        if (panel) {
+          panel.classList.toggle('hidden');
+          if (!panel.classList.contains('hidden')) {
+            var input = panel.querySelector('.res-guest-name');
+            if (input) input.focus();
+          }
+        }
+      };
+    });
+    // 게스트 추가
+    area.querySelectorAll('.res-guest-add-btn').forEach(function(btn) {
+      var panel = btn.closest('.res-guest-panel');
+      var addGuest = function() {
+        var nameInput = panel.querySelector('.res-guest-name');
+        var genderSelect = panel.querySelector('.res-guest-gender');
+        var name = nameInput.value.trim();
+        if (!name) { nameInput.focus(); return; }
+        var wk = panel.dataset.week;
+        var ei = parseInt(panel.dataset.ei);
+        var data = Storage.getReservations();
+        if (!data || !data.weeks[wk]) return;
+        var ev = data.weeks[wk].events[ei];
+        if (!ev.guests) ev.guests = [];
+        // 중복 체크
+        if (ev.guests.some(function(g) { return g.name === name; })) {
+          nameInput.value = '';
+          nameInput.focus();
+          return;
+        }
+        ev.guests.push({ name: name, gender: genderSelect.value });
+        Storage.saveReservations(data);
+        self._renderReservationWeeks(container);
+        // 패널 다시 열기
+        var newPanel = document.querySelector('.res-guest-panel[data-week="' + wk + '"][data-ei="' + ei + '"]');
+        if (newPanel) newPanel.classList.remove('hidden');
+        // 상세도 다시 열기
+        var detail = document.querySelector('.res-detail[data-week="' + wk + '"]');
+        if (detail) detail.classList.remove('hidden');
+      };
+      btn.onclick = addGuest;
+      var nameInput = panel.querySelector('.res-guest-name');
+      if (nameInput) nameInput.onkeydown = function(e) { if (e.key === 'Enter') { e.preventDefault(); addGuest(); } };
+    });
+    // 게스트 삭제
+    area.querySelectorAll('.res-guest-rm').forEach(function(btn) {
+      btn.onclick = function() {
+        var wk = btn.dataset.week;
+        var ei = parseInt(btn.dataset.ei);
+        var gi = parseInt(btn.dataset.gi);
+        var data = Storage.getReservations();
+        if (!data || !data.weeks[wk]) return;
+        var ev = data.weeks[wk].events[ei];
+        if (ev.guests && ev.guests.length > gi) {
+          ev.guests.splice(gi, 1);
+          Storage.saveReservations(data);
+          self._renderReservationWeeks(container);
+          // 패널과 상세 다시 열기
+          var newPanel = document.querySelector('.res-guest-panel[data-week="' + wk + '"][data-ei="' + ei + '"]');
+          if (newPanel) newPanel.classList.remove('hidden');
+          var detail = document.querySelector('.res-detail[data-week="' + wk + '"]');
+          if (detail) detail.classList.remove('hidden');
+        }
+      };
+    });
   },
 
   async _registerReservationWeek(weekNum, container) {
@@ -751,7 +847,13 @@ const App = {
       var hours = parseInt(ev.endTime) - parseInt(ev.startTime);
       var is3h = hours >= 3;
 
-      events.push({
+      var guestList = ev.guests || [];
+      var guestNames = guestList.map(function(g) { return g.name; });
+      var now = Date.now();
+      var pTimes = {};
+      guestNames.forEach(function(n) { pTimes[n] = now; });
+
+      var newEvent = {
         id: Storage.generateId(),
         title: ev.title,
         date: ev.date,
@@ -765,10 +867,15 @@ const App = {
         courts: ev.courts || [],
         host: '',
         courtBookers: ev.courtBookers || {},
-        participants: [],
+        participants: guestNames.slice(),
         waitlist: [],
         createdBy: creatorName
-      });
+      };
+      if (guestList.length > 0) {
+        newEvent.guests = guestList.slice();
+        newEvent.participantTimes = pTimes;
+      }
+      events.push(newEvent);
       added++;
     }
 
