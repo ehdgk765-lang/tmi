@@ -2941,10 +2941,10 @@ const App = {
               class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700"
               placeholder="자동 생성">
           </div>
-          <div class="w-[130px] shrink-0">
+          <div class="w-[140px] shrink-0">
             <label class="block text-xs font-semibold text-gray-700 mb-0.5">날짜</label>
             <input type="date" id="schedule-date" value="${new Date().toISOString().slice(0, 10)}"
-              class="w-full px-2 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">
+              class="w-full px-2 py-1.5 border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">
           </div>
         </div>
 
