@@ -8,9 +8,9 @@ const Players = {
 
     patchDOM(container, `
       <div class="max-w-lg mx-auto">
-        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-1 mb-4 flex gap-1">
-          <button id="players-tab-list" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ${this._subTab === 'list' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}">멤버 목록</button>
-          <button id="players-tab-groups" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ${this._subTab === 'groups' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}">조별 관리</button>
+        <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-1 mb-4 flex gap-1">
+          <button id="players-tab-list" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ${this._subTab === 'list' ? 'bg-white text-indigo-700' : 'text-gray-500 hover:text-gray-700'}">멤버 목록</button>
+          <button id="players-tab-groups" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ${this._subTab === 'groups' ? 'bg-white text-indigo-700' : 'text-gray-500 hover:text-gray-700'}">조별 관리</button>
         </div>
 
         <div id="players-content"></div>
@@ -41,21 +41,21 @@ const Players = {
     const females = players.filter(p => p.gender === 'F');
 
     container.innerHTML = `
-        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700">
+        <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700">
           <!-- 멤버 추가 입력 -->
           <div class="px-4 py-3 border-b border-gray-100">
             <div class="flex gap-2 overflow-hidden">
               <input type="text" autocomplete="off" id="player-name-input"
-                class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-base"
+                class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-base"
                 placeholder="이름 입력 / 검색" maxlength="20" style="flex:1 1 0;min-width:0">
               <select id="player-gender-select"
-                class="px-2 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm font-medium bg-white flex-shrink-0">
+                class="px-2 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-sm font-medium bg-white flex-shrink-0">
                 <option value="M">남</option>
                 <option value="F">여</option>
               </select>
 
               <button id="add-player-btn"
-                class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm">
+                class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0">
                 추가
               </button>
             </div>
@@ -64,7 +64,7 @@ const Players = {
           <div class="px-4 py-2 border-b border-gray-100 flex items-center gap-2">
             <input type="file" id="excel-upload" accept=".xlsx,.xls,.csv" class="hidden">
             <button id="excel-upload-btn"
-              class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 border border-dashed border-gray-300 rounded-xl text-sm text-gray-500 hover:border-blue-600 hover:text-blue-700 hover:bg-blue-50/50 transition cursor-pointer">
+              class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 border border-dashed border-gray-300 rounded-xl text-sm text-gray-500 hover:border-indigo-600 hover:text-indigo-700 hover:bg-indigo-50/50 transition cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
               엑셀 파일 업로드 (이름, 성별)
             </button>
@@ -73,10 +73,10 @@ const Players = {
           <div class="px-4 py-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
             <div class="flex items-center gap-2">
               ${players.length > 0 ? `
-                <input type="checkbox" id="select-all-players" class="w-4 h-4 text-blue-700 rounded border-gray-300 focus:ring-blue-700 cursor-pointer">
+                <input type="checkbox" id="select-all-players" class="w-4 h-4 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700 cursor-pointer">
               ` : ''}
               <span class="font-semibold text-gray-700 text-sm">등록 멤버</span>
-              <span id="selected-player-count" class="text-xs text-blue-700 font-medium hidden"></span>
+              <span id="selected-player-count" class="text-xs text-indigo-700 font-medium hidden"></span>
             </div>
             <div class="flex items-center gap-2">
               <button id="delete-selected-btn" class="hidden text-xs px-2.5 py-1 bg-red-500 text-white rounded-lg hover:bg-red-600 active:scale-95 transition-all font-medium">
@@ -92,10 +92,10 @@ const Players = {
               : players.map((p, i) => `
                 <div class="player-item flex items-center justify-between px-4 py-3 hover:bg-gray-50 transition${i >= 10 ? ' hidden' : ''}" data-name="${this.escapeAttr(p.name)}">
                   <div class="flex items-center gap-3 min-w-0">
-                    <input type="checkbox" class="player-select-cb w-4 h-4 text-blue-700 rounded border-gray-300 focus:ring-blue-700 cursor-pointer flex-shrink-0" data-id="${p.id}">
-                    <span class="w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">${i + 1}</span>
-                    <span class="member-name-display text-gray-800 font-medium truncate cursor-pointer hover:text-blue-700 transition" data-id="${p.id}" title="클릭하여 이름 수정">${this.escapeHtml(p.name)}</span>
-                    <input type="text" autocomplete="off" class="member-name-edit hidden px-2 py-1 border border-blue-500 rounded-lg text-sm font-medium text-gray-800 focus:ring-2 focus:ring-blue-700 focus:outline-none" data-id="${p.id}" value="${this.escapeAttr(p.name)}" maxlength="20" style="width:80px">
+                    <input type="checkbox" class="player-select-cb w-4 h-4 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700 cursor-pointer flex-shrink-0" data-id="${p.id}">
+                    <span class="w-7 h-7 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">${i + 1}</span>
+                    <span class="member-name-display text-gray-800 font-medium truncate cursor-pointer hover:text-indigo-700 transition" data-id="${p.id}" title="클릭하여 이름 수정">${this.escapeHtml(p.name)}</span>
+                    <input type="text" autocomplete="off" class="member-name-edit hidden px-2 py-1 border border-indigo-500 rounded-lg text-sm font-medium text-gray-800 focus:ring-2 focus:ring-indigo-700 focus:outline-none" data-id="${p.id}" value="${this.escapeAttr(p.name)}" maxlength="20" style="width:80px">
                     <button class="gender-toggle-btn text-xs px-2.5 py-1 rounded-md font-medium flex-shrink-0 cursor-pointer active:scale-95 transition ${p.gender === 'M' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}"
                       data-id="${p.id}">${p.gender === 'M' ? '남' : '여'}</button>
                   </div>
@@ -106,7 +106,7 @@ const Players = {
           </div>
           ${players.length > 10 ? `
           <div class="px-4 py-3 border-t border-gray-100">
-            <button id="show-more-players" class="w-full py-2.5 text-sm font-medium text-gray-500 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition flex items-center justify-center gap-1.5">
+            <button id="show-more-players" class="w-full py-2.5 text-sm font-medium text-gray-500 hover:text-indigo-700 hover:bg-indigo-50 rounded-xl transition flex items-center justify-center gap-1.5">
               <span>더보기</span>
               <span class="text-xs text-gray-400" id="show-more-count">(${players.length - 10}명 더)</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>

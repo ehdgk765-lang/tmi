@@ -14,7 +14,7 @@ const Stats = {
     if (tournaments.length === 0 && groups.length === 0) {
       patchDOM(container, `
         <div class="max-w-lg mx-auto text-center py-12">
-          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-8">
+          <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-3xl mb-3">📊</div>
             <p class="text-sm font-semibold text-gray-600 mb-1">통계가 없습니다</p>
             <p class="text-xs text-gray-400">완료된 대진표가 있으면 통계가 표시됩니다.</p>
@@ -36,17 +36,17 @@ const Stats = {
         <div class="flex gap-2 mb-4">
           <button data-stats-mode="monthly"
             class="sub-tab flex-1 px-4 py-2 rounded-full text-sm font-semibold transition
-            ${this._viewMode === 'monthly' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+            ${this._viewMode === 'monthly' ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
             월별 통계
           </button>
           <button data-stats-mode="total"
             class="sub-tab flex-1 px-4 py-2 rounded-full text-sm font-semibold transition
-            ${this._viewMode === 'total' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+            ${this._viewMode === 'total' ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
             전체 통계
           </button>
           <button data-stats-mode="team"
             class="sub-tab flex-1 px-4 py-2 rounded-full text-sm font-semibold transition
-            ${this._viewMode === 'team' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+            ${this._viewMode === 'team' ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
             조별 통계
           </button>
         </div>
@@ -181,7 +181,7 @@ const Stats = {
           <button data-month="${key}"
             class="month-select-btn px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition
             ${key === this._selectedMonth
-              ? 'bg-blue-100 text-blue-700 border border-blue-300'
+              ? 'bg-indigo-100 text-indigo-700 border border-indigo-300'
               : 'bg-gray-50 text-gray-500 border border-gray-200 hover:bg-gray-100'}">
             ${this._formatMonthLabel(key)}
             <span class="text-xs opacity-60">(${groups[key].length})</span>
@@ -239,10 +239,10 @@ const Stats = {
         });
 
     const genderBtnCls = (g) => g === filter
-      ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200';
+      ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200';
 
     container.innerHTML = `
-      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between cursor-pointer stats-section-header">
           <div class="flex items-center gap-2">
             <span class="font-semibold text-gray-700 text-sm">메달 순위</span>
@@ -281,13 +281,13 @@ const Stats = {
               const gender = pd?.gender;
               const gb = genderBadge(gender);
               const isMe = RolesConfig.isMember() && App.getMemberName() && m.name === App.getMemberName();
-              return `<tr class="border-b border-gray-50 hover:bg-gray-50 ${isMe ? 'bg-blue-50/60' : ''}">
+              return `<tr class="border-b border-gray-50 hover:bg-gray-50 ${isMe ? 'bg-indigo-50/60' : ''}">
                 <td class="text-center px-2 py-2 text-gray-500 font-bold">${idx + 1}</td>
-                <td class="px-3 py-2 font-medium ${isMe ? 'text-blue-700' : 'text-gray-800'}">${Results.escapeHtml(m.name)} ${gb}</td>
+                <td class="px-3 py-2 font-medium ${isMe ? 'text-indigo-700' : 'text-gray-800'}">${Results.escapeHtml(m.name)} ${gb}</td>
                 <td class="text-center px-2 py-2 font-bold text-yellow-600">${m.gold || '-'}</td>
                 <td class="text-center px-2 py-2 font-bold text-gray-500">${m.silver || '-'}</td>
                 <td class="text-center px-2 py-2 font-bold text-orange-600">${m.bronze || '-'}</td>
-                <td class="text-center px-2 py-2 font-bold text-blue-700">${m.total}</td>
+                <td class="text-center px-2 py-2 font-bold text-indigo-700">${m.total}</td>
               </tr>`;
             }).join('')}
           </tbody>
@@ -320,7 +320,7 @@ const Stats = {
     if (groups.length === 0) {
       container.innerHTML = `
         <div class="text-center py-8">
-          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-8">
+          <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-2xl mb-2">👥</div>
             <p class="text-sm text-gray-500">등록된 조가 없습니다.</p>
             <p class="text-xs text-gray-400 mt-1">회원 관리에서 조를 추가하면 조별 통계가 표시됩니다.</p>
@@ -332,7 +332,7 @@ const Stats = {
     if (tournaments.length === 0) {
       container.innerHTML = `
         <div class="text-center py-8">
-          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-8">
+          <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-2xl mb-2">📊</div>
             <p class="text-sm text-gray-500">완료된 대진표가 없습니다.</p>
           </div>
@@ -413,7 +413,7 @@ const Stats = {
 
   _renderGroupRankingTable(container, groupStats) {
     container.innerHTML = `
-      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
           <span class="font-semibold text-gray-700 text-sm">조별 순위</span>
         </div>
@@ -439,7 +439,7 @@ const Stats = {
                 <td class="px-3 py-2 font-medium text-gray-800">${Results.escapeHtml(g.name)}</td>
                 <td class="text-center px-2 py-2 text-gray-600">${g.memberCount}</td>
                 <td class="text-center px-2 py-2 text-gray-600">${g.games}</td>
-                <td class="text-center px-2 py-2 text-blue-700 font-medium">${g.wins}</td>
+                <td class="text-center px-2 py-2 text-indigo-700 font-medium">${g.wins}</td>
                 <td class="text-center px-2 py-2 text-gray-500">${g.draws}</td>
                 <td class="text-center px-2 py-2 text-red-500">${g.losses}</td>
                 <td class="text-center px-2 py-2 text-orange-600 font-bold">${g.matchPoints}</td>
@@ -465,7 +465,7 @@ const Stats = {
       if (members.length === 0) return '';
 
       return `
-      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden mb-3">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden mb-3">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
           <span class="font-semibold text-gray-700 text-sm">${Results.escapeHtml(g.name)}</span>
           <span class="text-xs text-gray-400 ml-2">${members.length}명</span>
@@ -488,10 +488,10 @@ const Stats = {
               const pd = allPlayersData.find(p => p.name === s.name);
               const gb = genderBadge(pd?.gender);
               const isMe = RolesConfig.isMember() && App.getMemberName() && s.name === App.getMemberName();
-              return '<tr class="border-b border-gray-50 hover:bg-gray-50' + (isMe ? ' bg-blue-50/60' : '') + '">' +
+              return '<tr class="border-b border-gray-50 hover:bg-gray-50' + (isMe ? ' bg-indigo-50/60' : '') + '">' +
                 '<td class="px-4 py-2 font-medium text-gray-800 whitespace-nowrap">' + Results.escapeHtml(s.name) + ' ' + gb + '</td>' +
                 '<td class="text-center px-2 py-2 text-gray-600">' + s.games + '</td>' +
-                '<td class="text-center px-2 py-2 text-blue-700 font-medium">' + s.wins + '</td>' +
+                '<td class="text-center px-2 py-2 text-indigo-700 font-medium">' + s.wins + '</td>' +
                 '<td class="text-center px-2 py-2 text-gray-500">' + s.draws + '</td>' +
                 '<td class="text-center px-2 py-2 text-red-500">' + s.losses + '</td>' +
                 '<td class="text-center px-2 py-2 text-orange-600 font-bold">' + s.matchPoints + '</td>' +
@@ -518,10 +518,10 @@ const Stats = {
         });
 
     const genderBtnCls = (g) => g === filter
-      ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200';
+      ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200';
 
     container.innerHTML = `
-      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between cursor-pointer stats-section-header">
           <div class="flex items-center gap-2">
             <span class="font-semibold text-gray-700 text-sm">개인 순위</span>
@@ -557,11 +557,11 @@ const Stats = {
               const gender = pd?.gender;
               const gb = genderBadge(gender);
               const isMe = RolesConfig.isMember() && App.getMemberName() && s.name === App.getMemberName();
-              return `<tr class="border-b border-gray-50 hover:bg-gray-50 ${isMe ? 'bg-blue-50/60' : ''}">
+              return `<tr class="border-b border-gray-50 hover:bg-gray-50 ${isMe ? 'bg-indigo-50/60' : ''}">
                 <td class="text-center px-2 py-2 text-gray-500 font-bold">${idx + 1}</td>
-                <td class="px-3 py-2 font-medium whitespace-nowrap ${isMe ? 'text-blue-700' : 'text-gray-800'}">${Results.escapeHtml(s.name)} ${gb}</td>
+                <td class="px-3 py-2 font-medium whitespace-nowrap ${isMe ? 'text-indigo-700' : 'text-gray-800'}">${Results.escapeHtml(s.name)} ${gb}</td>
                 <td class="text-center px-2 py-2 text-gray-600">${s.games}</td>
-                <td class="text-center px-2 py-2 text-blue-700 font-medium">${s.wins}</td>
+                <td class="text-center px-2 py-2 text-indigo-700 font-medium">${s.wins}</td>
                 <td class="text-center px-2 py-2 text-gray-500">${s.draws}</td>
                 <td class="text-center px-2 py-2 text-red-500">${s.losses}</td>
                 <td class="text-center px-2 py-2 text-orange-600 font-bold">${s.matchPoints}</td>

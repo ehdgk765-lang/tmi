@@ -88,10 +88,10 @@ const SettlementList = {
             if (tier2.length > 0) {
               rewardSection +=
                 '<div class="flex items-start gap-2 py-1">' +
-                  '<span class="flex-shrink-0 text-xs font-bold text-white bg-blue-400 px-1.5 py-0.5 rounded">2잔</span>' +
+                  '<span class="flex-shrink-0 text-xs font-bold text-white bg-indigo-400 px-1.5 py-0.5 rounded">2잔</span>' +
                   '<span class="text-xs text-gray-400 flex-shrink-0 pt-0.5">2~3회</span>' +
                   '<div class="flex flex-wrap gap-1">' +
-                    tier2.map(function(t) { return '<span class="text-xs font-medium text-blue-800 bg-blue-50 px-1.5 py-0.5 rounded">' + self._escapeHtml(t) + '</span>'; }).join('') +
+                    tier2.map(function(t) { return '<span class="text-xs font-medium text-indigo-800 bg-indigo-50 px-1.5 py-0.5 rounded">' + self._escapeHtml(t) + '</span>'; }).join('') +
                   '</div>' +
                 '</div>';
             }
@@ -174,14 +174,14 @@ const SettlementList = {
               var name = hmHosts[h];
               var info = hmData[name];
               hostSection +=
-                '<div class="bg-white rounded-xl border border-gray-100 shadow-sm p-3">' +
+                '<div class="bg-white rounded-xl border border-gray-100 p-3">' +
                   '<div class="font-bold text-sm text-gray-800 mb-1.5">' + this._escapeHtml(name) + '</div>' +
                   '<div class="flex items-center gap-1.5 text-xs text-gray-500 mb-1">' +
                     '<svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>' +
                     '<span>' + info.count + '회 호스트</span>' +
                   '</div>' +
                   '<div class="text-xs text-gray-500 mb-0.5">코트비: <span class="font-semibold text-gray-700">' + this._formatNum(info.totalFee) + '원</span></div>' +
-                  '<div class="text-xs text-gray-500">청구: <span class="font-semibold text-blue-600">' + this._formatNum(info.totalRequest) + '원</span></div>' +
+                  '<div class="text-xs text-gray-500">청구: <span class="font-semibold text-indigo-600">' + this._formatNum(info.totalRequest) + '원</span></div>' +
                 '</div>';
             }
             hostSection += '</div>';
@@ -228,7 +228,7 @@ const SettlementList = {
                 '<span class="text-sm font-bold text-gray-700">' + monthLabel + '</span>' +
                 '<span class="text-xs text-gray-400">(' + monthItems.length + '건)</span>' +
               '</div>' +
-              '<span class="text-xs font-semibold text-blue-600">' + this._formatNum(monthTotal) + '원</span>' +
+              '<span class="text-xs font-semibold text-indigo-600">' + this._formatNum(monthTotal) + '원</span>' +
             '</button>';
 
         if (!collapsed) {
@@ -331,14 +331,14 @@ const SettlementList = {
       guestInfo = '게스트 ' + stl.guestCount + '명';
     }
 
-    return '<div class="bg-white rounded-xl border border-gray-100 shadow-sm p-3">' +
+    return '<div class="bg-white rounded-xl border border-gray-100 p-3">' +
       '<div class="flex items-start justify-between mb-1.5">' +
         '<div>' +
           '<div class="font-semibold text-sm text-gray-800">' + this._escapeHtml(ev.title) + '</div>' +
           '<div class="text-xs text-gray-400 mt-0.5">' + dateLabel + (timeStr ? ' ' + timeStr : '') + '</div>' +
         '</div>' +
         '<div class="text-right flex-shrink-0">' +
-          '<div class="text-xs font-bold text-blue-600">' + this._formatNum(reqAmount) + '원</div>' +
+          '<div class="text-xs font-bold text-indigo-600">' + this._formatNum(reqAmount) + '원</div>' +
           '<div class="text-xs text-gray-400">청구</div>' +
         '</div>' +
       '</div>' +

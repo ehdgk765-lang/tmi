@@ -176,7 +176,7 @@ const Auth = {
           <div class="relative inline-block mb-3">
             <div class="auth-logo-bg w-24 h-24 rounded-3xl mx-auto" role="img" aria-label="Tennis"></div>
           </div>
-          <h1 class="text-sm font-bold tracking-widest text-blue-600 dark:text-blue-400">테니스에 미친 아이들</h1>
+          <h1 class="text-sm font-bold tracking-widest text-indigo-600 dark:text-indigo-400">테니스에 미친 아이들</h1>
         </div>
 
         <!-- 로그인 카드 -->
@@ -184,41 +184,41 @@ const Auth = {
           <!-- 탭 -->
           <div class="flex border-b border-gray-200">
             <button type="button" id="auth-tab-admin" class="flex-1 py-3 text-sm font-bold text-gray-400 border-b-2 border-transparent hover:text-gray-600 transition">관리자</button>
-            <button type="button" id="auth-tab-member" class="flex-1 py-3 text-sm font-bold text-blue-700 border-b-2 border-blue-700 transition">멤버</button>
+            <button type="button" id="auth-tab-member" class="flex-1 py-3 text-sm font-bold text-indigo-700 border-b-2 border-indigo-700 transition">멤버</button>
           </div>
           <div class="p-6">
           <form id="auth-form" class="space-y-4">
             <div>
               <label class="block text-xs font-semibold text-gray-500 mb-1.5 ml-1">아이디</label>
               <input type="email" id="auth-email" required
-                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 focus:bg-white transition"
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 focus:bg-white transition"
                 placeholder="email@example.com">
             </div>
             <div>
               <label class="block text-xs font-semibold text-gray-500 mb-1.5 ml-1">비밀번호</label>
               <input type="password" id="auth-password" required minlength="6"
-                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 focus:bg-white transition"
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 focus:bg-white transition"
                 placeholder="6자 이상">
             </div>
             <div id="auth-member-name-wrap">
               <label class="block text-xs font-semibold text-gray-500 mb-1.5 ml-1">이름</label>
               <input type="text" autocomplete="off" id="auth-member-name" maxlength="20"
-                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 focus:bg-white transition"
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 focus:bg-white transition"
                 placeholder="멤버 목록에 등록된 본인 이름">
             </div>
             <div id="auth-confirm-wrap" style="display:none">
               <label class="block text-xs font-semibold text-gray-500 mb-1.5 ml-1">비밀번호 확인</label>
               <input type="password" id="auth-password-confirm" minlength="6"
-                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 focus:bg-white transition"
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 focus:bg-white transition"
                 placeholder="비밀번호를 다시 입력">
             </div>
             <label class="flex items-center justify-end gap-1.5 cursor-pointer select-none">
-              <input type="checkbox" id="auth-remember" class="w-4 h-4 rounded border-gray-300 text-blue-700 focus:ring-blue-700 accent-blue-700">
+              <input type="checkbox" id="auth-remember" class="w-4 h-4 rounded border-gray-300 text-indigo-700 focus:ring-indigo-700 accent-indigo-700">
               <span id="auth-remember-label" class="text-xs text-gray-400">아이디/이름 기억하기</span>
             </label>
             <p id="auth-error" class="text-sm text-red-500 hidden"></p>
             <button type="submit" id="auth-submit-btn"
-              class="w-full py-3.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-bold text-lg shadow-sm">
+              class="w-full py-3.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-bold text-lg">
               로그인
             </button>
           </form>
@@ -351,13 +351,13 @@ const Auth = {
     const savedTab = localStorage.getItem('tennis_login_tab');
     if (savedTab === 'admin') {
       isMemberTab = false;
-      tabAdmin.className = 'flex-1 py-3 text-sm font-bold text-blue-700 border-b-2 border-blue-700 transition';
+      tabAdmin.className = 'flex-1 py-3 text-sm font-bold text-indigo-700 border-b-2 border-indigo-700 transition';
       tabMember.className = 'flex-1 py-3 text-sm font-bold text-gray-400 border-b-2 border-transparent hover:text-gray-600 transition';
       memberNameWrap.style.display = 'none';
       container.querySelector('#auth-remember-label').textContent = '아이디 기억하기';
     } else {
       tabAdmin.className = 'flex-1 py-3 text-sm font-bold text-gray-400 border-b-2 border-transparent hover:text-gray-600 transition';
-      tabMember.className = 'flex-1 py-3 text-sm font-bold text-blue-700 border-b-2 border-blue-700 transition';
+      tabMember.className = 'flex-1 py-3 text-sm font-bold text-indigo-700 border-b-2 border-indigo-700 transition';
       memberNameWrap.style.display = '';
       container.querySelector('#auth-remember-label').textContent = '아이디/이름 기억하기';
     }
@@ -374,11 +374,11 @@ const Auth = {
       restoreRemember(toMember);
       if (toMember) {
         tabAdmin.className = 'flex-1 py-3 text-sm font-bold text-gray-400 border-b-2 border-transparent hover:text-gray-600 transition';
-        tabMember.className = 'flex-1 py-3 text-sm font-bold text-blue-700 border-b-2 border-blue-700 transition';
+        tabMember.className = 'flex-1 py-3 text-sm font-bold text-indigo-700 border-b-2 border-indigo-700 transition';
         memberNameWrap.style.display = '';
         rememberLabel.textContent = '아이디/이름 기억하기';
       } else {
-        tabAdmin.className = 'flex-1 py-3 text-sm font-bold text-blue-700 border-b-2 border-blue-700 transition';
+        tabAdmin.className = 'flex-1 py-3 text-sm font-bold text-indigo-700 border-b-2 border-indigo-700 transition';
         tabMember.className = 'flex-1 py-3 text-sm font-bold text-gray-400 border-b-2 border-transparent hover:text-gray-600 transition';
         memberNameWrap.style.display = 'none';
         rememberLabel.textContent = '아이디 기억하기';

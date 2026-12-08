@@ -908,8 +908,8 @@ const Schedule = {
       <div>
         <div id="schedule-header" class="mb-4 pb-1">
           <div class="flex items-start justify-between gap-2">
-            <h3 id="schedule-title" class="text-xl font-bold text-gray-800 cursor-pointer hover:text-green-700 transition flex-1 min-w-0" title="클릭하여 이름 수정">${Results.escapeHtml(tournament.name)} <svg class="w-3.5 h-3.5 inline-block text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></h3>
-            <span class="text-sm font-medium whitespace-nowrap flex-shrink-0 ${isComplete ? 'text-green-600' : 'text-orange-600'}">
+            <h3 id="schedule-title" class="text-xl font-bold text-gray-800 cursor-pointer hover:text-indigo-700 transition flex-1 min-w-0" title="클릭하여 이름 수정">${Results.escapeHtml(tournament.name)} <svg class="w-3.5 h-3.5 inline-block text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></h3>
+            <span class="text-sm font-medium whitespace-nowrap flex-shrink-0 ${isComplete ? 'text-indigo-600' : 'text-orange-600'}">
               ${completedMatches}/${totalMatches} 완료
             </span>
           </div>
@@ -917,7 +917,7 @@ const Schedule = {
             ${tournament.isCustom ? '' : `${tournament.startTime} ~ ${tournament.endTime} · `}코트 ${maxCourts}면 · ${playerInfo}
           </p>
           <div class="flex items-center gap-2 mt-3">
-            <button id="img-download-btn" class="text-sm px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 active:bg-blue-800 transition font-medium flex items-center gap-1">
+            <button id="img-download-btn" class="text-sm px-3 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 active:bg-indigo-800 transition font-medium flex items-center gap-1">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               이미지 저장
             </button>
@@ -976,12 +976,12 @@ const Schedule = {
                       ${items.length > 0
                         ? `<div class="space-y-2">
                             ${items.map(item => this.renderMatchCard(item.match, si, item.mi)).join('')}
-                            <button type="button" class="slot-add-extra-btn w-full py-1.5 border-2 border-dashed border-gray-200 rounded-xl text-xs text-gray-400 hover:border-green-400 hover:text-green-600 hover:bg-green-50/50 transition flex items-center justify-center gap-1" data-slot-idx="${si}" data-court="${c}" style="display:none">
+                            <button type="button" class="slot-add-extra-btn w-full py-1.5 border-2 border-dashed border-gray-200 rounded-xl text-xs text-gray-400 hover:border-indigo-400 hover:text-indigo-600 hover:bg-indigo-50/50 transition flex items-center justify-center gap-1" data-slot-idx="${si}" data-court="${c}" style="display:none">
                               <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                               코트${c}
                             </button>
                           </div>`
-                        : `<button type="button" class="slot-add-match-btn w-full py-2.5 border-2 border-dashed border-gray-200 rounded-xl text-sm text-gray-400 hover:border-green-400 hover:text-green-600 hover:bg-green-50/50 transition flex items-center justify-center gap-1" data-slot-idx="${si}" data-court="${c}" style="display:none">
+                        : `<button type="button" class="slot-add-match-btn w-full py-2.5 border-2 border-dashed border-gray-200 rounded-xl text-sm text-gray-400 hover:border-indigo-400 hover:text-indigo-600 hover:bg-indigo-50/50 transition flex items-center justify-center gap-1" data-slot-idx="${si}" data-court="${c}" style="display:none">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                             대진 추가
                           </button>`}
@@ -1000,7 +1000,7 @@ const Schedule = {
                   if (resting.length === 0) return '';
                   return `<div class="resting-players mt-2 text-xs text-gray-400 flex items-center flex-wrap gap-1" style="display:none">
                     <span class="font-medium text-gray-500 flex-shrink-0">쉬는 멤버:</span>
-                    ${resting.map(n => `<span class="resting-swap inline-block px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full cursor-pointer hover:bg-blue-100 hover:text-blue-700 transition" data-name="${Results.escapeHtml(n)}" data-slot-idx="${si}">${Results.escapeHtml(n)}</span>`).join('')}
+                    ${resting.map(n => `<span class="resting-swap inline-block px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full cursor-pointer hover:bg-green-100 hover:text-green-700 transition" data-name="${Results.escapeHtml(n)}" data-slot-idx="${si}">${Results.escapeHtml(n)}</span>`).join('')}
                   </div>`;
                 })()}
               </div>
@@ -1068,7 +1068,7 @@ const Schedule = {
                         </select>
                       </td>
                       ${slotBusyMap.map(busy => busy.has(p.name)
-                        ? '<td class="text-center py-1.5"><span class="inline-block w-2 h-2 rounded-full bg-green-400"></span></td>'
+                        ? '<td class="text-center py-1.5"><span class="inline-block w-2 h-2 rounded-full bg-indigo-400"></span></td>'
                         : '<td class="text-center py-1.5 text-gray-300">-</td>'
                       ).join('')}
                       <td class="text-center py-1 assign-end-col" style="display:none">
@@ -1083,7 +1083,7 @@ const Schedule = {
               </table>
               </div>
               <div class="assign-regen-wrap px-3 py-2 border-t border-gray-100 flex justify-end" style="display:none">
-                <button type="button" class="assign-regen-btn px-4 py-1.5 text-xs font-medium text-white bg-green-500 rounded-lg hover:bg-green-600 transition shadow-sm">대진표 재생성</button>
+                <button type="button" class="assign-regen-btn px-4 py-1.5 text-xs font-medium text-white bg-indigo-500 rounded-lg hover:bg-indigo-600 transition">대진표 재생성</button>
               </div>
             </div>
           </div>`;
@@ -1094,7 +1094,7 @@ const Schedule = {
           const medalPos = ['0%', '50%', '100%'];
           return `
           <!-- 팀별 통계 -->
-          <div id="stats-section" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm shadow-green-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
+          <div id="stats-section" class="bg-white dark:bg-slate-800 rounded-xl shadow-indigo-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
             <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
               <span class="font-semibold text-gray-700 text-sm">팀별 통계</span>
             </div>
@@ -1117,7 +1117,7 @@ const Schedule = {
                   return '<tr class="border-b border-gray-50 hover:bg-gray-50' + (isComplete && rank < 3 ? (rank === 0 ? ' bg-yellow-50/60' : rank === 1 ? ' bg-gray-50/60' : ' bg-orange-50/60') : '') + '"' + (idx >= 10 ? ' data-expandable="sch-team" style="display:none"' : '') + '>' +
                     '<td class="px-4 py-2 font-medium text-gray-800">' + medalHtml + Results.escapeHtml(s.name) + '</td>' +
                     '<td class="text-center px-2 py-2 text-gray-600">' + s.games + '</td>' +
-                    '<td class="text-center px-2 py-2 text-green-600 font-medium">' + s.wins + '</td>' +
+                    '<td class="text-center px-2 py-2 text-indigo-600 font-medium">' + s.wins + '</td>' +
                     '<td class="text-center px-2 py-2 text-gray-500">' + s.draws + '</td>' +
                     '<td class="text-center px-2 py-2 text-red-500">' + s.losses + '</td>' +
                     '<td class="text-center px-2 py-2 text-purple-600 font-bold">' + s.scorePoints + '</td>' +
@@ -1129,7 +1129,7 @@ const Schedule = {
             ${teamStats.length > 10 ? '<button data-toggle="sch-team" class="w-full py-2 text-sm text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition border-t border-gray-100">더보기 (' + (teamStats.length - 10) + '팀)</button>' : ''}
           </div>
           <!-- 멤버별 통계 -->
-          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm shadow-green-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden">
+          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-indigo-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden">
             <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
               <span class="font-semibold text-gray-700 text-sm">멤버별 통계</span>
             </div>
@@ -1161,16 +1161,16 @@ const Schedule = {
                     '<td class="px-4 py-2 font-medium text-gray-800 sticky left-0 bg-white/95 dark:bg-slate-800/95 z-[1]">' + medalHtml + Results.escapeHtml(s.name) +
                       ' ' + genderBadge(gender) +
                       (isGuest ? ' <span class="text-[10px] px-1 py-0.5 rounded font-medium bg-amber-100 text-amber-700">게</span>' : '') +
-                      (teamName ? ' <span class="text-xs px-1 py-0.5 rounded font-medium bg-green-50 text-green-600 border border-green-200">' + Results.escapeHtml(teamName) + '</span>' : '') +
+                      (teamName ? ' <span class="text-xs px-1 py-0.5 rounded font-medium bg-indigo-50 text-indigo-600 border border-indigo-200">' + Results.escapeHtml(teamName) + '</span>' : '') +
                     '</td>' +
                     '<td class="text-center px-2 py-2 text-gray-600">' + s.games + '</td>' +
                     usedTypes.map(t => '<td class="text-center px-1.5 py-2 text-gray-400">' + (s.byType[t] || 0) + '</td>').join('') +
-                    '<td class="text-center px-2 py-2 text-green-600 font-medium">' + s.wins + '</td>' +
+                    '<td class="text-center px-2 py-2 text-indigo-600 font-medium">' + s.wins + '</td>' +
                     '<td class="text-center px-2 py-2 text-gray-500">' + s.draws + '</td>' +
                     '<td class="text-center px-2 py-2 text-red-500">' + s.losses + '</td>' +
                     '<td class="text-center px-2 py-2 text-purple-600 font-bold">' + s.scorePoints + '</td>' +
                     '<td class="text-center px-2 py-2 text-orange-600 font-medium">' + s.matchPoints + '</td>' +
-                    (canEdit ? '<td class="text-center px-1 py-2"><button class="sch-replace-btn text-xs text-blue-500 hover:text-blue-700 hover:bg-blue-50 px-2 py-1 rounded-lg transition font-medium whitespace-nowrap" data-old-name="' + Results.escapeHtml(s.name) + '">교체</button></td>' : '') +
+                    (canEdit ? '<td class="text-center px-1 py-2"><button class="sch-replace-btn text-xs text-indigo-500 hover:text-indigo-700 hover:bg-indigo-50 px-2 py-1 rounded-lg transition font-medium whitespace-nowrap" data-old-name="' + Results.escapeHtml(s.name) + '">교체</button></td>' : '') +
                   '</tr>';
                 }).join(''); })()}
               </tbody>
@@ -1180,7 +1180,7 @@ const Schedule = {
           </div>`;
         })() : `
         <!-- 멤버별 통계 -->
-        <div id="stats-section" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm shadow-green-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden">
+        <div id="stats-section" class="bg-white dark:bg-slate-800 rounded-xl shadow-indigo-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden">
           <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
             <span class="font-semibold text-gray-700 text-sm">멤버별 통계</span>
           </div>
@@ -1215,12 +1215,12 @@ const Schedule = {
                   '</td>' +
                   '<td class="text-center px-2 py-2 text-gray-600">' + s.games + '</td>' +
                   usedTypes.map(t => '<td class="text-center px-1.5 py-2 text-gray-400">' + (s.byType[t] || 0) + '</td>').join('') +
-                  '<td class="text-center px-2 py-2 text-green-600 font-medium">' + s.wins + '</td>' +
+                  '<td class="text-center px-2 py-2 text-indigo-600 font-medium">' + s.wins + '</td>' +
                   '<td class="text-center px-2 py-2 text-gray-500">' + s.draws + '</td>' +
                   '<td class="text-center px-2 py-2 text-red-500">' + s.losses + '</td>' +
                   '<td class="text-center px-2 py-2 text-purple-600 font-bold">' + s.scorePoints + '</td>' +
                   '<td class="text-center px-2 py-2 text-orange-600 font-medium">' + s.matchPoints + '</td>' +
-                  (canEdit ? '<td class="text-center px-1 py-2"><button class="sch-replace-btn text-xs text-blue-500 hover:text-blue-700 hover:bg-blue-50 px-2 py-1 rounded-lg transition font-medium whitespace-nowrap" data-old-name="' + Results.escapeHtml(s.name) + '">교체</button></td>' : '') +
+                  (canEdit ? '<td class="text-center px-1 py-2"><button class="sch-replace-btn text-xs text-indigo-500 hover:text-indigo-700 hover:bg-indigo-50 px-2 py-1 rounded-lg transition font-medium whitespace-nowrap" data-old-name="' + Results.escapeHtml(s.name) + '">교체</button></td>' : '') +
                 '</tr>';
               }).join(''); })()}
             </tbody>
@@ -1429,18 +1429,18 @@ const Schedule = {
           }
           // 첫 번째 멤버 선택
           selectedPlayer = { el, ...data };
-          el.classList.add('bg-green-200', 'ring-2', 'ring-green-500', 'rounded');
+          el.classList.add('bg-indigo-200', 'ring-2', 'ring-indigo-500', 'rounded');
           // 교체 버튼 삽입 (카드 위 absolute)
           const card = el.closest('.schedule-match-card');
           if (card) {
             const replaceBtn = document.createElement('button');
-            replaceBtn.className = 'replace-player-btn absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 text-xs bg-blue-500 text-white rounded-full hover:bg-blue-600 shadow-md transition z-10';
+            replaceBtn.className = 'replace-player-btn absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 text-xs bg-indigo-500 text-white rounded-full hover:bg-indigo-600 shadow-md transition z-10';
             replaceBtn.textContent = '교체';
             replaceBtn.onclick = (ev) => {
               ev.stopPropagation();
               this._showReplacePlayerPicker(container, tournament, selectedPlayer, () => {
                 if (selectedPlayer) {
-                  selectedPlayer.el.classList.remove('bg-green-200', 'ring-2', 'ring-green-500', 'rounded');
+                  selectedPlayer.el.classList.remove('bg-indigo-200', 'ring-2', 'ring-indigo-500', 'rounded');
                 }
                 container.querySelectorAll('.replace-player-btn').forEach(b => b.remove());
                 selectedPlayer = null;
@@ -1452,7 +1452,7 @@ const Schedule = {
         } else if (selectedPlayer.slotIdx === data.slotIdx && selectedPlayer.matchIdx === data.matchIdx
           && selectedPlayer.team === data.team && selectedPlayer.pos === data.pos) {
           // 같은 멤버 재탭 → 선택 해제
-          selectedPlayer.el.classList.remove('bg-green-200', 'ring-2', 'ring-green-500', 'rounded');
+          selectedPlayer.el.classList.remove('bg-indigo-200', 'ring-2', 'ring-indigo-500', 'rounded');
           container.querySelectorAll('.replace-player-btn').forEach(b => b.remove());
           unhighlightRestingBadges();
           selectedPlayer = null;
@@ -1463,7 +1463,7 @@ const Schedule = {
           const tgtSlot = tournament.timeSlots[tgt.slotIdx];
           if (!srcSlot || !tgtSlot || !srcSlot.matches[src.matchIdx] || !tgtSlot.matches[tgt.matchIdx]) {
             Modal.toast('대진표 데이터가 변경되었습니다. 다시 시도해주세요.', 'error');
-            selectedPlayer.el.classList.remove('bg-green-200', 'ring-2', 'ring-green-500', 'rounded');
+            selectedPlayer.el.classList.remove('bg-indigo-200', 'ring-2', 'ring-indigo-500', 'rounded');
             container.querySelectorAll('.replace-player-btn').forEach(b => b.remove());
             unhighlightRestingBadges();
             selectedPlayer = null;
@@ -1476,7 +1476,7 @@ const Schedule = {
           const sameMatch = src.slotIdx === tgt.slotIdx && src.matchIdx === tgt.matchIdx;
 
           const clearSel = () => {
-            selectedPlayer.el.classList.remove('bg-green-200', 'ring-2', 'ring-green-500', 'rounded');
+            selectedPlayer.el.classList.remove('bg-indigo-200', 'ring-2', 'ring-indigo-500', 'rounded');
             container.querySelectorAll('.replace-player-btn').forEach(b => b.remove());
             unhighlightRestingBadges();
             selectedPlayer = null;
@@ -1575,7 +1575,7 @@ const Schedule = {
           console.error('멤버 교환 오류:', err);
           if (typeof Modal !== 'undefined' && Modal.toast) Modal.toast('멤버 교환 중 오류가 발생했습니다.', 'error');
           if (selectedPlayer) {
-            selectedPlayer.el.classList.remove('bg-green-200', 'ring-2', 'ring-green-500', 'rounded');
+            selectedPlayer.el.classList.remove('bg-indigo-200', 'ring-2', 'ring-indigo-500', 'rounded');
             container.querySelectorAll('.replace-player-btn').forEach(b => b.remove());
             unhighlightRestingBadges();
             selectedPlayer = null;
@@ -1618,7 +1618,7 @@ const Schedule = {
             if (m) { m[pKey] = pVal; m.gameType = pGT; break; }
           }
         });
-        selectedPlayer.el.classList.remove('bg-blue-200', 'ring-2', 'ring-blue-700', 'rounded');
+        selectedPlayer.el.classList.remove('bg-indigo-200', 'ring-2', 'ring-indigo-700', 'rounded');
         container.querySelectorAll('.replace-player-btn').forEach(b => b.remove());
         selectedPlayer = null;
         var latestT2 = Storage.getTournamentById(tournament.id) || tournament;
@@ -1632,7 +1632,7 @@ const Schedule = {
     cards.forEach(card => {
       card.onclick = () => {
         if (selectedPlayer) {
-          selectedPlayer.el.classList.remove('bg-green-200', 'ring-2', 'ring-green-500', 'rounded');
+          selectedPlayer.el.classList.remove('bg-indigo-200', 'ring-2', 'ring-indigo-500', 'rounded');
           container.querySelectorAll('.replace-player-btn').forEach(b => b.remove());
           unhighlightRestingBadges();
           selectedPlayer = null;
@@ -1689,7 +1689,7 @@ const Schedule = {
     container.querySelectorAll('.change-gametype-btn').forEach(btn => {
       if (!canEdit) {
         btn.style.cursor = 'default';
-        btn.classList.remove('cursor-pointer', 'hover:ring-2', 'hover:ring-offset-1', 'hover:ring-green-400');
+        btn.classList.remove('cursor-pointer', 'hover:ring-2', 'hover:ring-offset-1', 'hover:ring-indigo-400');
         return;
       }
       btn.onclick = (e) => {
@@ -1717,12 +1717,12 @@ const Schedule = {
         if (_dragType !== 'card') return;
         e.preventDefault();
         e.dataTransfer.dropEffect = 'move';
-        card.classList.add('ring-2', 'ring-green-500');
+        card.classList.add('ring-2', 'ring-indigo-500');
       };
-      card.ondragleave = () => card.classList.remove('ring-2', 'ring-green-500');
+      card.ondragleave = () => card.classList.remove('ring-2', 'ring-indigo-500');
       card.ondrop = (e) => {
         e.preventDefault();
-        card.classList.remove('ring-2', 'ring-green-500');
+        card.classList.remove('ring-2', 'ring-indigo-500');
         if (_dragType !== 'card') return;
         try {
         const [si, mi] = e.dataTransfer.getData('text/plain').split(',').map(Number);
@@ -1809,13 +1809,13 @@ const Schedule = {
           // 첫 번째 탭: 선택
           _slotSelected = idx;
           const srcSlotEl = handle.closest('.schedule-slot');
-          srcSlotEl.classList.add('ring-2', 'ring-green-500', 'rounded-xl', 'bg-green-50');
-          handle.querySelector('svg').classList.replace('text-gray-300', 'text-green-600');
+          srcSlotEl.classList.add('ring-2', 'ring-indigo-500', 'rounded-xl', 'bg-indigo-50');
+          handle.querySelector('svg').classList.replace('text-gray-300', 'text-indigo-600');
           // 다른 시간대에 힌트
           slotEls.forEach(el => {
             if (parseInt(el.dataset.slot) !== idx) {
-              el.querySelector('.slot-drag-handle svg')?.classList.add('text-green-400');
-              el.classList.add('ring-1', 'ring-dashed', 'ring-green-300', 'rounded-xl');
+              el.querySelector('.slot-drag-handle svg')?.classList.add('text-indigo-400');
+              el.classList.add('ring-1', 'ring-dashed', 'ring-indigo-300', 'rounded-xl');
             }
           });
         } else if (_slotSelected === idx) {
@@ -1832,9 +1832,9 @@ const Schedule = {
 
     const clearSlotSelection = () => {
       slotEls.forEach(el => {
-        el.classList.remove('ring-2', 'ring-1', 'ring-green-500', 'ring-dashed', 'ring-green-300', 'rounded-xl', 'bg-green-50');
+        el.classList.remove('ring-2', 'ring-1', 'ring-indigo-500', 'ring-dashed', 'ring-indigo-300', 'rounded-xl', 'bg-indigo-50');
         const svg = el.querySelector('.slot-drag-handle svg');
-        if (svg) { svg.classList.remove('text-green-600', 'text-green-400'); svg.classList.add('text-gray-300'); }
+        if (svg) { svg.classList.remove('text-indigo-600', 'text-indigo-400'); svg.classList.add('text-gray-300'); }
       });
       _slotSelected = null;
     };
@@ -2581,7 +2581,7 @@ const Schedule = {
           </div>
           <div class="space-y-2">
             ${matches.map(({ match, mi }) => this.renderMatchCard(match, 0, mi)).join('')}
-            <button type="button" class="court-add-match-btn w-full py-2.5 border-2 border-dashed border-gray-200 rounded-xl text-sm text-gray-400 hover:border-green-400 hover:text-green-600 hover:bg-green-50/50 transition flex items-center justify-center gap-1" data-court="${c}">
+            <button type="button" class="court-add-match-btn w-full py-2.5 border-2 border-dashed border-gray-200 rounded-xl text-sm text-gray-400 hover:border-indigo-400 hover:text-indigo-600 hover:bg-indigo-50/50 transition flex items-center justify-center gap-1" data-court="${c}">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
               대진 추가
             </button>
@@ -2646,19 +2646,19 @@ const Schedule = {
     const isWin1 = !isDraw && match.winner === match.player1;
     const isWin2 = !isDraw && match.winner === match.player2;
 
-    const borderColor = isDraw ? 'border-yellow-200' : (hasResult ? 'border-green-200' : 'border-gray-200');
-    const t1Bg = isDraw ? 'bg-yellow-50' : (isWin1 ? 'bg-green-50' : 'bg-gray-50');
-    const t2Bg = isDraw ? 'bg-yellow-50' : (isWin2 ? 'bg-green-50' : 'bg-gray-50');
-    const t1TextClass = isDraw ? 'text-yellow-700' : (isWin1 ? 'text-green-700' : 'text-gray-800');
-    const t2TextClass = isDraw ? 'text-yellow-700' : (isWin2 ? 'text-green-700' : 'text-gray-800');
-    const s1Class = isDraw ? 'text-yellow-600 bg-yellow-100' : (isWin1 ? 'text-green-700 bg-green-100' : 'text-gray-500 bg-gray-100');
-    const s2Class = isDraw ? 'text-yellow-600 bg-yellow-100' : (isWin2 ? 'text-green-700 bg-green-100' : 'text-gray-500 bg-gray-100');
-    const t1Border = isDraw ? 'border-l-2 border-l-yellow-400' : (isWin1 ? 'border-l-2 border-l-green-500' : '');
-    const t2Border = isDraw ? 'border-l-2 border-l-yellow-400' : (isWin2 ? 'border-l-2 border-l-green-500' : '');
-    const resultLabel = isDraw ? '<span class="text-[10px] font-bold text-yellow-500">무</span>' : (isWin1 ? '<span class="text-[10px] font-bold text-green-600">▲</span>' : (isWin2 ? '<span class="text-[10px] font-bold text-green-600">▼</span>' : ''));
+    const borderColor = isDraw ? 'border-yellow-200' : (hasResult ? 'border-indigo-200' : 'border-gray-200');
+    const t1Bg = isDraw ? 'bg-yellow-50' : (isWin1 ? 'bg-indigo-50' : 'bg-gray-50');
+    const t2Bg = isDraw ? 'bg-yellow-50' : (isWin2 ? 'bg-indigo-50' : 'bg-gray-50');
+    const t1TextClass = isDraw ? 'text-yellow-700' : (isWin1 ? 'text-indigo-700' : 'text-gray-800');
+    const t2TextClass = isDraw ? 'text-yellow-700' : (isWin2 ? 'text-indigo-700' : 'text-gray-800');
+    const s1Class = isDraw ? 'text-yellow-600 bg-yellow-100' : (isWin1 ? 'text-indigo-700 bg-indigo-100' : 'text-gray-500 bg-gray-100');
+    const s2Class = isDraw ? 'text-yellow-600 bg-yellow-100' : (isWin2 ? 'text-indigo-700 bg-indigo-100' : 'text-gray-500 bg-gray-100');
+    const t1Border = isDraw ? 'border-l-2 border-l-yellow-400' : (isWin1 ? 'border-l-2 border-l-indigo-500' : '');
+    const t2Border = isDraw ? 'border-l-2 border-l-yellow-400' : (isWin2 ? 'border-l-2 border-l-indigo-500' : '');
+    const resultLabel = isDraw ? '<span class="text-[10px] font-bold text-yellow-500">무</span>' : (isWin1 ? '<span class="text-[10px] font-bold text-indigo-600">▲</span>' : (isWin2 ? '<span class="text-[10px] font-bold text-indigo-600">▼</span>' : ''));
 
     const myMatchClass = isMember && isMyMatch ? 'my-match' : '';
-    const myBorderColor = isMember && isMyMatch ? 'border-blue-400 ring-2 ring-blue-200' : borderColor;
+    const myBorderColor = isMember && isMyMatch ? 'border-indigo-400 ring-2 ring-indigo-200' : borderColor;
 
     return `
       <div class="schedule-match-card ${myMatchClass} relative bg-white border ${myBorderColor} rounded-xl p-3 cursor-pointer hover:shadow-md transition"
@@ -2667,11 +2667,11 @@ const Schedule = {
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
         ${cfg ? `<div class="flex items-center mb-2 pr-5">
-          <span class="change-gametype-btn text-xs px-2 py-0.5 rounded-full font-medium ${cfg.badgeClass} cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-green-400 transition" data-match-id="${match.id}">${cfg.label}</span>
+          <span class="change-gametype-btn text-xs px-2 py-0.5 rounded-full font-medium ${cfg.badgeClass} cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-indigo-400 transition" data-match-id="${match.id}">${cfg.label}</span>
         </div>` : ''}
         <div class="space-y-0.5">
           <div class="${t1Bg} ${t1Border} rounded-lg px-2 ${t1TeamName ? 'pt-1.5 pb-2' : 'py-2'}">
-            ${t1TeamName ? `<div class="text-center mb-1"><span class="inline-block text-[10px] leading-tight px-1.5 py-0.5 rounded bg-green-50 text-green-600 border border-green-200 font-medium">${t1TeamName}</span></div>` : ''}
+            ${t1TeamName ? `<div class="text-center mb-1"><span class="inline-block text-[10px] leading-tight px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-200 font-medium">${t1TeamName}</span></div>` : ''}
             <div class="text-sm sm:text-xs font-medium ${t1TextClass} text-center">
               ${t1Html}
             </div>
@@ -2684,7 +2684,7 @@ const Schedule = {
               : `<span class="text-xs text-gray-300 font-medium">vs</span>`}
           </div>
           <div class="${t2Bg} ${t2Border} rounded-lg px-2 ${t2TeamName ? 'pt-1.5 pb-2' : 'py-2'}">
-            ${t2TeamName ? `<div class="text-center mb-1"><span class="inline-block text-[10px] leading-tight px-1.5 py-0.5 rounded bg-green-50 text-green-600 border border-green-200 font-medium">${t2TeamName}</span></div>` : ''}
+            ${t2TeamName ? `<div class="text-center mb-1"><span class="inline-block text-[10px] leading-tight px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-200 font-medium">${t2TeamName}</span></div>` : ''}
             <div class="text-sm sm:text-xs font-medium ${t2TextClass} text-center">
               ${t2Html}
             </div>
@@ -2717,17 +2717,17 @@ const Schedule = {
         const _gender = pd ? pd.gender : (tournament.males?.includes(name) ? 'M' : tournament.females?.includes(name) ? 'F' : null);
         const tn = name ? _teamMap[name] : null;
         if (name) {
-          return `<div class="am-player-slot flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-xl cursor-pointer hover:bg-green-50 transition" data-key="${key}">
+          return `<div class="am-player-slot flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-xl cursor-pointer hover:bg-indigo-50 transition" data-key="${key}">
             <div class="flex items-center gap-2">
               <span class="text-sm text-gray-800 font-medium">${Results.escapeHtml(name)}</span>
               ${_gender ? `${genderBadge(_gender)}` : ''}
               ${tournament.guests?.includes(name) ? '<span class="text-[10px] px-1 py-0.5 rounded font-medium bg-amber-100 text-amber-700">게</span>' : ''}
-              ${tn ? `<span class="text-xs px-1.5 py-0.5 rounded font-medium bg-green-50 text-green-600 border border-green-200">${Results.escapeHtml(tn)}</span>` : ''}
+              ${tn ? `<span class="text-xs px-1.5 py-0.5 rounded font-medium bg-indigo-50 text-indigo-600 border border-indigo-200">${Results.escapeHtml(tn)}</span>` : ''}
             </div>
             <button type="button" class="am-remove-player text-red-400 hover:text-red-600 text-xs" data-key="${key}">✕</button>
           </div>`;
         }
-        return `<div class="am-player-slot flex items-center px-3 py-2.5 border border-dashed border-gray-300 rounded-xl cursor-pointer hover:bg-green-50 transition" data-key="${key}">
+        return `<div class="am-player-slot flex items-center px-3 py-2.5 border border-dashed border-gray-300 rounded-xl cursor-pointer hover:bg-indigo-50 transition" data-key="${key}">
           <span class="text-sm text-gray-300 italic">${label}</span>
         </div>`;
       };
@@ -2750,7 +2750,7 @@ const Schedule = {
               : `<div class="grid grid-cols-2 gap-3">
                   <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">시간대</label>
-                    <select id="am-slot" class="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-green-500">
+                    <select id="am-slot" class="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-indigo-500">
                       ${tournament.timeSlots.map((s, i) =>
                         `<option value="${i}" ${i === selectedSlot ? 'selected' : ''}>${s.time}</option>`
                       ).join('')}
@@ -2762,7 +2762,7 @@ const Schedule = {
                       ${Object.entries(SCHEDULE_GAME_TYPES).filter(([, cfg]) => !!cfg.singles === isSingles).map(([key, cfg]) =>
                         `<label class="cursor-pointer">
                           <input type="radio" name="am-gametype" value="${key}" ${key === selectedGameType ? 'checked' : ''} class="sr-only peer">
-                          <div class="px-2.5 py-1.5 rounded-lg text-xs font-medium border-2 border-gray-200 peer-checked:border-green-500 peer-checked:bg-green-50 transition">${cfg.icon} ${cfg.label}</div>
+                          <div class="px-2.5 py-1.5 rounded-lg text-xs font-medium border-2 border-gray-200 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">${cfg.icon} ${cfg.label}</div>
                         </label>`
                       ).join('')}
                     </div>
@@ -2776,7 +2776,7 @@ const Schedule = {
                 ${Array.from({length: tournament.courts}, (_, i) => `
                   <label class="flex-1 cursor-pointer">
                     <input type="radio" name="am-court" value="${i + 1}" ${i + 1 === selectedCourt ? 'checked' : ''} class="sr-only peer">
-                    <div class="border-2 border-gray-200 rounded-xl py-2 text-center peer-checked:border-green-500 peer-checked:bg-green-50 transition text-sm font-medium">${i + 1}번</div>
+                    <div class="border-2 border-gray-200 rounded-xl py-2 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition text-sm font-medium">${i + 1}번</div>
                   </label>
                 `).join('')}
               </div>
@@ -2802,7 +2802,7 @@ const Schedule = {
           </div>
           <div class="flex gap-3 px-3 sm:px-5 py-3 border-t border-gray-100 flex-shrink-0">
             <button type="button" class="flex-1 py-2.5 bg-gray-100 text-gray-600 rounded-xl text-sm font-medium hover:bg-gray-200 transition am-cancel">취소</button>
-            <button type="button" class="flex-1 py-2.5 bg-green-600 text-white rounded-xl text-sm font-medium hover:bg-green-700 transition am-submit">추가</button>
+            <button type="button" class="flex-1 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition am-submit">추가</button>
           </div>
         </div>`;
     };
@@ -2981,9 +2981,9 @@ const Schedule = {
           <div class="mb-3">
             <div class="flex gap-2">
               <input type="text" autocomplete="off" id="amp-search" placeholder="이름 검색 또는 직접 입력..."
-                class="flex-1 px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                class="flex-1 px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
               <button type="button" id="amp-custom-add"
-                class="px-4 py-2 bg-green-600 text-white rounded-xl text-sm font-medium hover:bg-green-700 transition whitespace-nowrap">추가</button>
+                class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition whitespace-nowrap">추가</button>
             </div>
           </div>
         </div>
@@ -2997,11 +2997,11 @@ const Schedule = {
                 const isDisabled = isUsed || isBusy;
                 const tn = _teamMap[p.name];
                 return `
-                  <div class="amp-option flex items-center px-3 py-2.5 ${isDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-green-50'} transition"
+                  <div class="amp-option flex items-center px-3 py-2.5 ${isDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-indigo-50'} transition"
                     data-name="${Results.escapeHtml(p.name)}" data-used="${isDisabled}">
                     <span class="text-sm text-gray-800">${Results.escapeHtml(p.name)}</span>
                     <span class="ml-2">${genderBadge(p.gender)}</span>
-                    ${tn ? `<span class="ml-1 text-xs px-1.5 py-0.5 rounded font-medium bg-green-50 text-green-600 border border-green-200">${Results.escapeHtml(tn)}</span>` : ''}
+                    ${tn ? `<span class="ml-1 text-xs px-1.5 py-0.5 rounded font-medium bg-indigo-50 text-indigo-600 border border-indigo-200">${Results.escapeHtml(tn)}</span>` : ''}
                     ${isUsed ? '<span class="ml-auto text-xs text-gray-400">선택됨</span>' : ''}
                     ${isBusy ? '<span class="ml-auto text-xs text-gray-400">같은 시간대</span>' : ''}
                   </div>`;
@@ -3098,7 +3098,7 @@ const Schedule = {
         <h3 class="text-lg font-bold text-center mb-3">${pickerTitle}</h3>
         <div class="mb-3">
           <input type="text" autocomplete="off" id="amp-search" placeholder="이름 검색..."
-            class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
         </div>
         ${visiblePlayers.length > 0 ? `
           <div class="text-xs text-gray-400 mb-2">등록된 멤버</div>
@@ -3108,12 +3108,12 @@ const Schedule = {
               const isSelf = p.name === oldName;
               const tn = _teamMap[p.name];
               return `
-                <div class="amp-option flex items-center px-3 py-2.5 ${isDup || isSelf ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-blue-50'} transition"
+                <div class="amp-option flex items-center px-3 py-2.5 ${isDup || isSelf ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-indigo-50'} transition"
                   data-name="${Results.escapeHtml(p.name)}" data-disabled="${isDup || isSelf}">
                   <span class="text-sm text-gray-800">${Results.escapeHtml(p.name)}</span>
                   <span class="ml-2">${genderBadge(p.gender)}</span>
 
-                  ${tn ? `<span class="ml-1 text-xs px-1.5 py-0.5 rounded font-medium bg-green-50 text-green-600 border border-green-200">${Results.escapeHtml(tn)}</span>` : ''}
+                  ${tn ? `<span class="ml-1 text-xs px-1.5 py-0.5 rounded font-medium bg-indigo-50 text-indigo-600 border border-indigo-200">${Results.escapeHtml(tn)}</span>` : ''}
                   ${isSelf ? '<span class="ml-auto text-xs text-gray-400">현재</span>' : ''}
                   ${isDup ? '<span class="ml-auto text-xs text-gray-400">같은 시간대</span>' : ''}
                 </div>`;
@@ -3216,7 +3216,7 @@ const Schedule = {
         <div class="grid grid-cols-2 gap-2 mb-4">
           ${Object.entries(SCHEDULE_GAME_TYPES).filter(([, cfg]) => !!cfg.singles === !!tournament.isSingles).map(([key, cfg]) =>
             `<button type="button" class="cgt-option px-3 py-3 rounded-xl text-sm font-medium border-2 transition
-              ${match.gameType === key ? 'border-green-500 bg-green-50' : 'border-gray-200 hover:border-gray-300'}"
+              ${match.gameType === key ? 'border-indigo-500 bg-indigo-50' : 'border-gray-200 hover:border-gray-300'}"
               data-type="${key}">
               <span class="text-lg">${cfg.icon}</span>
               <span class="ml-1">${cfg.label}</span>
@@ -3263,7 +3263,7 @@ const Schedule = {
       ? '<span class="text-[10px] px-1 py-0.5 rounded font-medium bg-blue-100 text-blue-700 ml-1">남</span>'
       : g === 'F' ? '<span class="text-[10px] px-1 py-0.5 rounded font-medium bg-pink-100 text-pink-700 ml-1">여</span>' : '';
     const renderCandidates = (list, gender) => list.map(p =>
-      '<button class="replace-candidate w-full text-left px-3 py-2.5 text-sm rounded-xl hover:bg-blue-50 active:bg-blue-100 transition truncate flex items-center" data-name="' + Results.escapeHtml(p.name) + '" data-gender="' + (gender || '') + '">' +
+      '<button class="replace-candidate w-full text-left px-3 py-2.5 text-sm rounded-xl hover:bg-indigo-50 active:bg-indigo-100 transition truncate flex items-center" data-name="' + Results.escapeHtml(p.name) + '" data-gender="' + (gender || '') + '">' +
         Results.escapeHtml(p.name) + genderBadge(gender) +
       '</button>'
     ).join('');
@@ -3282,13 +3282,13 @@ const Schedule = {
         '<div class="px-4 py-3 border-b border-gray-100 flex-shrink-0">' +
           '<p class="text-xs text-gray-500 mb-2">게스트 또는 새 멤버로 교체</p>' +
           '<div class="flex gap-1.5">' +
-            '<input type="text" id="replace-custom-input" class="flex-1 min-w-0 px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="이름 입력" autocomplete="off">' +
+            '<input type="text" id="replace-custom-input" class="flex-1 min-w-0 px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="이름 입력" autocomplete="off">' +
             '<select id="replace-gender-select" class="px-2 py-2 border border-gray-300 rounded-xl text-sm">' +
               '<option value="M">남</option>' +
               '<option value="F">여</option>' +
             '</select>' +
             '<label class="flex items-center gap-1 text-xs text-amber-700 whitespace-nowrap"><input type="checkbox" id="replace-guest-cb" class="w-3.5 h-3.5 rounded border-gray-300 text-amber-500" checked>게스트</label>' +
-            '<button id="replace-custom-btn" class="px-3 py-2 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 active:scale-95 transition flex-shrink-0">교체</button>' +
+            '<button id="replace-custom-btn" class="px-3 py-2 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 active:scale-95 transition flex-shrink-0">교체</button>' +
           '</div>' +
         '</div>' +
         (listHtml.indexOf('replace-candidate') >= 0 ? '<div class="px-4 pt-2 flex-shrink-0"><p class="text-xs text-gray-500">기존 멤버에서 선택</p></div>' : '') +

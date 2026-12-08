@@ -144,10 +144,10 @@ var Notification_ = {
     var banner = document.createElement('div');
     banner.id = 'notif-permission-banner';
     banner.className = 'fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto ' +
-      'bg-white border border-blue-200 rounded-xl shadow-lg p-3 flex items-center gap-3';
+      'bg-white border border-indigo-200 rounded-xl shadow-lg p-3 flex items-center gap-3';
     banner.innerHTML =
-      '<div class="flex-shrink-0 w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center">' +
-        '<svg class="w-4.5 h-4.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
+      '<div class="flex-shrink-0 w-9 h-9 rounded-full bg-indigo-50 flex items-center justify-center">' +
+        '<svg class="w-4.5 h-4.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
           '<path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>' +
         '</svg>' +
       '</div>' +
@@ -155,7 +155,7 @@ var Notification_ = {
         '<p class="text-sm font-semibold text-gray-800">알림을 받으시겠습니까?</p>' +
         '<p class="text-xs text-gray-500">참석 승격, 마감 등 중요한 알림을 받을 수 있습니다.</p>' +
       '</div>' +
-      '<button id="notif-banner-yes" class="px-3 py-1.5 text-xs font-bold text-white bg-blue-600 rounded-lg hover:bg-blue-700 active:scale-95 transition flex-shrink-0">허용</button>' +
+      '<button id="notif-banner-yes" class="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:scale-95 transition flex-shrink-0">허용</button>' +
       '<button id="notif-banner-no" class="p-1 text-gray-400 hover:text-gray-600 flex-shrink-0">' +
         '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
       '</button>';

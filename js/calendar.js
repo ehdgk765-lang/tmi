@@ -168,7 +168,7 @@ const Calendar = {
           '</button>' +
           '<h2 class="text-xl font-bold text-gray-800">' + monthLabel + '</h2>' +
           '<div class="flex items-center gap-1">' +
-            (isClubUser ? '<button id="cal-filter-mine" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition' + (this._filterMine ? ' bg-blue-500 text-white border-blue-500' : ' border-gray-200 text-gray-400 hover:border-blue-300 hover:text-blue-500') + '">내 일정</button>' : '') +
+            (isClubUser ? '<button id="cal-filter-mine" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition' + (this._filterMine ? ' bg-indigo-500 text-white border-indigo-500' : ' border-gray-200 text-gray-400 hover:border-indigo-300 hover:text-indigo-500') + '">내 일정</button>' : '') +
             '<button id="cal-next" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition text-gray-500">' +
               '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
             '</button>' +
@@ -182,16 +182,16 @@ const Calendar = {
           '<div class="calendar-weekday">수</div>' +
           '<div class="calendar-weekday">목</div>' +
           '<div class="calendar-weekday">금</div>' +
-          '<div class="calendar-weekday text-blue-400">토</div>' +
+          '<div class="calendar-weekday text-indigo-400">토</div>' +
         '</div>' +
         // 날짜 그리드
         '<div class="calendar-grid calendar-dates mb-6">' + calendarGrid + '</div>' +
         // 선택 날짜 일정
-        '<div class="bg-white rounded-xl border border-gray-100 shadow-sm p-4">' +
+        '<div class="bg-white rounded-xl border border-gray-100 p-4">' +
           '<div class="flex items-center justify-between mb-3">' +
             '<h3 class="font-bold text-gray-800">' + this._formatDisplayDate(this._selectedDate) + '</h3>' +
             '<div class="flex items-center gap-1.5">' +
-              (isAdmin ? '<button id="cal-add-event" class="px-3 py-1.5 bg-blue-500 text-white text-xs font-semibold rounded-lg hover:bg-blue-600 transition">+ 일정 추가</button>' : '') +
+              (isAdmin ? '<button id="cal-add-event" class="px-3 py-1.5 bg-indigo-500 text-white text-xs font-semibold rounded-lg hover:bg-indigo-600 transition">+ 일정 추가</button>' : '') +
             '</div>' +
           '</div>' +
           '<div id="cal-events-list">' + eventsList + '</div>' +
@@ -439,7 +439,7 @@ const Calendar = {
         } else if (isWaiting) {
           attendBtn = '<button class="cal-cancel-waitlist-btn mt-2 w-full py-1.5 text-xs font-semibold rounded-lg border border-yellow-300 text-yellow-600 hover:bg-red-50 hover:border-red-300 hover:text-red-500 transition whitespace-nowrap" data-id="' + ev.id + '">대기 취소</button>';
         } else if (!isFull && !isGenderFull) {
-          attendBtn = '<button class="cal-attend-btn mt-2 w-full py-1.5 text-xs font-semibold rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition whitespace-nowrap" data-id="' + ev.id + '">참석</button>';
+          attendBtn = '<button class="cal-attend-btn mt-2 w-full py-1.5 text-xs font-semibold rounded-lg bg-indigo-500 text-white hover:bg-indigo-600 transition whitespace-nowrap" data-id="' + ev.id + '">참석</button>';
         } else {
           attendBtn = '<button class="cal-waitlist-btn mt-2 w-full py-1.5 text-xs font-semibold rounded-lg bg-yellow-500 text-yellow-900 hover:bg-yellow-600 transition whitespace-nowrap" data-id="' + ev.id + '">대기 신청</button>';
         }
@@ -449,7 +449,7 @@ const Calendar = {
       var addParticipantBtn = '';
       var isEventHost = memberName && ev.host === memberName;
       if ((isAdmin || isEventHost) && !isAttendDisabled) {
-        addParticipantBtn = '<button class="cal-add-participant-btn mt-1.5 w-full py-1.5 text-xs font-semibold rounded-lg border border-dashed border-gray-300 text-gray-400 hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50/50 transition flex items-center justify-center gap-1 whitespace-nowrap" data-id="' + ev.id + '">' +
+        addParticipantBtn = '<button class="cal-add-participant-btn mt-1.5 w-full py-1.5 text-xs font-semibold rounded-lg border border-dashed border-gray-300 text-gray-400 hover:border-indigo-400 hover:text-indigo-500 hover:bg-indigo-50/50 transition flex items-center justify-center gap-1 whitespace-nowrap" data-id="' + ev.id + '">' +
           '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>' +
           '참석자 관리</button>';
       }
@@ -458,8 +458,8 @@ const Calendar = {
       var cardExtra = '';
       var statusBadge = '';
       if (isAttending) {
-        cardExtra = ' ring-2 ring-blue-400 ring-inset';
-        statusBadge = '<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500 text-white">참석 중</span>';
+        cardExtra = ' ring-2 ring-indigo-400 ring-inset';
+        statusBadge = '<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500 text-white">참석 중</span>';
       } else if (isWaiting) {
         cardExtra = ' ring-2 ring-yellow-400 ring-inset';
         statusBadge = '<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-400 text-yellow-900">대기 중</span>';
@@ -482,15 +482,15 @@ const Calendar = {
         if (!canEditThis && !canDeleteThis && !canBracket && !canSettlement && !showShare) return '';
         return '<div class="flex gap-0.5 flex-shrink-0 ml-auto">' +
           (showShare ?
-            '<button class="cal-share-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/60 transition text-gray-400 hover:text-blue-500" data-id="' + ev.id + '" title="공유">' +
+            '<button class="cal-share-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/60 transition text-gray-400 hover:text-indigo-500" data-id="' + ev.id + '" title="공유">' +
               '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>' +
             '</button>' : '') +
           (canBracket ?
-            '<button class="cal-bracket-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-blue-100 transition text-gray-400 hover:text-blue-600" data-id="' + ev.id + '" title="대진표 생성">' +
+            '<button class="cal-bracket-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-indigo-100 transition text-gray-400 hover:text-indigo-600" data-id="' + ev.id + '" title="대진표 생성">' +
               '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 6v12M16 6v12"/></svg>' +
             '</button>' : '') +
           (canSettlement ?
-            '<button class="cal-settlement-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-green-100 transition ' + (hasSettlement ? 'text-green-500' : 'text-gray-400') + ' hover:text-green-600" data-id="' + ev.id + '" title="정산서">' +
+            '<button class="cal-settlement-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-indigo-100 transition ' + (hasSettlement ? 'text-indigo-500' : 'text-gray-400') + ' hover:text-indigo-600" data-id="' + ev.id + '" title="정산서">' +
               '<svg class="w-3.5 h-3.5" fill="' + (hasSettlement ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>' +
             '</button>' : '') +
           (canEditThis ?
@@ -533,7 +533,7 @@ const Calendar = {
             '<span class="cal-memo-author">' + this._escapeHtml(memo.name) + '</span>' +
             '<span class="cal-memo-time">' + memoTimeStr + '</span>' +
             ((canEditMemo || canDeleteMemo) ? '<span class="ml-auto flex gap-0.5">' +
-              (canEditMemo ? '<button class="cal-memo-edit text-gray-300 hover:text-blue-400 transition" data-id="' + ev.id + '" data-memo-id="' + mk + '" title="수정"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>' : '') +
+              (canEditMemo ? '<button class="cal-memo-edit text-gray-300 hover:text-indigo-400 transition" data-id="' + ev.id + '" data-memo-id="' + mk + '" title="수정"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>' : '') +
               (canDeleteMemo ? '<button class="cal-memo-delete text-gray-300 hover:text-red-400 transition" data-id="' + ev.id + '" data-memo-id="' + mk + '" title="삭제"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>' : '') +
             '</span>' : '') +
           '</div>' +
@@ -544,8 +544,8 @@ const Calendar = {
       var memoInputHtml = '';
       if ((isClub && memberName) || isAdmin) {
         memoInputHtml = '<div class="flex gap-1.5 mt-2">' +
-          '<input type="text" class="cal-memo-input flex-1 px-2.5 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:ring-1 focus:ring-blue-300 focus:border-blue-300 outline-none" data-id="' + ev.id + '" placeholder="메모를 입력하세요..." maxlength="200">' +
-          '<button class="cal-memo-submit flex-shrink-0 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-gray-100 text-gray-500 hover:bg-blue-500 hover:text-white transition" data-id="' + ev.id + '">전송</button>' +
+          '<input type="text" class="cal-memo-input flex-1 px-2.5 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:ring-1 focus:ring-indigo-300 focus:border-indigo-300 outline-none" data-id="' + ev.id + '" placeholder="메모를 입력하세요..." maxlength="200">' +
+          '<button class="cal-memo-submit flex-shrink-0 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-gray-100 text-gray-500 hover:bg-indigo-500 hover:text-white transition" data-id="' + ev.id + '">전송</button>' +
         '</div>';
       }
 
@@ -563,7 +563,7 @@ const Calendar = {
       }
       var hasMemos = memoCount > 0;
       memoHtml = '<div class="cal-memo-section mt-2' + (hasMemos ? ' has-memos' : '') + '" data-id="' + ev.id + '">' +
-        '<button class="cal-memo-toggle w-full flex items-center gap-1 text-xs ' + (hasMemos ? 'text-blue-500 hover:text-blue-700' : 'text-gray-400 hover:text-gray-600') + ' transition py-1" data-id="' + ev.id + '">' +
+        '<button class="cal-memo-toggle w-full flex items-center gap-1 text-xs ' + (hasMemos ? 'text-indigo-500 hover:text-indigo-700' : 'text-gray-400 hover:text-gray-600') + ' transition py-1" data-id="' + ev.id + '">' +
           '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>' +
           '<span>메모' + (memoCount > 0 ? ' <span class="cal-memo-badge">' + memoCount + '</span>' : '') + '</span>' +
           '<svg class="w-3 h-3 ml-auto cal-memo-chevron transition-transform' + (isMemoOpen ? ' rotate-180' : '') + '" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>' +
@@ -892,8 +892,8 @@ const Calendar = {
         textEl.style.display = 'none';
         var editWrap = document.createElement('div');
         editWrap.className = 'flex gap-1.5 mt-1';
-        editWrap.innerHTML = '<input type="text" class="cal-memo-edit-input flex-1 px-2 py-1 text-xs border border-blue-300 rounded-lg bg-white focus:ring-1 focus:ring-blue-300 outline-none" maxlength="200" value="">' +
-          '<button class="cal-memo-edit-save flex-shrink-0 px-2 py-1 text-xs font-semibold rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition">저장</button>' +
+        editWrap.innerHTML = '<input type="text" class="cal-memo-edit-input flex-1 px-2 py-1 text-xs border border-indigo-300 rounded-lg bg-white focus:ring-1 focus:ring-indigo-300 outline-none" maxlength="200" value="">' +
+          '<button class="cal-memo-edit-save flex-shrink-0 px-2 py-1 text-xs font-semibold rounded-lg bg-indigo-500 text-white hover:bg-indigo-600 transition">저장</button>' +
           '<button class="cal-memo-edit-cancel flex-shrink-0 px-2 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-500 hover:bg-gray-200 transition">취소</button>';
         item.appendChild(editWrap);
         var editInput = editWrap.querySelector('.cal-memo-edit-input');
@@ -989,7 +989,7 @@ const Calendar = {
         '<div class="p-3 sm:p-4 space-y-2.5">' +
         '<h3 class="text-base font-bold text-gray-800">' + (isEdit ? '일정 수정' : '일정 추가') + '</h3>' +
         // 제목
-        '<input type="text" autocomplete="off" id="event-title" class="w-full px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-blue-700 transition" placeholder="일정 제목" value="' + this._escapeAttr(ev.title) + '">' +
+        '<input type="text" autocomplete="off" id="event-title" class="w-full px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-indigo-700 transition" placeholder="일정 제목" value="' + this._escapeAttr(ev.title) + '">' +
         // 코트 (칩 멀티선택) + 호스트 (검색)
         '<div class="flex gap-1.5">' +
           (courts.length > 0 ?
@@ -1000,7 +1000,7 @@ const Calendar = {
             '</div>'
           : '') +
           '<div class="relative flex-1 min-w-0">' +
-            '<input type="text" autocomplete="off" id="event-host-input" class="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-blue-700 transition" placeholder="호스트 검색" value="' + this._escapeAttr(ev.host || '') + '">' +
+            '<input type="text" autocomplete="off" id="event-host-input" class="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-indigo-700 transition" placeholder="호스트 검색" value="' + this._escapeAttr(ev.host || '') + '">' +
             '<input type="hidden" id="event-host-value" value="' + this._escapeAttr(ev.host || '') + '">' +
             '<div id="event-host-dropdown" class="absolute left-0 right-0 top-full mt-0.5 bg-white border border-gray-200 rounded-lg shadow-lg max-h-36 overflow-y-auto z-10 hidden"></div>' +
           '</div>' +
@@ -1012,17 +1012,17 @@ const Calendar = {
         '</div>' +
         // 날짜 + 인원
         '<div class="flex gap-1.5 items-center">' +
-          '<input type="date" id="event-date" class="flex-1 min-w-0 px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-blue-700 transition" value="' + ev.date + '">' +
+          '<input type="date" id="event-date" class="flex-1 min-w-0 px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-indigo-700 transition" value="' + ev.date + '">' +
           '<span class="text-xs text-gray-400 flex-shrink-0">인원</span>' +
-          '<input type="number" id="event-max" class="w-14 px-2 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-blue-700 transition" min="0" value="' + ((ev.maxParticipants || 0) >= 999 ? 0 : (ev.maxParticipants || 0)) + '"' + (((ev.maxMale || 0) > 0 || (ev.maxFemale || 0) > 0) ? ' readonly style="background:#f3f4f6"' : '') + ((ev.maxParticipants || 0) >= 999 ? ' disabled style="background:#f3f4f6"' : '') + '>' +
-          '<label class="flex items-center gap-0.5 flex-shrink-0 cursor-pointer"><input type="checkbox" id="event-unlimited" class="w-3.5 h-3.5 rounded accent-blue-500"' + ((ev.maxParticipants || 0) >= 999 ? ' checked' : '') + '><span class="text-xs text-gray-400">제한없음</span></label>' +
+          '<input type="number" id="event-max" class="w-14 px-2 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-indigo-700 transition" min="0" value="' + ((ev.maxParticipants || 0) >= 999 ? 0 : (ev.maxParticipants || 0)) + '"' + (((ev.maxMale || 0) > 0 || (ev.maxFemale || 0) > 0) ? ' readonly style="background:#f3f4f6"' : '') + ((ev.maxParticipants || 0) >= 999 ? ' disabled style="background:#f3f4f6"' : '') + '>' +
+          '<label class="flex items-center gap-0.5 flex-shrink-0 cursor-pointer"><input type="checkbox" id="event-unlimited" class="w-3.5 h-3.5 rounded accent-indigo-500"' + ((ev.maxParticipants || 0) >= 999 ? ' checked' : '') + '><span class="text-xs text-gray-400">제한없음</span></label>' +
         '</div>' +
         // 남/여 인원 (성별 제한)
         '<div class="flex gap-1.5 items-center">' +
           '<span class="text-xs text-blue-500 flex-shrink-0 font-semibold">남</span>' +
-          '<input type="number" id="event-max-male" class="w-14 px-2 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-blue-700 transition" min="0" value="' + (ev.maxMale || 0) + '">' +
+          '<input type="number" id="event-max-male" class="w-14 px-2 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-indigo-700 transition" min="0" value="' + (ev.maxMale || 0) + '">' +
           '<span class="text-xs text-pink-500 flex-shrink-0 font-semibold">여</span>' +
-          '<input type="number" id="event-max-female" class="w-14 px-2 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-blue-700 transition" min="0" value="' + (ev.maxFemale || 0) + '">' +
+          '<input type="number" id="event-max-female" class="w-14 px-2 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-indigo-700 transition" min="0" value="' + (ev.maxFemale || 0) + '">' +
           '<span class="text-xs text-gray-300 flex-shrink-0">남+여=인원</span>' +
         '</div>' +
         // 시간 범위
@@ -1030,31 +1030,31 @@ const Calendar = {
           '<div class="space-y-1.5">' +
             '<div class="flex items-center gap-1">' +
               '<span class="text-xs text-gray-400 w-6 flex-shrink-0">시작</span>' +
-              '<select id="event-start-hour" class="px-1.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-blue-700 transition bg-white">' + startHOpts + '</select>' +
+              '<select id="event-start-hour" class="px-1.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-indigo-700 transition bg-white">' + startHOpts + '</select>' +
               '<span class="text-gray-300 text-xs">:</span>' +
-              '<input type="number" id="event-start-min" class="w-12 px-1.5 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-blue-700 transition" min="0" max="59" placeholder="00" value="' + (ev.startTime ? startM : '') + '">' +
-              '<button type="button" class="min-quick-btn px-2 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-500 hover:border-blue-600 hover:bg-blue-50 transition" data-target="event-start-min" data-val="00">:00</button>' +
-              '<button type="button" class="min-quick-btn px-2 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-500 hover:border-blue-600 hover:bg-blue-50 transition" data-target="event-start-min" data-val="30">:30</button>' +
+              '<input type="number" id="event-start-min" class="w-12 px-1.5 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-indigo-700 transition" min="0" max="59" placeholder="00" value="' + (ev.startTime ? startM : '') + '">' +
+              '<button type="button" class="min-quick-btn px-2 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-500 hover:border-indigo-600 hover:bg-indigo-50 transition" data-target="event-start-min" data-val="00">:00</button>' +
+              '<button type="button" class="min-quick-btn px-2 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-500 hover:border-indigo-600 hover:bg-indigo-50 transition" data-target="event-start-min" data-val="30">:30</button>' +
             '</div>' +
             '<div class="flex items-center gap-1">' +
               '<span class="text-xs text-gray-400 w-6 flex-shrink-0">종료</span>' +
-              '<select id="event-end-hour" class="px-1.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-blue-700 transition bg-white">' + endHOpts + '</select>' +
+              '<select id="event-end-hour" class="px-1.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-indigo-700 transition bg-white">' + endHOpts + '</select>' +
               '<span class="text-gray-300 text-xs">:</span>' +
-              '<input type="number" id="event-end-min" class="w-12 px-1.5 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-blue-700 transition" min="0" max="59" placeholder="00" value="' + (ev.endTime ? endM : '') + '">' +
-              '<button type="button" class="min-quick-btn px-2 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-500 hover:border-blue-600 hover:bg-blue-50 transition" data-target="event-end-min" data-val="00">:00</button>' +
-              '<button type="button" class="min-quick-btn px-2 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-500 hover:border-blue-600 hover:bg-blue-50 transition" data-target="event-end-min" data-val="30">:30</button>' +
+              '<input type="number" id="event-end-min" class="w-12 px-1.5 py-1.5 border border-gray-200 rounded-lg text-xs text-center focus:outline-none focus:border-indigo-700 transition" min="0" max="59" placeholder="00" value="' + (ev.endTime ? endM : '') + '">' +
+              '<button type="button" class="min-quick-btn px-2 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-500 hover:border-indigo-600 hover:bg-indigo-50 transition" data-target="event-end-min" data-val="00">:00</button>' +
+              '<button type="button" class="min-quick-btn px-2 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-500 hover:border-indigo-600 hover:bg-indigo-50 transition" data-target="event-end-min" data-val="30">:30</button>' +
             '</div>' +
           '</div>' +
           '<div class="flex flex-wrap gap-1 mt-1.5" id="time-presets">' +
-            '<button type="button" class="time-preset-btn px-2 py-0.5 text-xs rounded border border-gray-200 text-gray-500 hover:border-blue-600 hover:text-blue-700 hover:bg-blue-50 transition" data-start="09:00" data-end="12:00">09~12</button>' +
-            '<button type="button" class="time-preset-btn px-2 py-0.5 text-xs rounded border border-gray-200 text-gray-500 hover:border-blue-600 hover:text-blue-700 hover:bg-blue-50 transition" data-start="18:00" data-end="21:00">18~21</button>' +
-            '<button type="button" class="time-preset-btn px-2 py-0.5 text-xs rounded border border-gray-200 text-gray-500 hover:border-blue-600 hover:text-blue-700 hover:bg-blue-50 transition" data-start="19:00" data-end="22:00">19~22</button>' +
-            '<button type="button" class="time-preset-btn px-2 py-0.5 text-xs rounded border border-gray-200 text-gray-500 hover:border-blue-600 hover:text-blue-700 hover:bg-blue-50 transition" data-start="20:00" data-end="22:00">20~22</button>' +
+            '<button type="button" class="time-preset-btn px-2 py-0.5 text-xs rounded border border-gray-200 text-gray-500 hover:border-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 transition" data-start="09:00" data-end="12:00">09~12</button>' +
+            '<button type="button" class="time-preset-btn px-2 py-0.5 text-xs rounded border border-gray-200 text-gray-500 hover:border-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 transition" data-start="18:00" data-end="21:00">18~21</button>' +
+            '<button type="button" class="time-preset-btn px-2 py-0.5 text-xs rounded border border-gray-200 text-gray-500 hover:border-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 transition" data-start="19:00" data-end="22:00">19~22</button>' +
+            '<button type="button" class="time-preset-btn px-2 py-0.5 text-xs rounded border border-gray-200 text-gray-500 hover:border-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 transition" data-start="20:00" data-end="22:00">20~22</button>' +
           '</div>' +
         '</div>' +
         // 메모
         '<div>' +
-          '<textarea id="event-desc" class="w-full px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-blue-700 transition resize-none" rows="1" placeholder="메모 (선택)">' + this._escapeHtml(ev.description || '') + '</textarea>' +
+          '<textarea id="event-desc" class="w-full px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-indigo-700 transition resize-none" rows="1" placeholder="메모 (선택)">' + this._escapeHtml(ev.description || '') + '</textarea>' +
         '</div>' +
         // 색상
         '<div class="flex items-center gap-2">' +
@@ -1064,7 +1064,7 @@ const Calendar = {
         // 버튼
         '<div class="flex gap-2 pt-1">' +
           '<button id="cal-modal-cancel" class="flex-1 px-3 py-2 bg-gray-100 text-gray-600 text-xs font-semibold rounded-lg hover:bg-gray-200 transition">취소</button>' +
-          '<button id="cal-modal-save" class="flex-1 px-3 py-2 bg-blue-500 text-white text-xs font-semibold rounded-lg hover:bg-blue-600 transition">' + (isEdit ? '수정' : '추가') + '</button>' +
+          '<button id="cal-modal-save" class="flex-1 px-3 py-2 bg-indigo-500 text-white text-xs font-semibold rounded-lg hover:bg-indigo-600 transition">' + (isEdit ? '수정' : '추가') + '</button>' +
         '</div>' +
         '</div>' +
       '</div>';
@@ -1122,8 +1122,8 @@ const Calendar = {
       // 선택된 코트 칩
       for (var ci = 0; ci < _selectedCourts.length; ci++) {
         var chip = document.createElement('span');
-        chip.className = 'court-chip inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700 border border-blue-200 whitespace-nowrap';
-        chip.innerHTML = self._escapeHtml(_selectedCourts[ci]) + '<button class="court-chip-x ml-0.5 text-blue-400 hover:text-red-500 font-bold leading-none" data-court="' + self._escapeAttr(_selectedCourts[ci]) + '">&times;</button>';
+        chip.className = 'court-chip inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700 border border-indigo-200 whitespace-nowrap';
+        chip.innerHTML = self._escapeHtml(_selectedCourts[ci]) + '<button class="court-chip-x ml-0.5 text-indigo-400 hover:text-red-500 font-bold leading-none" data-court="' + self._escapeAttr(_selectedCourts[ci]) + '">&times;</button>';
         courtsWrap.appendChild(chip);
       }
       // 미선택 코트가 있으면 + 버튼
@@ -1181,7 +1181,7 @@ const Calendar = {
         row.innerHTML =
           '<span class="text-xs text-gray-400 w-14 flex-shrink-0 truncate">' + self._escapeHtml(courtName) + '</span>' +
           '<div class="relative flex-1 min-w-0">' +
-            '<input type="text" autocomplete="off" class="booker-input w-full px-2 py-1 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-blue-700 transition" placeholder="예약자 검색" data-court="' + self._escapeAttr(courtName) + '" value="' + self._escapeAttr(savedName) + '">' +
+            '<input type="text" autocomplete="off" class="booker-input w-full px-2 py-1 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-indigo-700 transition" placeholder="예약자 검색" data-court="' + self._escapeAttr(courtName) + '" value="' + self._escapeAttr(savedName) + '">' +
             '<div class="booker-dropdown absolute left-0 right-0 top-full mt-0.5 bg-white border border-gray-200 rounded-lg shadow-lg max-h-32 overflow-y-auto z-10 hidden"></div>' +
           '</div>';
         bookersList.appendChild(row);
@@ -1195,7 +1195,7 @@ const Calendar = {
             });
             if (filtered.length === 0) { ddEl.classList.add('hidden'); return; }
             ddEl.innerHTML = filtered.map(function(p) {
-              return '<div class="booker-opt px-3 py-1.5 text-xs cursor-pointer hover:bg-blue-50 transition" data-name="' + self._escapeAttr(p.name) + '">' +
+              return '<div class="booker-opt px-3 py-1.5 text-xs cursor-pointer hover:bg-indigo-50 transition" data-name="' + self._escapeAttr(p.name) + '">' +
                 '<span class="inline-block w-4 text-center mr-1 ' + (p.gender === 'M' ? 'text-blue-500' : 'text-pink-500') + '">' + (p.gender === 'M' ? '\u2642' : '\u2640') + '</span>' +
                 self._escapeHtml(p.name) + '</div>';
             }).join('');
@@ -1250,7 +1250,7 @@ const Calendar = {
         return;
       }
       hostDropdown.innerHTML = filtered.map(function(p) {
-        return '<div class="host-option px-3 py-1.5 text-xs cursor-pointer hover:bg-blue-50 transition" data-name="' + self._escapeAttr(p.name) + '">' +
+        return '<div class="host-option px-3 py-1.5 text-xs cursor-pointer hover:bg-indigo-50 transition" data-name="' + self._escapeAttr(p.name) + '">' +
           '<span class="inline-block w-4 text-center mr-1 ' + (p.gender === 'M' ? 'text-blue-500' : 'text-pink-500') + '">' + (p.gender === 'M' ? '♂' : '♀') + '</span>' +
           self._escapeHtml(p.name) + '</div>';
       }).join('');
@@ -1331,7 +1331,7 @@ const Calendar = {
     }
 
     // 분 하이라이트 갱신 헬퍼
-    var activeMinCls = ['border-blue-700', 'bg-blue-50', 'text-blue-700'];
+    var activeMinCls = ['border-indigo-700', 'bg-indigo-50', 'text-indigo-700'];
     function refreshMinBtns() {
       modal.querySelectorAll('.min-quick-btn').forEach(function(b) {
         var target = document.getElementById(b.dataset.target);
@@ -1371,9 +1371,9 @@ const Calendar = {
         document.getElementById('event-end-min').value = ep[1];
         // 선택된 프리셋 하이라이트
         modal.querySelectorAll('.time-preset-btn').forEach(function(b) {
-          b.classList.remove('border-blue-700', 'bg-blue-50', 'text-blue-700');
+          b.classList.remove('border-indigo-700', 'bg-indigo-50', 'text-indigo-700');
         });
-        this.classList.add('border-blue-700', 'bg-blue-50', 'text-blue-700');
+        this.classList.add('border-indigo-700', 'bg-indigo-50', 'text-indigo-700');
         refreshMinBtns();
       });
     });
@@ -1383,7 +1383,7 @@ const Calendar = {
     if (ev.startTime && ev.endTime) {
       modal.querySelectorAll('.time-preset-btn').forEach(function(btn) {
         if (btn.dataset.start === ev.startTime && btn.dataset.end === ev.endTime) {
-          btn.classList.add('border-blue-700', 'bg-blue-50', 'text-blue-700');
+          btn.classList.add('border-indigo-700', 'bg-indigo-50', 'text-indigo-700');
         }
       });
     }
@@ -1714,9 +1714,9 @@ const Calendar = {
     var dates = Object.keys(dateGroups).sort();
 
     var isOpen = this._upcomingExpanded;
-    var html = '<div class="bg-white rounded-xl border border-blue-100 shadow-sm p-4 mb-4">' +
-      '<h3 id="upcoming-toggle" class="font-bold text-gray-800 flex items-center gap-1.5 cursor-pointer select-none hover:text-blue-600 transition">' +
-        '<svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>' +
+    var html = '<div class="bg-white rounded-xl border border-indigo-100 p-4 mb-4">' +
+      '<h3 id="upcoming-toggle" class="font-bold text-gray-800 flex items-center gap-1.5 cursor-pointer select-none hover:text-indigo-600 transition">' +
+        '<svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>' +
         '다가오는 일정 <span class="text-xs font-normal text-gray-400 ml-1">' + upcoming.length + '건</span>' +
         '<svg class="w-4 h-4 ml-auto text-gray-400 transition-transform' + (isOpen ? ' rotate-180' : '') + '" id="upcoming-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>' +
       '</h3>' +
@@ -1725,7 +1725,7 @@ const Calendar = {
     for (var di = 0; di < dates.length; di++) {
       var dateStr = dates[di];
       var dayLabel = dateStr === today ? '오늘' : this._formatDisplayDate(dateStr);
-      html += '<div class="text-sm font-bold text-gray-700 cursor-pointer hover:text-blue-600 transition' +
+      html += '<div class="text-sm font-bold text-gray-700 cursor-pointer hover:text-indigo-600 transition' +
         (di > 0 ? ' mt-3' : '') + ' mb-1.5" data-upcoming-date="' + dateStr + '">' + dayLabel + '</div>';
       html += this._buildEventsList(dateGroups[dateStr], isAdmin);
     }
@@ -1795,7 +1795,7 @@ const Calendar = {
         currentItems += '<div class="flex items-center gap-2 py-1 px-2 rounded-lg hover:bg-gray-50">' +
           '<span class="text-sm text-gray-400 line-through flex-1">' + self._escapeHtml(cancelled[cni]) + '</span>' +
           '<span class="text-xs px-1.5 py-0.5 rounded ' + cgCls + '">' + (cg === 'F' ? '여' : '남') + '</span>' +
-          '<button type="button" class="ap-readd-btn text-gray-300 hover:text-blue-500 transition" data-name="' + self._escapeAttr(cancelled[cni]) + '" title="재참석">' +
+          '<button type="button" class="ap-readd-btn text-gray-300 hover:text-indigo-500 transition" data-name="' + self._escapeAttr(cancelled[cni]) + '" title="재참석">' +
             '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>' +
           '</button>' +
         '</div>';
@@ -1856,7 +1856,7 @@ const Calendar = {
               '<div class="text-xs font-semibold text-gray-600 mb-2">멤버 추가 <span class="text-gray-400 font-normal">(' + available.length + '명)</span></div>' +
               '<div class="relative mb-2">' +
                 '<svg class="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>' +
-                '<input type="text" autocomplete="off" id="ap-search" class="w-full pl-8 pr-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 transition" placeholder="이름 검색">' +
+                '<input type="text" autocomplete="off" id="ap-search" class="w-full pl-8 pr-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-indigo-500 transition" placeholder="이름 검색">' +
               '</div>' +
               '<div id="ap-add-list" class="space-y-0.5">' + addItems + '</div>' +
             '</div>' : '') +
@@ -1864,7 +1864,7 @@ const Calendar = {
         // 하단 버튼 (고정)
         '<div class="px-3 sm:px-4 py-3 flex gap-2 flex-shrink-0 border-t border-gray-100">' +
           '<button type="button" class="ap-cancel flex-1 py-2.5 bg-gray-100 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-200 transition">닫기</button>' +
-          (available.length > 0 ? '<button type="button" class="ap-submit flex-1 py-2.5 bg-blue-500 text-white rounded-xl text-sm font-semibold hover:bg-blue-600 transition">추가</button>' : '') +
+          (available.length > 0 ? '<button type="button" class="ap-submit flex-1 py-2.5 bg-indigo-500 text-white rounded-xl text-sm font-semibold hover:bg-indigo-600 transition">추가</button>' : '') +
         '</div>' +
       '</div>';
 
@@ -2066,7 +2066,7 @@ const Calendar = {
         // === 설정 화면 ===
         '<div id="bm-settings-view" class="space-y-4">' +
           '<h3 class="text-lg font-bold text-gray-800 text-center">대진표 생성</h3>' +
-          '<input type="text" autocomplete="off" id="bm-name" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm text-center focus:outline-none focus:border-blue-500 transition" value="' + this._escapeAttr(defaultBracketName) + '">' +
+          '<input type="text" autocomplete="off" id="bm-name" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm text-center focus:outline-none focus:border-indigo-500 transition" value="' + this._escapeAttr(defaultBracketName) + '">' +
           // 참석자 현황
           '<div class="flex justify-center gap-3">' +
             '<span class="text-sm font-medium text-blue-600">남 ' + males.length + '명</span>' +
@@ -2077,8 +2077,8 @@ const Calendar = {
           // 일정 정보 (코트/시간 요약)
           (hasEventCourts || hasEventTime ?
             '<div class="bg-gray-50 rounded-xl px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-1">' +
-              (hasEventCourts ? '<span class="text-xs text-gray-600"><b class="text-blue-600">' + eventCourtCount + '</b>코트 (' + ev.courts.map(function(c) { return self._escapeHtml(c); }).join(', ') + ')</span>' : '') +
-              (hasEventTime ? '<span class="text-xs text-gray-600"><b class="text-blue-600">' + defaultStart + ' ~ ' + defaultEnd + '</b></span>' : '') +
+              (hasEventCourts ? '<span class="text-xs text-gray-600"><b class="text-indigo-600">' + eventCourtCount + '</b>코트 (' + ev.courts.map(function(c) { return self._escapeHtml(c); }).join(', ') + ')</span>' : '') +
+              (hasEventTime ? '<span class="text-xs text-gray-600"><b class="text-indigo-600">' + defaultStart + ' ~ ' + defaultEnd + '</b></span>' : '') +
             '</div>'
           : '') +
           // 복식/단식
@@ -2087,11 +2087,11 @@ const Calendar = {
             '<div class="flex gap-2">' +
               '<label class="flex-1 cursor-pointer">' +
                 '<input type="radio" name="bm-match-type" value="doubles" checked class="sr-only peer">' +
-                '<div class="border-2 border-gray-200 rounded-xl py-2 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition text-sm font-medium">복식</div>' +
+                '<div class="border-2 border-gray-200 rounded-xl py-2 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition text-sm font-medium">복식</div>' +
               '</label>' +
               '<label class="flex-1 cursor-pointer">' +
                 '<input type="radio" name="bm-match-type" value="singles" class="sr-only peer">' +
-                '<div class="border-2 border-gray-200 rounded-xl py-2 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition text-sm font-medium">단식</div>' +
+                '<div class="border-2 border-gray-200 rounded-xl py-2 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition text-sm font-medium">단식</div>' +
               '</label>' +
             '</div>' +
           '</div>' +
@@ -2105,7 +2105,7 @@ const Calendar = {
                 [1,2,3,4,5,6,7,8].map(function(n) {
                   return '<label class="cursor-pointer">' +
                     '<input type="radio" name="bm-courts" value="' + n + '"' + (n === 2 ? ' checked' : '') + ' class="sr-only peer">' +
-                    '<div class="w-9 h-9 flex items-center justify-center border-2 border-gray-200 rounded-lg peer-checked:border-blue-500 peer-checked:bg-blue-50 transition text-sm font-bold">' + n + '</div>' +
+                    '<div class="w-9 h-9 flex items-center justify-center border-2 border-gray-200 rounded-lg peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition text-sm font-bold">' + n + '</div>' +
                   '</label>';
                 }).join('') +
               '</div>' +
@@ -2133,18 +2133,18 @@ const Calendar = {
             '<div class="flex gap-1.5">' +
               '<label class="cursor-pointer flex-1">' +
                 '<input type="radio" name="bm-warmup" value="10" class="sr-only peer">' +
-                '<div class="border-2 border-gray-200 rounded-xl py-1.5 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition text-sm font-medium">10분</div>' +
+                '<div class="border-2 border-gray-200 rounded-xl py-1.5 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition text-sm font-medium">10분</div>' +
               '</label>' +
               '<label class="cursor-pointer flex-1">' +
                 '<input type="radio" name="bm-warmup" value="15" checked class="sr-only peer">' +
-                '<div class="border-2 border-gray-200 rounded-xl py-1.5 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition text-sm font-medium">15분</div>' +
+                '<div class="border-2 border-gray-200 rounded-xl py-1.5 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition text-sm font-medium">15분</div>' +
               '</label>' +
             '</div>' +
           '</div>' +
           // 옵션
           '<div class="flex items-center justify-end gap-4">' +
             '<label class="flex items-center gap-1.5 cursor-pointer">' +
-              '<input type="checkbox" id="bm-mixed" class="w-3.5 h-3.5 text-blue-700 rounded border-gray-300">' +
+              '<input type="checkbox" id="bm-mixed" class="w-3.5 h-3.5 text-indigo-700 rounded border-gray-300">' +
               '<span id="bm-mixed-label" class="text-xs text-gray-500">섞어복식 허용</span>' +
             '</label>' +
           '</div>' +
@@ -2160,7 +2160,7 @@ const Calendar = {
           // 버튼
           '<div class="flex gap-2">' +
             '<button type="button" class="bm-cancel flex-1 py-2.5 bg-gray-100 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-200 transition">취소</button>' +
-            '<button type="button" class="bm-submit flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition">생성</button>' +
+            '<button type="button" class="bm-submit flex-1 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition">생성</button>' +
           '</div>' +
         '</div>' +
         // === 쉬는 사람 배정 화면 ===
@@ -2176,7 +2176,7 @@ const Calendar = {
           '<div class="flex gap-2">' +
             '<button type="button" id="bm-rest-back2" class="flex-1 py-2.5 bg-gray-100 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-200 transition">돌아가기</button>' +
             '<button type="button" id="bm-rest-auto" class="flex-1 py-2.5 bg-amber-50 border border-amber-200 text-amber-700 rounded-xl text-sm font-semibold hover:bg-amber-100 transition">자동추천</button>' +
-            '<button type="button" id="bm-rest-generate" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition">생성</button>' +
+            '<button type="button" id="bm-rest-generate" class="flex-1 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition">생성</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -2297,7 +2297,7 @@ const Calendar = {
           '<div class="flex items-center gap-1.5">' +
             '<button type="button" class="bm-type-minus w-7 h-7 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 flex items-center justify-center text-base font-bold" data-type="' + code + '">-</button>' +
             '<span class="bm-type-count w-8 text-center text-sm font-semibold tabular-nums" data-type="' + code + '">' + val + '</span>' +
-            '<button type="button" class="bm-type-plus w-7 h-7 rounded-full bg-blue-100 text-blue-700 hover:bg-blue-200 flex items-center justify-center text-base font-bold" data-type="' + code + '">+</button>' +
+            '<button type="button" class="bm-type-plus w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 hover:bg-indigo-200 flex items-center justify-center text-base font-bold" data-type="' + code + '">+</button>' +
           '</div>' +
         '</div>';
       }
@@ -2307,11 +2307,11 @@ const Calendar = {
           '<div class="text-xs text-gray-500 mb-2">총 경기: <b>' + totalGamesMax + '</b>경기 (' + slots.length + '타임 × ' + courts + '코트)</div>' +
           '<div class="flex gap-3 mb-2">' +
             '<label class="flex items-center gap-1.5 cursor-pointer text-sm">' +
-              '<input type="radio" name="bm-type-mode" value="auto" id="bm-type-mode-auto"' + (!wasManual ? ' checked' : '') + ' class="accent-blue-600">' +
+              '<input type="radio" name="bm-type-mode" value="auto" id="bm-type-mode-auto"' + (!wasManual ? ' checked' : '') + ' class="accent-indigo-600">' +
               '<span class="text-gray-700 font-medium">자동 배분</span>' +
             '</label>' +
             '<label class="flex items-center gap-1.5 cursor-pointer text-sm">' +
-              '<input type="radio" name="bm-type-mode" value="manual" id="bm-type-mode-manual"' + (wasManual ? ' checked' : '') + ' class="accent-blue-600">' +
+              '<input type="radio" name="bm-type-mode" value="manual" id="bm-type-mode-manual"' + (wasManual ? ' checked' : '') + ' class="accent-indigo-600">' +
               '<span class="text-gray-700 font-medium">수동 설정</span>' +
             '</label>' +
           '</div>' +
@@ -2342,7 +2342,7 @@ const Calendar = {
         var msgEl = section.querySelector('#bm-type-msg');
         totalEl.textContent = sum + ' / ' + totalGamesMax;
         if (sum === totalGamesMax) {
-          totalEl.className = 'text-sm font-bold text-green-600';
+          totalEl.className = 'text-sm font-bold text-indigo-600';
           msgEl.className = 'text-xs hidden mt-1';
         } else if (sum > totalGamesMax) {
           totalEl.className = 'text-sm font-bold text-red-500';
@@ -2442,7 +2442,7 @@ const Calendar = {
         assigned.forEach(function(p) { assignedSet[p] = true; });
         var selectedCount = assigned.length;
 
-        var counterClass = selectedCount === restPerSlot ? 'text-green-600' :
+        var counterClass = selectedCount === restPerSlot ? 'text-indigo-600' :
                           selectedCount > restPerSlot ? 'text-red-500' : 'text-gray-400';
 
         html += '<div class="rest-slot-section border border-gray-200 rounded-xl p-2.5" data-time="' + time + '">' +
@@ -2487,7 +2487,7 @@ const Calendar = {
           var counterEl = section.querySelector('.rest-slot-counter');
           counterEl.textContent = count + ' / ' + restPerSlot + '명';
           counterEl.className = 'rest-slot-counter text-xs font-medium ' +
-            (count === restPerSlot ? 'text-green-600' : count > restPerSlot ? 'text-red-500' : 'text-gray-400');
+            (count === restPerSlot ? 'text-indigo-600' : count > restPerSlot ? 'text-red-500' : 'text-gray-400');
         };
       });
     }
@@ -2834,7 +2834,7 @@ const Calendar = {
         var sd = new Date(saved.savedAt);
         savedAtStr = ' (' + (sd.getMonth() + 1) + '/' + sd.getDate() + ' ' + String(sd.getHours()).padStart(2, '0') + ':' + String(sd.getMinutes()).padStart(2, '0') + ')';
       }
-      savedInfo = '<div class="text-xs text-green-600 text-center mt-1">' + self._escapeHtml(saved.savedBy) + '님이 작성' + savedAtStr + '</div>';
+      savedInfo = '<div class="text-xs text-indigo-600 text-center mt-1">' + self._escapeHtml(saved.savedBy) + '님이 작성' + savedAtStr + '</div>';
     }
 
     lockScroll();
@@ -2887,7 +2887,7 @@ const Calendar = {
           '<div class="space-y-1">' +
             '<div class="text-xs font-semibold text-gray-700">코트지원비 (예약지원금 1,000 포함)</div>' +
             '<div class="flex items-center gap-1.5">' +
-              '<input type="number" id="stl-fee" class="flex-1 min-w-0 px-2 py-1 text-xs border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="' + feeVal + '">' +
+              '<input type="number" id="stl-fee" class="flex-1 min-w-0 px-2 py-1 text-xs border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" value="' + feeVal + '">' +
               '<span class="text-xs text-gray-400 flex-shrink-0">원</span>' +
             '</div>' +
             '<div id="stl-fee-calc" class="mt-1 space-y-0.5"></div>' +
@@ -2919,9 +2919,9 @@ const Calendar = {
               '<span class="text-xs text-gray-400 flex-shrink-0">명</span>' +
               '<span class="text-xs text-gray-300 flex-shrink-0">|</span>' +
               '<span class="text-xs text-gray-500 flex-shrink-0">1인</span>' +
-              '<input type="number" id="stl-guest-fee" class="w-16 px-1.5 py-1 text-xs border border-gray-200 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="' + guestFee + '">' +
+              '<input type="number" id="stl-guest-fee" class="w-16 px-1.5 py-1 text-xs border border-gray-200 rounded-lg text-center focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" value="' + guestFee + '">' +
               '<span class="text-xs text-gray-400 flex-shrink-0">원</span>' +
-              (bankCopyText ? '<button type="button" class="stl-bank-copy px-2 py-0.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 active:scale-95 transition-all flex-shrink-0" data-copytext="' + self._escapeAttr(bankCopyText) + '">TMI 계좌번호 복사</button>' : '') +
+              (bankCopyText ? '<button type="button" class="stl-bank-copy px-2 py-0.5 text-xs font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 active:scale-95 transition-all flex-shrink-0" data-copytext="' + self._escapeAttr(bankCopyText) + '">TMI 계좌번호 복사</button>' : '') +
             '</div>' +
           '</div>' +
 
@@ -2935,7 +2935,7 @@ const Calendar = {
           '<div class="space-y-1">' +
             '<div class="text-xs font-semibold text-gray-700 flex items-center justify-between">' +
               '<span>미리보기</span>' +
-              '<button id="stl-toggle-preview" class="text-xs text-blue-500 hover:text-blue-700">펼치기</button>' +
+              '<button id="stl-toggle-preview" class="text-xs text-indigo-500 hover:text-indigo-700">펼치기</button>' +
             '</div>' +
             '<pre id="stl-preview" class="hidden bg-gray-50 rounded-xl p-3 text-xs text-gray-700 whitespace-pre-wrap overflow-x-auto border border-gray-100" style="font-family:inherit"></pre>' +
           '</div>' +
@@ -2946,7 +2946,7 @@ const Calendar = {
         '<div class="px-3 py-3 flex gap-2 flex-shrink-0 border-t border-gray-100">' +
           '<button class="stl-cancel flex-1 py-2 bg-gray-100 text-gray-600 rounded-xl text-sm font-medium hover:bg-gray-200 transition">닫기</button>' +
           '<button class="stl-copy py-2 px-3 bg-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-300 transition">복사</button>' +
-          '<button class="stl-save flex-1 py-2 bg-green-500 text-white rounded-xl text-sm font-medium hover:bg-green-600 transition">저장</button>' +
+          '<button class="stl-save flex-1 py-2 bg-indigo-500 text-white rounded-xl text-sm font-medium hover:bg-indigo-600 transition">저장</button>' +
         '</div>' +
       '</div>';
 
@@ -3121,14 +3121,14 @@ const Calendar = {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(copytext).then(function() {
             btn.textContent = '복사완료';
-            btn.classList.replace('bg-blue-50', 'bg-green-50');
-            btn.classList.replace('border-blue-200', 'border-green-200');
-            btn.classList.replace('text-blue-600', 'text-green-600');
+            btn.classList.replace('bg-indigo-50', 'bg-emerald-100');
+            btn.classList.replace('border-indigo-200', 'border-emerald-400');
+            btn.classList.replace('text-indigo-600', 'text-emerald-700');
             setTimeout(function() {
               btn.textContent = orig;
-              btn.classList.replace('bg-green-50', 'bg-blue-50');
-              btn.classList.replace('border-green-200', 'border-blue-200');
-              btn.classList.replace('text-green-600', 'text-blue-600');
+              btn.classList.replace('bg-emerald-100', 'bg-indigo-50');
+              btn.classList.replace('border-emerald-400', 'border-indigo-200');
+              btn.classList.replace('text-emerald-700', 'text-indigo-600');
             }, 1500);
           });
         } else {
@@ -3153,10 +3153,10 @@ const Calendar = {
           var btn = modal.querySelector('.stl-copy');
           var orig = btn.textContent;
           btn.textContent = '완료';
-          btn.classList.replace('bg-gray-200', 'bg-green-100');
+          btn.classList.replace('bg-gray-200', 'bg-indigo-100');
           setTimeout(function() {
             btn.textContent = orig;
-            btn.classList.replace('bg-green-100', 'bg-gray-200');
+            btn.classList.replace('bg-indigo-100', 'bg-gray-200');
           }, 1500);
         });
       } else {
@@ -3185,7 +3185,7 @@ const Calendar = {
 
       if (ok) {
         btn.textContent = '저장됨!';
-        btn.classList.replace('bg-green-500', 'bg-gray-400');
+        btn.classList.replace('bg-indigo-500', 'bg-gray-400');
         setTimeout(function() {
           closeModal();
           self.render(self._container);
@@ -3275,7 +3275,7 @@ const Calendar = {
         var sd = new Date(saved.savedAt);
         savedAtStr = ' (' + (sd.getMonth() + 1) + '/' + sd.getDate() + ' ' + String(sd.getHours()).padStart(2, '0') + ':' + String(sd.getMinutes()).padStart(2, '0') + ')';
       }
-      savedMeta = '<div class="text-xs text-green-600 text-center mt-1">' + self._escapeHtml(saved.savedBy) + '님이 작성' + savedAtStr + '</div>';
+      savedMeta = '<div class="text-xs text-indigo-600 text-center mt-1">' + self._escapeHtml(saved.savedBy) + '님이 작성' + savedAtStr + '</div>';
     }
 
     lockScroll();
@@ -3318,10 +3318,10 @@ const Calendar = {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function() {
             copyBtn.textContent = '완료';
-            copyBtn.classList.replace('bg-gray-200', 'bg-green-100');
+            copyBtn.classList.replace('bg-gray-200', 'bg-indigo-100');
             setTimeout(function() {
               copyBtn.textContent = '복사';
-              copyBtn.classList.replace('bg-green-100', 'bg-gray-200');
+              copyBtn.classList.replace('bg-indigo-100', 'bg-gray-200');
             }, 1500);
           });
         } else {

@@ -60,8 +60,8 @@ const App = {
     if (platform === 'ios') {
       banner.innerHTML =
         '<div class="flex items-center gap-3 flex-1 min-w-0">' +
-          '<div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">' +
-            '<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>' +
+          '<div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0">' +
+            '<svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>' +
           '</div>' +
           '<div class="min-w-0">' +
             '<div class="text-sm font-semibold text-gray-800">홈 화면에 추가</div>' +
@@ -74,8 +74,8 @@ const App = {
     } else if (platform === 'android-manual') {
       banner.innerHTML =
         '<div class="flex items-center gap-3 flex-1 min-w-0">' +
-          '<div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">' +
-            '<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>' +
+          '<div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0">' +
+            '<svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>' +
           '</div>' +
           '<div class="min-w-0">' +
             '<div class="text-sm font-semibold text-gray-800">홈 화면에 추가</div>' +
@@ -89,13 +89,13 @@ const App = {
       // android with install prompt (HTTPS)
       banner.innerHTML =
         '<div class="flex items-center gap-3 flex-1 min-w-0">' +
-          '<div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">' +
-            '<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>' +
+          '<div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0">' +
+            '<svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>' +
           '</div>' +
           '<div class="text-sm font-semibold text-gray-800">홈 화면에 앱 설치</div>' +
         '</div>' +
         '<div class="flex items-center gap-2 flex-shrink-0">' +
-          '<button id="pwa-install-action" class="px-3 py-1.5 bg-blue-500 text-white text-xs font-semibold rounded-lg hover:bg-blue-600 transition">설치</button>' +
+          '<button id="pwa-install-action" class="px-3 py-1.5 bg-indigo-500 text-white text-xs font-semibold rounded-lg hover:bg-indigo-600 transition">설치</button>' +
           '<button id="pwa-install-dismiss" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400">' +
             '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
           '</button>' +
@@ -225,9 +225,9 @@ const App = {
         '</button>' +
         '<h3 class="text-lg font-bold text-gray-800 text-center">이름 확인</h3>' +
         '<p class="text-sm text-gray-500 text-center">멤버 목록에 등록된 본인의 이름을 입력해주세요.</p>' +
-        '<input type="text" autocomplete="off" id="member-name-input" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-700 transition" placeholder="이름 입력">' +
+        '<input type="text" autocomplete="off" id="member-name-input" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-700 transition" placeholder="이름 입력">' +
         '<p id="member-name-error" class="text-sm text-red-500 hidden text-center"></p>' +
-        '<button id="member-name-submit" class="w-full py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-semibold transition">확인</button>' +
+        '<button id="member-name-submit" class="w-full py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-semibold transition">확인</button>' +
       '</div>';
 
     document.body.appendChild(modal);
@@ -333,7 +333,7 @@ const App = {
           ? 'text-xs font-normal ml-2 px-2 py-0.5 rounded-full bg-red-100 text-red-600'
           : RolesConfig.hasAdminAccess()
             ? 'text-xs font-normal ml-2 px-2 py-0.5 rounded-full bg-purple-100 text-purple-600'
-            : 'text-xs font-normal ml-2 px-2 py-0.5 rounded-full bg-blue-100 text-blue-600';
+            : 'text-xs font-normal ml-2 px-2 py-0.5 rounded-full bg-green-100 text-green-600';
       } else {
         badge.style.display = 'none';
       }
@@ -675,9 +675,9 @@ const App = {
           '<div class="flex items-center gap-1">' +
             '<button class="res-toggle-btn text-gray-400 hover:text-gray-600 px-2 py-1 text-xs rounded-lg transition" data-week="' + wk + '">상세</button>' +
             (isReg
-              ? '<button class="res-reg-btn px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-xs hover:bg-blue-50 hover:text-blue-500 transition font-medium" data-week="' + wk + '">재등록</button>' +
+              ? '<button class="res-reg-btn px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-xs hover:bg-indigo-50 hover:text-indigo-500 transition font-medium" data-week="' + wk + '">재등록</button>' +
                 '<button class="res-unreg-btn text-orange-400 hover:text-orange-600 px-2 py-1 text-xs rounded-lg transition" data-week="' + wk + '">취소</button>'
-              : '<button class="res-reg-btn px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs hover:bg-blue-700 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
+              : '<button class="res-reg-btn px-3 py-1.5 bg-indigo-600 text-white rounded-lg text-xs hover:bg-indigo-700 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
           '</div>' +
         '</div>';
 
@@ -1084,18 +1084,18 @@ const App = {
 
     patchDOM(container,
       '<div class="max-w-lg mx-auto">' +
-        '<h2 class="text-2xl font-bold text-gray-800 mb-6">설정</h2>' +
+        '<h2 class="text-xl font-bold text-gray-800 mb-6">설정</h2>' +
         // 정규 일정 등록 (주차별)
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mb-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">정규 일정 등록</h3>' +
             '<div class="flex items-center gap-2">' +
-              '<select id="reg-year-select" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-blue-700 focus:border-blue-700">' +
+              '<select id="reg-year-select" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">' +
                 '<option value="' + (curYear - 1) + '">' + (curYear - 1) + '년</option>' +
                 '<option value="' + curYear + '" selected>' + curYear + '년</option>' +
                 '<option value="' + (curYear + 1) + '">' + (curYear + 1) + '년</option>' +
               '</select>' +
-              '<select id="reg-month-select" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-blue-700 focus:border-blue-700">' +
+              '<select id="reg-month-select" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">' +
                 monthOptions +
               '</select>' +
             '</div>' +
@@ -1103,25 +1103,25 @@ const App = {
           '<div id="regular-weeks-area"></div>' +
         '</div>' +
         // 정규 일정 확인
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mb-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">정규 일정 확인</h3>' +
             '<div class="flex items-center gap-2 mb-2">' +
-              '<select id="reg-check-year" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-blue-700 focus:border-blue-700">' +
+              '<select id="reg-check-year" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">' +
                 '<option value="' + (curYear - 1) + '">' + (curYear - 1) + '년</option>' +
                 '<option value="' + curYear + '" selected>' + curYear + '년</option>' +
                 '<option value="' + (curYear + 1) + '">' + (curYear + 1) + '년</option>' +
               '</select>' +
-              '<select id="reg-check-month" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-blue-700 focus:border-blue-700">' +
+              '<select id="reg-check-month" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">' +
                 monthOptions +
               '</select>' +
-              '<select id="reg-check-day" class="flex-1 min-w-0 px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-blue-700 focus:border-blue-700"></select>' +
+              '<select id="reg-check-day" class="flex-1 min-w-0 px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700"></select>' +
             '</div>' +
-            '<button id="reg-check-btn" class="w-full px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium shadow-sm">참석자 확인</button>' +
+            '<button id="reg-check-btn" class="w-full px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-medium">참석자 확인</button>' +
           '</div>' +
         '</div>' +
         // 대관 일정 업로드
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mb-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">대관 일정 업로드</h3>' +
             '<div class="flex gap-2">' +
@@ -1136,7 +1136,7 @@ const App = {
                 }
                 return '<select id="reservation-month-select" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-violet-500 focus:border-violet-500">' + resMonthOpts + '</select>';
               })() +
-              '<button id="reservation-upload-btn" class="flex-1 px-4 py-2.5 bg-slate-700 text-white rounded-xl hover:bg-slate-800 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm text-sm">엑셀 업로드</button>' +
+              '<button id="reservation-upload-btn" class="flex-1 px-4 py-2.5 bg-slate-700 text-white rounded-xl hover:bg-slate-800 active:scale-[0.98] transition-all font-medium whitespace-nowrap text-sm">엑셀 업로드</button>' +
               '<input type="file" id="reservation-file-input" accept=".xlsx,.xls" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none">' +
               '<button id="reservation-clear-btn" class="px-4 py-2.5 bg-gray-100 text-gray-500 rounded-xl hover:bg-gray-200 active:scale-[0.98] transition-all font-medium whitespace-nowrap text-sm">초기화</button>' +
             '</div>' +
@@ -1145,12 +1145,12 @@ const App = {
           '<div id="reservation-weeks-area"></div>' +
         '</div>' +
         // 코트 관리
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700">' +
           '<div class="px-4 py-3 border-b border-gray-100">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-2">코트 관리</h3>' +
             '<div class="flex gap-2">' +
-              '<input type="text" autocomplete="off" id="court-name-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-base" placeholder="코트 이름 입력" maxlength="30">' +
-              '<button id="add-court-btn" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm">추가</button>' +
+              '<input type="text" autocomplete="off" id="court-name-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-base" placeholder="코트 이름 입력" maxlength="30">' +
+              '<button id="add-court-btn" class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0">추가</button>' +
             '</div>' +
           '</div>' +
           '<div class="px-4 py-2 border-b border-gray-100 bg-gray-50/50">' +
@@ -1174,9 +1174,9 @@ const App = {
                   return '<div class="px-4 py-3">' +
                     '<div class="flex items-center justify-between">' +
                       '<div class="flex items-center gap-3 min-w-0">' +
-                        '<span class="w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">' + (i + 1) + '</span>' +
-                        '<span class="court-name-display text-gray-800 font-medium truncate cursor-pointer hover:text-blue-700 transition" data-court-id="' + c.id + '" title="클릭하여 이름 수정">' + self._escapeHtml(c.name) + '</span>' +
-                        '<input type="text" autocomplete="off" class="court-name-edit hidden px-2 py-1 border border-blue-500 rounded-lg text-sm font-medium text-gray-800 focus:ring-2 focus:ring-blue-700 focus:outline-none" data-court-id="' + c.id + '" value="' + self._escapeHtml(c.name) + '" maxlength="30">' +
+                        '<span class="w-7 h-7 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">' + (i + 1) + '</span>' +
+                        '<span class="court-name-display text-gray-800 font-medium truncate cursor-pointer hover:text-indigo-700 transition" data-court-id="' + c.id + '" title="클릭하여 이름 수정">' + self._escapeHtml(c.name) + '</span>' +
+                        '<input type="text" autocomplete="off" class="court-name-edit hidden px-2 py-1 border border-indigo-500 rounded-lg text-sm font-medium text-gray-800 focus:ring-2 focus:ring-indigo-700 focus:outline-none" data-court-id="' + c.id + '" value="' + self._escapeHtml(c.name) + '" maxlength="30">' +
                         (slots.length > 0 ? '<span class="text-gray-400 text-xs ml-1">' + slots.length + '개</span>' : '') +
                       '</div>' +
                       '<div class="flex items-center gap-1 flex-shrink-0 ml-2">' +
@@ -1212,7 +1212,7 @@ const App = {
                         '<span class="text-gray-400 text-xs">~</span>' +
                         '<select class="slot-end-time px-2 py-1.5 border border-gray-200 rounded-lg text-xs bg-white" data-court-id="' + c.id + '">' + endTimeOptions + '</select>' +
                         '<select class="slot-color px-2 py-1.5 border border-gray-200 rounded-lg text-xs bg-white" data-court-id="' + c.id + '">' + colorOptions + '</select>' +
-                        '<button class="add-slot-btn px-2.5 py-1.5 bg-blue-400 text-white rounded-lg text-xs hover:bg-blue-500 active:scale-[0.97] transition-all flex-shrink-0" data-court-id="' + c.id + '">+</button>' +
+                        '<button class="add-slot-btn px-2.5 py-1.5 bg-indigo-400 text-white rounded-lg text-xs hover:bg-indigo-500 active:scale-[0.97] transition-all flex-shrink-0" data-court-id="' + c.id + '">+</button>' +
                       '</div>' +
                     '</div>' +
                   '</div>';
@@ -1220,37 +1220,37 @@ const App = {
           '</div>' +
         '</div>' +
         // 계좌 정보 설정
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">계좌 정보</h3>' +
             '<p class="text-xs text-gray-400 mb-2">정산서에서 게스트 비용 안내 시 계좌번호 복사 버튼이 표시됩니다.</p>' +
             '<div class="flex gap-2">' +
-              '<input type="text" autocomplete="off" id="bank-name-input" class="w-20 flex-shrink-0 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm" placeholder="은행명" value="' + (Storage.getSettings().bankName || '') + '">' +
-              '<input type="text" autocomplete="off" id="bank-holder-input" class="w-20 flex-shrink-0 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm" placeholder="계좌주" value="' + (Storage.getSettings().bankHolder || '') + '">' +
-              '<input type="text" autocomplete="off" id="bank-account-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm" placeholder="계좌번호" value="' + (Storage.getSettings().bankAccount || '') + '">' +
-              '<button id="bank-account-save" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm text-sm">저장</button>' +
+              '<input type="text" autocomplete="off" id="bank-name-input" class="w-20 flex-shrink-0 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-sm" placeholder="은행명" value="' + (Storage.getSettings().bankName || '') + '">' +
+              '<input type="text" autocomplete="off" id="bank-holder-input" class="w-20 flex-shrink-0 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-sm" placeholder="계좌주" value="' + (Storage.getSettings().bankHolder || '') + '">' +
+              '<input type="text" autocomplete="off" id="bank-account-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-sm" placeholder="계좌번호" value="' + (Storage.getSettings().bankAccount || '') + '">' +
+              '<button id="bank-account-save" class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 text-sm">저장</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
         // 공휴일 API 설정
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">공휴일 API 설정</h3>' +
             '<p class="text-xs text-gray-400 mb-2">공공데이터포털(data.go.kr)의 특일 정보 API 키를 입력하면 캘린더에 공휴일이 표시됩니다.</p>' +
             '<div class="flex gap-2">' +
-              '<input type="text" autocomplete="off" id="holiday-api-key-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm" placeholder="API 키 입력" value="' + (Storage.getSettings().holidayApiKey || '') + '">' +
-              '<button id="holiday-api-key-save" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm text-sm">저장</button>' +
+              '<input type="text" autocomplete="off" id="holiday-api-key-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-sm" placeholder="API 키 입력" value="' + (Storage.getSettings().holidayApiKey || '') + '">' +
+              '<button id="holiday-api-key-save" class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 text-sm">저장</button>' +
             '</div>' +
             '<div id="holiday-api-status" class="text-xs mt-2 text-gray-400"></div>' +
           '</div>' +
         '</div>' +
         // 데이터 백업/복원
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">데이터 백업 / 복원</h3>' +
             '<div class="flex gap-2">' +
-              '<button id="backup-export-btn" class="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm">내보내기</button>' +
-              '<button id="backup-import-btn" class="flex-1 px-4 py-2.5 bg-amber-600 text-white rounded-xl hover:bg-amber-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm">가져오기</button>' +
+              '<button id="backup-export-btn" class="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap">내보내기</button>' +
+              '<button id="backup-import-btn" class="flex-1 px-4 py-2.5 bg-amber-600 text-white rounded-xl hover:bg-amber-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap">가져오기</button>' +
               '<input type="file" id="backup-file-input" accept=".json" class="hidden">' +
             '</div>' +
             '<p class="text-xs text-gray-400 mt-2">내보내기: 전체 데이터를 JSON 파일로 다운로드 / 가져오기: 백업 파일에서 복원</p>' +
@@ -1258,11 +1258,11 @@ const App = {
         '</div>' +
         // 관리자 권한 부여 (admin만 표시)
         (RolesConfig.isAdmin() ?
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3 border-b border-gray-100">' +
             '<h3 class="font-semibold text-gray-700 text-sm">관리자 권한 부여</h3>' +
             '<p class="text-xs text-gray-400 mt-1">멤버에게 대진표 관리 등 관리자 권한을 부여합니다. (멤버 관리 제외)</p>' +
-            '<input type="text" autocomplete="off" id="admin-access-search" class="w-full mt-2 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 transition" placeholder="이름 검색">' +
+            '<input type="text" autocomplete="off" id="admin-access-search" class="w-full mt-2 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 transition" placeholder="이름 검색">' +
           '</div>' +
           '<div id="admin-access-list" class="divide-y divide-gray-100 max-h-64 overflow-y-auto">' +
             '<p class="text-gray-400 text-center py-4 text-sm">불러오는 중...</p>' +
@@ -1270,17 +1270,17 @@ const App = {
         '</div>' : '') +
         // 역할 관리 (관리자만 표시)
         (RolesConfig.isAdmin() ?
-        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3 border-b border-gray-100">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-2">역할 관리</h3>' +
             '<p class="text-xs text-gray-400 mb-2">멤버 계정의 아이디를 등록하면 멤버 권한이 부여됩니다.</p>' +
             '<div class="flex gap-2">' +
-              '<input type="email" id="role-email-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-base" placeholder="아이디 입력" maxlength="50">' +
-              '<select id="role-type-select" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-blue-700 focus:border-blue-700">' +
+              '<input type="email" id="role-email-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-base" placeholder="아이디 입력" maxlength="50">' +
+              '<select id="role-type-select" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">' +
                 '<option value="member">멤버</option>' +
                 '<option value="admin">관리자</option>' +
               '</select>' +
-              '<button id="add-role-btn" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm">추가</button>' +
+              '<button id="add-role-btn" class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0">추가</button>' +
             '</div>' +
           '</div>' +
           '<div id="role-list" class="divide-y divide-gray-50">' +
@@ -1798,8 +1798,8 @@ const App = {
           '<div class="flex items-center gap-1">' +
             '<button class="reg-toggle-btn text-gray-400 hover:text-gray-600 px-2 py-1 text-xs rounded-lg transition" data-week="' + wk + '">상세</button>' +
             (isAllReg
-              ? '<button class="reg-week-btn px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-xs hover:bg-blue-50 hover:text-blue-500 transition font-medium" data-week="' + wk + '">재등록</button>'
-              : '<button class="reg-week-btn px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs hover:bg-blue-700 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
+              ? '<button class="reg-week-btn px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-xs hover:bg-indigo-50 hover:text-indigo-500 transition font-medium" data-week="' + wk + '">재등록</button>'
+              : '<button class="reg-week-btn px-3 py-1.5 bg-indigo-600 text-white rounded-lg text-xs hover:bg-indigo-700 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
           '</div>' +
         '</div>' +
         // 상세 (접힌 상태)
@@ -2139,7 +2139,7 @@ const App = {
       var isSelf = r.email === currentEmail;
       return '<div class="flex items-center justify-between px-4 py-3 hover:bg-gray-50 transition">' +
         '<div class="flex items-center gap-3 min-w-0">' +
-          '<span class="w-7 h-7 ' + (r.role === 'admin' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700') + ' rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">' + (roleLabels[r.role] || r.role).charAt(0) + '</span>' +
+          '<span class="w-7 h-7 ' + (r.role === 'admin' ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700') + ' rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">' + (roleLabels[r.role] || r.role).charAt(0) + '</span>' +
           '<div class="min-w-0">' +
             '<span class="text-gray-800 font-medium text-sm truncate block">' + self._escapeHtml(r.email) + '</span>' +
             '<span class="text-xs text-gray-400">' + (roleLabels[r.role] || r.role) + '</span>' +
@@ -2215,7 +2215,7 @@ const App = {
         '</div>' +
         '<label class="admin-access-toggle relative inline-flex items-center cursor-pointer flex-shrink-0 ml-2">' +
           '<input type="checkbox" class="sr-only peer" data-name="' + self._escapeHtml(p.name) + '"' + (isOn ? ' checked' : '') + '>' +
-          '<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>' +
+          '<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>' +
         '</label>' +
       '</div>';
     }).join('');
@@ -2361,12 +2361,12 @@ const App = {
         <div class="flex gap-2 mb-4">
           <button data-subtab="auto"
             class="sub-tab flex-1 px-3 py-1.5 rounded-full text-xs font-semibold transition
-              ${activeSubTab === 'auto' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+              ${activeSubTab === 'auto' ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
             자동 대회
           </button>
           <button data-subtab="custom-bracket"
             class="sub-tab flex-1 px-3 py-1.5 rounded-full text-xs font-semibold transition
-              ${activeSubTab === 'custom-bracket' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+              ${activeSubTab === 'custom-bracket' ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
             커스텀 대회
           </button>
         </div>
@@ -2395,18 +2395,18 @@ const App = {
       patchDOM(container, `
         <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-center">
           <p class="text-yellow-800 font-medium mb-2">멤버를 2명 이상 등록해주세요.</p>
-          <button onclick="App.navigate('players')" class="text-blue-700 font-semibold hover:underline">멤버 관리로 이동</button>
+          <button onclick="App.navigate('players')" class="text-indigo-700 font-semibold hover:underline">멤버 관리로 이동</button>
         </div>`);
       return;
     }
 
     patchDOM(container, `
-      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-4">
       <form id="create-form" class="form-compact space-y-3">
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">대회명</label>
           <input type="text" autocomplete="off" id="tournament-name" required maxlength="30"
-            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
+            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700"
             placeholder="예: 2024년 봄 정기대회">
         </div>
 
@@ -2416,7 +2416,7 @@ const App = {
             ${Object.entries(GAME_TYPES).map(([key, cfg], i) => `
               <label class="cursor-pointer">
                 <input type="radio" name="gameType" value="${key}" ${key === 'XD' ? 'checked' : ''} class="sr-only peer">
-                <div class="border-2 border-gray-200 rounded-lg py-1.5 px-1 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+                <div class="border-2 border-gray-200 rounded-lg py-1.5 px-1 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                   <div class="text-base">${cfg.icon}</div>
                   <div class="text-[10px] font-semibold text-gray-700 mt-0.5 leading-tight">${cfg.label}</div>
                 </div>
@@ -2430,7 +2430,7 @@ const App = {
           <div class="grid grid-cols-2 gap-2">
             <label class="format-option relative cursor-pointer">
               <input type="radio" name="format" value="tournament" checked class="sr-only peer">
-              <div class="border-2 border-gray-200 rounded-xl p-2.5 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+              <div class="border-2 border-gray-200 rounded-xl p-2.5 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                 <div class="text-lg mb-0.5">🏆</div>
                 <div class="font-semibold text-gray-800 text-sm">토너먼트</div>
                 <div class="text-[10px] text-gray-500">싱글 엘리미네이션</div>
@@ -2438,7 +2438,7 @@ const App = {
             </label>
             <label class="format-option relative cursor-pointer">
               <input type="radio" name="format" value="league" class="sr-only peer">
-              <div class="border-2 border-gray-200 rounded-xl p-2.5 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+              <div class="border-2 border-gray-200 rounded-xl p-2.5 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                 <div class="text-lg mb-0.5">📊</div>
                 <div class="font-semibold text-gray-800 text-sm">리그</div>
                 <div class="text-[10px] text-gray-500">라운드 로빈</div>
@@ -2453,7 +2453,7 @@ const App = {
             ${[1, 3, 5].map(n => `
               <label class="flex-1 cursor-pointer">
                 <input type="radio" name="setCount" value="${n}" ${n === 3 ? 'checked' : ''} class="sr-only peer">
-                <div class="border-2 border-gray-200 rounded-xl py-1.5 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+                <div class="border-2 border-gray-200 rounded-xl py-1.5 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                   <span class="font-semibold text-gray-800 text-sm">${n}세트</span>
                   <div class="text-[10px] text-gray-500">${Math.ceil(n / 2)}세트 선승</div>
                 </div>
@@ -2465,7 +2465,7 @@ const App = {
         <div id="participants-section"></div>
 
         <button type="submit"
-          class="mt-2 py-2.5 px-10 mx-auto block bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-semibold text-sm shadow-sm">
+          class="mt-2 py-2.5 px-10 mx-auto block bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-semibold text-sm">
           대회 생성
         </button>
       </form>
@@ -2554,17 +2554,17 @@ const App = {
       <div>
         <label class="block text-sm font-semibold text-gray-700 mb-2">참가 멤버 선택</label>
         <input type="text" autocomplete="off" id="player-search" placeholder="이름 검색..."
-          class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm mb-2">
+          class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-sm mb-2">
         <div class="flex justify-between items-center mb-2">
           <span id="selected-count" class="text-sm text-gray-500">0명 선택</span>
-          <button type="button" id="select-all-btn" class="text-sm text-blue-700 font-medium hover:underline">전체 선택</button>
+          <button type="button" id="select-all-btn" class="text-sm text-indigo-700 font-medium hover:underline">전체 선택</button>
         </div>
         <div id="player-checkbox-list" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
           ${eligible.map(p => {
             const pGroups = (p.groups || []).map(gid => groups.find(g => g.id === gid)).filter(Boolean);
             return `
             <label class="player-item flex items-center px-4 py-2.5 hover:bg-gray-50 cursor-pointer transition" data-name="${Results.escapeHtml(p.name.toLowerCase())}">
-              <input type="checkbox" name="players" value="${Results.escapeHtml(p.name)}" class="player-checkbox w-4 h-4 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
+              <input type="checkbox" name="players" value="${Results.escapeHtml(p.name)}" class="player-checkbox w-4 h-4 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700">
               <span class="ml-3 text-sm text-gray-800">${Results.escapeHtml(p.name)}</span>
               <span class="ml-2 text-xs px-1.5 py-0.5 rounded font-medium ${p.gender === 'M' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}">${p.gender === 'M' ? '남' : '여'}</span>
               ${pGroups.map(g => `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-purple-100 text-purple-600">${Results.escapeHtml(g.name)}</span>`).join('')}
@@ -2623,18 +2623,18 @@ const App = {
       <div>
         <label class="block text-sm font-semibold text-gray-700 mb-2">
           ${genderLabel}자 멤버 선택
-          <span id="${prefix}-count" class="text-blue-700 font-normal">(0명 선택)</span>
+          <span id="${prefix}-count" class="text-indigo-700 font-normal">(0명 선택)</span>
         </label>
         <input type="text" autocomplete="off" id="${prefix}-search" placeholder="이름 검색..."
-          class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm mb-2">
+          class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-sm mb-2">
         <div class="flex justify-between items-center mb-2">
           <span class="text-sm text-gray-500">${players.length}명 중 선택</span>
-          <button type="button" id="${prefix}-all-btn" class="text-sm text-blue-700 font-medium hover:underline">전체 선택</button>
+          <button type="button" id="${prefix}-all-btn" class="text-sm text-indigo-700 font-medium hover:underline">전체 선택</button>
         </div>
         <div class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl max-h-40 overflow-y-auto divide-y divide-gray-50">
           ${players.map(p => `
             <label class="${prefix}-item player-item flex items-center px-4 py-2.5 hover:bg-gray-50 cursor-pointer transition" data-name="${Results.escapeHtml(p.name.toLowerCase())}">
-              <input type="checkbox" name="${prefix}" value="${Results.escapeHtml(p.name)}" class="${prefix}-cb w-4 h-4 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
+              <input type="checkbox" name="${prefix}" value="${Results.escapeHtml(p.name)}" class="${prefix}-cb w-4 h-4 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700">
               <span class="ml-3 text-sm text-gray-800">${Results.escapeHtml(p.name)}</span>
               <span class="ml-2 text-xs px-1.5 py-0.5 rounded font-medium ${badgeClass}">${genderLabel}</span>
             </label>
@@ -2751,12 +2751,12 @@ const App = {
         <div class="flex gap-2 mb-4">
           <button data-subtab="time-court"
             class="sub-tab flex-1 px-3 py-1.5 rounded-full text-xs font-semibold transition
-              ${activeSubTab === 'time-court' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+              ${activeSubTab === 'time-court' ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
             시간/코트 대진표
           </button>
           <button data-subtab="custom-schedule"
             class="sub-tab flex-1 px-3 py-1.5 rounded-full text-xs font-semibold transition
-              ${activeSubTab === 'custom-schedule' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+              ${activeSubTab === 'custom-schedule' ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
             커스텀 대진표
           </button>
         </div>
@@ -2781,18 +2781,18 @@ const App = {
   _renderCustomScheduleForm(container) {
     patchDOM(container, `
       <p class="text-[11px] text-gray-400 mb-3">빈 대진표를 생성한 후, 직접 매치를 추가할 수 있습니다.</p>
-      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-4">
       <form id="custom-schedule-form" class="form-compact space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block text-xs font-semibold text-gray-700">대진표 이름</label>
             <label class="flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" id="cs-team-mode" class="w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
+              <input type="checkbox" id="cs-team-mode" class="w-3.5 h-3.5 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700">
               <span class="text-[11px] text-gray-500">팀전</span>
             </label>
           </div>
           <input type="text" autocomplete="off" id="cs-name" maxlength="30"
-            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
+            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700"
             placeholder="미입력 시 게임 날짜로 자동 생성">
         </div>
 
@@ -2800,7 +2800,7 @@ const App = {
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">게임 날짜</label>
           <input type="date" id="cs-date" value="${new Date().toISOString().slice(0, 10)}"
-            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700">
+            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">
         </div>
 
         <!-- 단식/복식 선택 -->
@@ -2809,14 +2809,14 @@ const App = {
           <div class="flex gap-2">
             <label class="flex-1 cursor-pointer">
               <input type="radio" name="cs-match-type" value="doubles" checked class="sr-only peer">
-              <div class="border-2 border-gray-200 rounded-lg py-1.5 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+              <div class="border-2 border-gray-200 rounded-lg py-1.5 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                 <span class="font-semibold text-gray-800 text-sm">복식</span>
                 <div class="text-[10px] text-gray-500">2 vs 2</div>
               </div>
             </label>
             <label class="flex-1 cursor-pointer">
               <input type="radio" name="cs-match-type" value="singles" class="sr-only peer">
-              <div class="border-2 border-gray-200 rounded-lg py-1.5 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+              <div class="border-2 border-gray-200 rounded-lg py-1.5 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                 <span class="font-semibold text-gray-800 text-sm">단식</span>
                 <div class="text-[10px] text-gray-500">1 vs 1</div>
               </div>
@@ -2830,7 +2830,7 @@ const App = {
             ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `
               <label class="cursor-pointer">
                 <input type="radio" name="cs-courts" value="${n}" ${n === 2 ? 'checked' : ''} class="sr-only peer">
-                <div class="border-2 border-gray-200 rounded-lg py-1.5 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+                <div class="border-2 border-gray-200 rounded-lg py-1.5 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                   <span class="font-semibold text-gray-800 text-sm">${n}면</span>
                 </div>
               </label>
@@ -2839,7 +2839,7 @@ const App = {
         </div>
 
         <button type="submit"
-          class="mt-2 py-2.5 px-10 mx-auto block bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-semibold text-sm shadow-sm">
+          class="mt-2 py-2.5 px-10 mx-auto block bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-semibold text-sm">
           빈 대진표 생성
         </button>
       </form>
@@ -2894,36 +2894,36 @@ const App = {
         <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-center">
           <p class="text-yellow-800 font-medium mb-2">최소 2명의 멤버가 필요합니다.</p>
           <p class="text-yellow-700 text-sm mb-3">현재: 남 ${males.length}명, 여 ${females.length}명</p>
-          <button onclick="App.navigate('players')" class="text-blue-700 font-semibold hover:underline">멤버 관리로 이동</button>
+          <button onclick="App.navigate('players')" class="text-indigo-700 font-semibold hover:underline">멤버 관리로 이동</button>
         </div>`);
       return;
     }
 
     patchDOM(container, `
-      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 px-3 py-2.5 mb-2">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 px-3 py-2.5 mb-2">
       <div class="flex items-center justify-between gap-3">
         <div class="flex gap-1.5">
           <label class="cursor-pointer">
             <input type="radio" name="sch-match-type" value="doubles" checked class="sr-only peer">
-            <div class="border-2 border-gray-200 rounded-lg px-4 py-1 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+            <div class="border-2 border-gray-200 rounded-lg px-4 py-1 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
               <span class="font-semibold text-gray-800 text-xs">복식</span>
             </div>
           </label>
           <label class="cursor-pointer">
             <input type="radio" name="sch-match-type" value="singles" class="sr-only peer">
-            <div class="border-2 border-gray-200 rounded-lg px-4 py-1 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+            <div class="border-2 border-gray-200 rounded-lg px-4 py-1 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
               <span class="font-semibold text-gray-800 text-xs">단식</span>
             </div>
           </label>
         </div>
         <div class="flex items-center gap-3">
           <label class="flex items-center gap-1 cursor-pointer">
-            <input type="checkbox" id="sch-team-mode" class="w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
+            <input type="checkbox" id="sch-team-mode" class="w-3.5 h-3.5 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700">
             <span class="text-[11px] text-gray-500">팀전</span>
           </label>
           <!-- 혼복허용 주석처리
           <label class="flex items-center gap-1 cursor-pointer">
-            <input type="checkbox" id="allow-mixed" class="w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
+            <input type="checkbox" id="allow-mixed" class="w-3.5 h-3.5 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700">
             <span id="allow-mixed-label" class="text-[11px] text-gray-500">혼복허용</span>
           </label>
           -->
@@ -2931,20 +2931,20 @@ const App = {
       </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 px-3 py-3">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 px-3 py-3">
       <form id="schedule-form" class="form-compact space-y-2.5">
         <!-- 대진표 이름 + 게임 날짜 (한 줄) -->
         <div class="flex gap-2">
           <div class="flex-1">
             <label class="block text-xs font-semibold text-gray-700 mb-0.5">대진표 이름</label>
             <input type="text" autocomplete="off" id="schedule-name" maxlength="30"
-              class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
+              class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700"
               placeholder="자동 생성">
           </div>
           <div class="w-[130px] shrink-0">
             <label class="block text-xs font-semibold text-gray-700 mb-0.5">날짜</label>
             <input type="date" id="schedule-date" value="${new Date().toISOString().slice(0, 10)}"
-              class="w-full px-2 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-blue-700">
+              class="w-full px-2 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700">
           </div>
         </div>
 
@@ -2952,20 +2952,20 @@ const App = {
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-0.5">시간</label>
           <div class="flex items-center gap-1.5">
-            <select id="start-time" class="flex-1 px-2 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-blue-700 bg-white">
+            <select id="start-time" class="flex-1 px-2 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 bg-white">
               ${this.generateTimeOptions('20:00')}
             </select>
             <span class="text-gray-400 text-xs">~</span>
-            <select id="end-time" class="flex-1 px-2 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-blue-700 bg-white">
+            <select id="end-time" class="flex-1 px-2 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 bg-white">
               ${this.generateTimeOptions('22:00')}
             </select>
           </div>
           <div class="flex gap-1 mt-1">
-            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="09:00" data-end="12:00">09~12</button>
-            <!--<button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="08:00" data-end="10:00">08~10</button>-->
-            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="19:00" data-end="22:00">19~22</button>
-            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="20:00" data-end="22:00">20~22</button>
-            <!--<button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition" data-start="18:00" data-end="21:00">18~21</button>-->
+            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700 transition" data-start="09:00" data-end="12:00">09~12</button>
+            <!--<button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700 transition" data-start="08:00" data-end="10:00">08~10</button>-->
+            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700 transition" data-start="19:00" data-end="22:00">19~22</button>
+            <button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700 transition" data-start="20:00" data-end="22:00">20~22</button>
+            <!--<button type="button" class="quick-time-btn px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600 hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700 transition" data-start="18:00" data-end="21:00">18~21</button>-->
           </div>
           <p id="time-info" class="text-[11px] text-gray-500 mt-0.5"></p>
         </div>
@@ -2977,13 +2977,13 @@ const App = {
             <div class="flex gap-1">
               <label class="cursor-pointer flex-1">
                 <input type="radio" name="warmup-time" value="10" class="sr-only peer">
-                <div class="border-2 border-gray-200 rounded-lg py-1 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+                <div class="border-2 border-gray-200 rounded-lg py-1 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                   <span class="font-semibold text-gray-800 text-xs">10분</span>
                 </div>
               </label>
               <label class="cursor-pointer flex-1">
                 <input type="radio" name="warmup-time" value="15" checked class="sr-only peer">
-                <div class="border-2 border-gray-200 rounded-lg py-1 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+                <div class="border-2 border-gray-200 rounded-lg py-1 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                   <span class="font-semibold text-gray-800 text-xs">15분</span>
                 </div>
               </label>
@@ -2995,7 +2995,7 @@ const App = {
               ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `
                 <label class="cursor-pointer">
                   <input type="radio" name="courts" value="${n}" ${n === 2 ? 'checked' : ''} class="sr-only peer">
-                  <div class="border-2 border-gray-200 rounded-lg py-1 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
+                  <div class="border-2 border-gray-200 rounded-lg py-1 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition">
                     <span class="font-semibold text-gray-800 text-xs">${n}면</span>
                   </div>
                 </label>
@@ -3022,23 +3022,23 @@ const App = {
         <!-- 남자 멤버 선택 -->
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">
-            남자 멤버 <span id="male-count" class="text-blue-700 font-normal">(0/${males.length}명)</span>
+            남자 멤버 <span id="male-count" class="text-indigo-700 font-normal">(0/${males.length}명)</span>
           </label>
           <input type="text" autocomplete="off" id="sch-male-search" placeholder="이름 검색..."
-            class="w-full px-3 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-xs mb-1.5">
+            class="w-full px-3 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-xs mb-1.5">
           <div class="flex justify-between items-center mb-1">
             <span class="text-xs text-gray-500">${males.length}명 중 선택</span>
-            <button type="button" id="sch-male-all-btn" class="text-xs text-blue-700 font-medium hover:underline">전체 선택</button>
+            <button type="button" id="sch-male-all-btn" class="text-xs text-indigo-700 font-medium hover:underline">전체 선택</button>
           </div>
           <div id="male-list" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
             ${males.map(p => {
               const tn = _teamMap[p.name];
               return `
               <label class="sch-male-item flex items-center px-3 py-1.5 hover:bg-gray-50 cursor-pointer transition" data-name="${Results.escapeHtml(p.name.toLowerCase())}">
-                <input type="checkbox" name="males" value="${Results.escapeHtml(p.name)}" class="male-cb w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
+                <input type="checkbox" name="males" value="${Results.escapeHtml(p.name)}" class="male-cb w-3.5 h-3.5 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700">
                 <span class="ml-2 text-xs text-gray-800">${Results.escapeHtml(p.name)}</span>
                 <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded font-medium bg-blue-100 text-blue-700">남</span>
-                ${tn ? `<span class="sch-team-badge text-[10px] px-1.5 py-0.5 rounded font-medium bg-blue-50 text-blue-700 border border-blue-200 hidden">${Results.escapeHtml(tn)}</span>` : ''}
+                ${tn ? `<span class="sch-team-badge text-[10px] px-1.5 py-0.5 rounded font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 hidden">${Results.escapeHtml(tn)}</span>` : ''}
               </label>`;
             }).join('')}
           </div>
@@ -3047,23 +3047,23 @@ const App = {
         <!-- 여자 멤버 선택 -->
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">
-            여자 멤버 <span id="female-count" class="text-blue-700 font-normal">(0/${females.length}명)</span>
+            여자 멤버 <span id="female-count" class="text-indigo-700 font-normal">(0/${females.length}명)</span>
           </label>
           <input type="text" autocomplete="off" id="sch-female-search" placeholder="이름 검색..."
-            class="w-full px-3 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-xs mb-1.5">
+            class="w-full px-3 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-700 focus:border-indigo-700 text-xs mb-1.5">
           <div class="flex justify-between items-center mb-1">
             <span class="text-xs text-gray-500">${females.length}명 중 선택</span>
-            <button type="button" id="sch-female-all-btn" class="text-xs text-blue-700 font-medium hover:underline">전체 선택</button>
+            <button type="button" id="sch-female-all-btn" class="text-xs text-indigo-700 font-medium hover:underline">전체 선택</button>
           </div>
           <div id="female-list" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
             ${females.map(p => {
               const tn = _teamMap[p.name];
               return `
               <label class="sch-female-item flex items-center px-3 py-1.5 hover:bg-gray-50 cursor-pointer transition" data-name="${Results.escapeHtml(p.name.toLowerCase())}">
-                <input type="checkbox" name="females" value="${Results.escapeHtml(p.name)}" class="female-cb w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
+                <input type="checkbox" name="females" value="${Results.escapeHtml(p.name)}" class="female-cb w-3.5 h-3.5 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700">
                 <span class="ml-2 text-xs text-gray-800">${Results.escapeHtml(p.name)}</span>
                 <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded font-medium bg-pink-100 text-pink-700">여</span>
-                ${tn ? `<span class="sch-team-badge text-[10px] px-1.5 py-0.5 rounded font-medium bg-blue-50 text-blue-700 border border-blue-200 hidden">${Results.escapeHtml(tn)}</span>` : ''}
+                ${tn ? `<span class="sch-team-badge text-[10px] px-1.5 py-0.5 rounded font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 hidden">${Results.escapeHtml(tn)}</span>` : ''}
               </label>`;
             }).join('')}
           </div>
@@ -3080,7 +3080,7 @@ const App = {
               쉬는 사람 배정
             </button>
             <button type="submit"
-              class="flex-1 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-semibold text-sm shadow-sm">
+              class="flex-1 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-semibold text-sm">
               대진표 생성
             </button>
           </div>
@@ -3102,7 +3102,7 @@ const App = {
         <div class="flex gap-2">
           <button type="button" id="sch-rest-back2" class="flex-1 py-2.5 bg-gray-100 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-200 transition">돌아가기</button>
           <button type="button" id="sch-rest-auto" class="flex-1 py-2.5 bg-amber-50 border border-amber-200 text-amber-700 rounded-xl text-sm font-semibold hover:bg-amber-100 transition">자동추천</button>
-          <button type="button" id="sch-rest-generate" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition">생성</button>
+          <button type="button" id="sch-rest-generate" class="flex-1 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition">생성</button>
         </div>
       </div>`);
 
@@ -3144,7 +3144,7 @@ const App = {
         label.className = `sch-${prefix}-item guest-item flex items-center px-3 py-1.5 hover:bg-gray-50 cursor-pointer transition`;
         label.dataset.name = name.toLowerCase();
         label.innerHTML = `
-          <input type="checkbox" name="${genderName}" value="${Results.escapeHtml(name)}" class="${prefix}-cb w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700" checked>
+          <input type="checkbox" name="${genderName}" value="${Results.escapeHtml(name)}" class="${prefix}-cb w-3.5 h-3.5 text-indigo-700 rounded border-gray-300 focus:ring-indigo-700" checked>
           <span class="ml-2 text-xs text-gray-800">${Results.escapeHtml(name)}</span>
           <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded font-medium ${genderBadgeCls}">${genderLabel}</span>
           <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded font-medium bg-amber-100 text-amber-700">게스트</span>
@@ -3310,7 +3310,7 @@ const App = {
         const assignedSet = {};
         assigned.forEach(p => { assignedSet[p] = true; });
         const selectedCount = assigned.length;
-        const counterClass = selectedCount === restPerSlot ? 'text-green-600' :
+        const counterClass = selectedCount === restPerSlot ? 'text-indigo-600' :
                             selectedCount > restPerSlot ? 'text-red-500' : 'text-gray-400';
 
         html += `<div class="rest-slot-section border border-gray-200 rounded-xl p-2.5" data-time="${time}">
@@ -3351,7 +3351,7 @@ const App = {
           const counterEl = section.querySelector('.rest-slot-counter');
           counterEl.textContent = count + ' / ' + restPerSlot + '명';
           counterEl.className = 'rest-slot-counter text-xs font-medium ' +
-            (count === restPerSlot ? 'text-green-600' : count > restPerSlot ? 'text-red-500' : 'text-gray-400');
+            (count === restPerSlot ? 'text-indigo-600' : count > restPerSlot ? 'text-red-500' : 'text-gray-400');
         };
       });
     };
@@ -3670,7 +3670,7 @@ const App = {
           <div class="flex items-center gap-1.5">
             <button type="button" class="type-minus-btn w-7 h-7 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 flex items-center justify-center text-base font-bold" data-type="${code}">-</button>
             <span class="type-count-input w-8 text-center text-sm font-semibold tabular-nums" data-type="${code}">${val}</span>
-            <button type="button" class="type-plus-btn w-7 h-7 rounded-full bg-blue-100 text-blue-700 hover:bg-blue-200 flex items-center justify-center text-base font-bold" data-type="${code}">+</button>
+            <button type="button" class="type-plus-btn w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 hover:bg-indigo-200 flex items-center justify-center text-base font-bold" data-type="${code}">+</button>
           </div>
         </div>`;
       }).join('');
@@ -3684,11 +3684,11 @@ const App = {
         <div class="mt-3 pt-3 border-t border-gray-200">
           <div class="flex gap-3 mb-2">
             <label class="flex items-center gap-1.5 cursor-pointer text-sm">
-              <input type="radio" name="type-mode" value="auto" id="type-mode-auto" ${!prevManual ? 'checked' : ''} class="accent-blue-600">
+              <input type="radio" name="type-mode" value="auto" id="type-mode-auto" ${!prevManual ? 'checked' : ''} class="accent-indigo-600">
               <span class="text-gray-700 font-medium">자동 배분</span>
             </label>
             <label class="flex items-center gap-1.5 cursor-pointer text-sm">
-              <input type="radio" name="type-mode" value="manual" id="type-mode-manual" ${prevManual ? 'checked' : ''} class="accent-blue-600">
+              <input type="radio" name="type-mode" value="manual" id="type-mode-manual" ${prevManual ? 'checked' : ''} class="accent-indigo-600">
               <span class="text-gray-700 font-medium">수동 설정</span>
             </label>
           </div>
@@ -3726,7 +3726,7 @@ const App = {
         const msgEl = preview.querySelector('#type-validation-msg');
         totalEl.textContent = `${sum} / ${totalGamesMax}`;
         if (sum === totalGamesMax) {
-          totalEl.className = 'text-sm font-bold text-green-600';
+          totalEl.className = 'text-sm font-bold text-indigo-600';
           // 예상 게임수 범위 계산
           let mSlots = 0, fSlots = 0;
           for (const [type, cnt] of Object.entries(dist)) {
@@ -3808,7 +3808,7 @@ const App = {
     if (tournaments.length === 0) {
       patchDOM(container, `
         <div class="max-w-lg mx-auto text-center py-12">
-          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-8">
+          <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-3xl mb-3">🎾</div>
             <p class="text-sm font-semibold text-gray-600 mb-1">등록된 대진표가 없습니다</p>
             <p class="text-xs text-gray-400">새로운 매치를 만들어보세요!</p>
@@ -3889,8 +3889,8 @@ const App = {
               <div class="flex items-center gap-1 flex-shrink-0 flex-wrap justify-end">
                 ${t.status === 'completed'
                   ? '<span class="text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500 whitespace-nowrap">완료</span>'
-                  : '<span class="text-xs px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap">진행중</span>'}
-                ${t.isTeamMode ? '<span class="text-xs px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">팀전</span>' : ''}
+                  : '<span class="text-xs px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 whitespace-nowrap">진행중</span>'}
+                ${t.isTeamMode ? '<span class="text-xs px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">팀전</span>' : ''}
                 <span class="text-xs px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700 whitespace-nowrap">대진표</span>
               </div>
             </div>
@@ -3920,9 +3920,9 @@ const App = {
             <div class="flex items-center gap-1 flex-shrink-0 flex-wrap justify-end">
               ${t.status === 'completed'
                 ? '<span class="text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500 whitespace-nowrap">완료</span>'
-                : '<span class="text-xs px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap">진행중</span>'}
-              ${gameLabel ? `<span class="text-xs px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap">${gameLabel}</span>` : ''}
-              <span class="text-xs px-1.5 py-0.5 rounded-full whitespace-nowrap ${t.format === 'tournament' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'}">
+                : '<span class="text-xs px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 whitespace-nowrap">진행중</span>'}
+              ${gameLabel ? `<span class="text-xs px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 whitespace-nowrap">${gameLabel}</span>` : ''}
+              <span class="text-xs px-1.5 py-0.5 rounded-full whitespace-nowrap ${t.format === 'tournament' ? 'bg-purple-100 text-purple-700' : 'bg-indigo-100 text-indigo-700'}">
                 ${t.format === 'tournament' ? '토너먼트' : '리그'}
               </span>
             </div>

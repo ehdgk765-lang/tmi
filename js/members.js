@@ -16,9 +16,9 @@ const Members = {
         // 서브탭
         '<div class="flex gap-1 mb-4 bg-gray-100 rounded-xl p-1">' +
           '<button id="members-tab-list" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ' +
-            (this._subTab === 'list' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700') + '">회원 목록</button>' +
+            (this._subTab === 'list' ? 'bg-white text-indigo-700' : 'text-gray-500 hover:text-gray-700') + '">회원 목록</button>' +
           '<button id="members-tab-groups" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ' +
-            (this._subTab === 'groups' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700') + '">조별 보기</button>' +
+            (this._subTab === 'groups' ? 'bg-white text-indigo-700' : 'text-gray-500 hover:text-gray-700') + '">조별 보기</button>' +
         '</div>' +
         '<div id="members-content"></div>' +
       '</div>';
@@ -75,7 +75,7 @@ const Members = {
     var html =
       // 검색
       '<div class="mb-3">' +
-        '<input type="text" autocomplete="off" id="members-search" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 transition" placeholder="이름 검색" value="' + this._escapeAttr(this._searchQuery) + '">' +
+        '<input type="text" autocomplete="off" id="members-search" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 transition" placeholder="이름 검색" value="' + this._escapeAttr(this._searchQuery) + '">' +
       '</div>' +
       // 필터
       '<div class="flex gap-2 mb-4 flex-wrap">' +
@@ -114,7 +114,7 @@ const Members = {
     if (!isSearchMode && filtered.length > self._PAGE_SIZE) {
       html +=
         '<div class="mt-3">' +
-          '<button id="members-show-toggle" class="w-full py-2.5 text-sm font-medium text-gray-500 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition flex items-center justify-center gap-1.5">' +
+          '<button id="members-show-toggle" class="w-full py-2.5 text-sm font-medium text-gray-500 hover:text-indigo-700 hover:bg-indigo-50 rounded-xl transition flex items-center justify-center gap-1.5">' +
             (remaining > 0
               ? '<span>더보기</span><span class="text-xs text-gray-400">(' + remaining + '명 더)</span>' +
                 '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>'
@@ -132,7 +132,7 @@ const Members = {
     var isActive = (group === 'type' && this._filterType === value) ||
                    (group === 'freq' && this._filterFreq === value);
     return '<button class="filter-btn px-2.5 py-1 text-xs font-medium rounded-md transition ' +
-      (isActive ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700') +
+      (isActive ? 'bg-white text-indigo-700' : 'text-gray-500 hover:text-gray-700') +
       '" data-filter-group="' + group + '" data-filter-value="' + value + '">' + label + '</button>';
   },
 
@@ -149,14 +149,14 @@ const Members = {
     var paidThisMonth = curDues && curDues.paid;
 
     var html =
-      '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">' +
+      '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden">' +
         // 카드 헤더 (클릭하면 확장)
         '<div class="member-card-header flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-gray-50/50 transition" data-id="' + player.id + '">' +
           '<span class="text-gray-800 font-medium text-sm">' + this._escapeHtml(player.name) + '</span>' +
           // 뱃지들
           '<div class="flex items-center gap-1 flex-1 min-w-0 flex-wrap">' +
             '<span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium ' +
-              (memberType === 'guest' ? 'bg-orange-100 text-orange-600' : 'bg-green-100 text-green-600') + '">' +
+              (memberType === 'guest' ? 'bg-orange-100 text-orange-600' : 'bg-indigo-100 text-indigo-600') + '">' +
               (memberType === 'guest' ? '게스트' : '정회원') + '</span>' +
             '<span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-indigo-100 text-indigo-600">' + freqLabel + '</span>' +
             (playerGroups.length > 0
@@ -168,7 +168,7 @@ const Members = {
           '</div>' +
           // 이번 달 회비
           '<span class="text-sm flex-shrink-0 ' +
-            (paidThisMonth ? 'text-green-500' : 'text-gray-300') + '">' +
+            (paidThisMonth ? 'text-indigo-500' : 'text-gray-300') + '">' +
             (paidThisMonth ? '\u2713' : '\u2717') + '</span>' +
           // 확장 아이콘
           '<svg class="w-4 h-4 text-gray-400 flex-shrink-0 transition ' + (isExpanded ? 'rotate-180' : '') + '" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
@@ -202,10 +202,10 @@ const Members = {
           '<span class="text-xs font-medium text-gray-600">회원 유형</span>' +
           '<div class="flex gap-1 bg-gray-100 rounded-lg p-0.5">' +
             '<button class="member-type-btn px-3 py-1 text-xs font-medium rounded-md transition ' +
-              (memberType === 'regular' ? 'bg-white text-green-700 shadow-sm' : 'text-gray-500') +
+              (memberType === 'regular' ? 'bg-white text-indigo-700' : 'text-gray-500') +
               '" data-id="' + player.id + '" data-value="regular">정회원</button>' +
             '<button class="member-type-btn px-3 py-1 text-xs font-medium rounded-md transition ' +
-              (memberType === 'guest' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-500') +
+              (memberType === 'guest' ? 'bg-white text-orange-700' : 'text-gray-500') +
               '" data-id="' + player.id + '" data-value="guest">게스트</button>' +
           '</div>' +
         '</div>' +
@@ -214,13 +214,13 @@ const Members = {
           '<span class="text-xs font-medium text-gray-600">참여 횟수</span>' +
           '<div class="flex gap-1 bg-gray-100 rounded-lg p-0.5">' +
             '<button class="member-freq-btn px-3 py-1 text-xs font-medium rounded-md transition ' +
-              (frequency === '1_sat' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500') +
+              (frequency === '1_sat' ? 'bg-white text-indigo-700' : 'text-gray-500') +
               '" data-id="' + player.id + '" data-value="1_sat">주1(토)</button>' +
             '<button class="member-freq-btn px-3 py-1 text-xs font-medium rounded-md transition ' +
-              (frequency === '1_sun' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500') +
+              (frequency === '1_sun' ? 'bg-white text-indigo-700' : 'text-gray-500') +
               '" data-id="' + player.id + '" data-value="1_sun">주1(일)</button>' +
             '<button class="member-freq-btn px-3 py-1 text-xs font-medium rounded-md transition ' +
-              (frequency === '2' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500') +
+              (frequency === '2' ? 'bg-white text-indigo-700' : 'text-gray-500') +
               '" data-id="' + player.id + '" data-value="2">주2회</button>' +
           '</div>' +
         '</div>' +
@@ -233,7 +233,7 @@ const Members = {
                   var checked = playerGroupIds.indexOf(g.id) >= 0;
                   var dayLabel = dayLabels[g.day] || '';
                   return '<label class="flex items-center gap-1.5 text-xs cursor-pointer">' +
-                    '<input type="checkbox" class="member-group-cb w-3.5 h-3.5 text-blue-600 rounded border-gray-300 focus:ring-blue-500" ' +
+                    '<input type="checkbox" class="member-group-cb w-3.5 h-3.5 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500" ' +
                       'data-player-id="' + player.id + '" data-group-id="' + g.id + '"' +
                       (checked ? ' checked' : '') + '>' +
                     '<span class="text-gray-700">' + self._escapeHtml(g.name) +
@@ -275,10 +275,10 @@ const Members = {
       var paid = d.paid;
       html +=
         '<div class="dues-cell flex flex-col items-center gap-0.5 p-1.5 rounded-lg border cursor-pointer transition ' +
-          (paid ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-white hover:border-gray-300') +
+          (paid ? 'border-indigo-200 bg-indigo-50' : 'border-gray-200 bg-white hover:border-gray-300') +
           '" data-player-id="' + player.id + '" data-month="' + key + '">' +
-          '<span class="text-[10px] font-semibold ' + (paid ? 'text-green-700' : 'text-gray-500') + '">' + m + '월</span>' +
-          '<span class="text-sm ' + (paid ? 'text-green-500' : 'text-gray-300') + '">' + (paid ? '\u25cf' : '\u25cb') + '</span>' +
+          '<span class="text-[10px] font-semibold ' + (paid ? 'text-indigo-700' : 'text-gray-500') + '">' + m + '월</span>' +
+          '<span class="text-sm ' + (paid ? 'text-indigo-500' : 'text-gray-300') + '">' + (paid ? '\u25cf' : '\u25cb') + '</span>' +
           (d.memo ? '<span class="text-[9px] text-gray-400 truncate w-full text-center" title="' + this._escapeAttr(d.memo) + '">' + this._escapeHtml(d.memo) + '</span>' : '') +
         '</div>';
     }
@@ -482,16 +482,16 @@ const Members = {
         '<div class="flex items-center gap-3">' +
           '<span class="text-xs text-gray-600">납부 상태</span>' +
           '<button id="dues-modal-toggle" class="px-3 py-1 text-xs font-medium rounded-lg transition ' +
-            (d.paid ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500') + '">' +
+            (d.paid ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500') + '">' +
             (d.paid ? '\u25cf 납부' : '\u25cb 미납') + '</button>' +
         '</div>' +
         '<div>' +
           '<label class="text-xs text-gray-600 block mb-1">메모</label>' +
-          '<input type="text" autocomplete="off" id="dues-memo-input" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 transition" placeholder="메모 입력 (선택)" value="' + self._escapeAttr(d.memo) + '" maxlength="50">' +
+          '<input type="text" autocomplete="off" id="dues-memo-input" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 transition" placeholder="메모 입력 (선택)" value="' + self._escapeAttr(d.memo) + '" maxlength="50">' +
         '</div>' +
         '<div class="flex gap-2 pt-1">' +
           '<button id="dues-memo-cancel" class="flex-1 py-2.5 border border-gray-200 text-gray-600 rounded-xl text-sm font-medium hover:bg-gray-50 transition">취소</button>' +
-          '<button id="dues-memo-save" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition">저장</button>' +
+          '<button id="dues-memo-save" class="flex-1 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition">저장</button>' +
         '</div>' +
       '</div>';
 
@@ -504,7 +504,7 @@ const Members = {
       isPaid = !isPaid;
       toggleBtn.textContent = isPaid ? '\u25cf 납부' : '\u25cb 미납';
       toggleBtn.className = 'px-3 py-1 text-xs font-medium rounded-lg transition ' +
-        (isPaid ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500');
+        (isPaid ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500');
     };
 
     modal.querySelector('#dues-memo-backdrop').onclick = closeModal;
@@ -552,12 +552,12 @@ const Members = {
 
     var html =
       // 조 추가
-      '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-4">' +
+      '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mb-4">' +
         '<div class="px-4 py-3">' +
           '<h3 class="font-semibold text-gray-700 text-sm mb-2">조 추가</h3>' +
           '<div class="flex items-center gap-2">' +
-            '<input type="text" autocomplete="off" id="group-name-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 transition" placeholder="조 이름" maxlength="20">' +
-            '<select id="group-day-select" class="px-3 py-2.5 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:border-blue-500">' +
+            '<input type="text" autocomplete="off" id="group-name-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 transition" placeholder="조 이름" maxlength="20">' +
+            '<select id="group-day-select" class="px-3 py-2.5 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:border-indigo-500">' +
               '<option value="6">토요일</option>' +
               '<option value="0">일요일</option>' +
               '<option value="1">월요일</option>' +
@@ -566,7 +566,7 @@ const Members = {
               '<option value="4">목요일</option>' +
               '<option value="5">금요일</option>' +
             '</select>' +
-            '<button id="add-group-btn" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm">추가</button>' +
+            '<button id="add-group-btn" class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0">추가</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -583,15 +583,15 @@ const Members = {
                 return (p.groups || []).indexOf(g.id) < 0;
               }).sort(function(a, b) { return (a.name || '').localeCompare(b.name || '', 'ko'); });
 
-              return '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">' +
+              return '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden">' +
                 // 헤더
                 '<div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">' +
                   '<div class="flex items-center gap-2 min-w-0">' +
-                    '<span class="group-name-display text-sm font-semibold text-gray-800 cursor-pointer hover:text-blue-700 transition" data-group-id="' + g.id + '" title="클릭하여 이름 수정">' +
+                    '<span class="group-name-display text-sm font-semibold text-gray-800 cursor-pointer hover:text-indigo-700 transition" data-group-id="' + g.id + '" title="클릭하여 이름 수정">' +
                       self._escapeHtml(g.name) + '</span>' +
-                    '<input type="text" autocomplete="off" class="group-name-edit hidden px-2 py-1 border border-blue-500 rounded-lg text-sm font-medium text-gray-800 focus:ring-2 focus:ring-blue-700 focus:outline-none" data-group-id="' + g.id + '" value="' + self._escapeAttr(g.name) + '" maxlength="20" style="width:120px">' +
+                    '<input type="text" autocomplete="off" class="group-name-edit hidden px-2 py-1 border border-indigo-500 rounded-lg text-sm font-medium text-gray-800 focus:ring-2 focus:ring-indigo-700 focus:outline-none" data-group-id="' + g.id + '" value="' + self._escapeAttr(g.name) + '" maxlength="20" style="width:120px">' +
                     '<span class="text-xs text-gray-400">(' + (dayLabels[g.day] || '') + ')</span>' +
-                    '<span class="text-xs text-blue-600 font-medium">' + membersInGroup.length + '명</span>' +
+                    '<span class="text-xs text-indigo-600 font-medium">' + membersInGroup.length + '명</span>' +
                   '</div>' +
                   '<button class="delete-group-btn text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg px-2.5 py-1 transition text-xs flex-shrink-0" data-group-id="' + g.id + '">삭제</button>' +
                 '</div>' +
@@ -602,7 +602,7 @@ const Members = {
                         membersInGroup.map(function(p) {
                           var mt = p.memberType || 'regular';
                           return '<span class="group-member-chip inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ' +
-                            (mt === 'guest' ? 'bg-orange-50 text-orange-700 border border-orange-200' : 'bg-blue-50 text-blue-700 border border-blue-200') + '">' +
+                            (mt === 'guest' ? 'bg-orange-50 text-orange-700 border border-orange-200' : 'bg-indigo-50 text-indigo-700 border border-indigo-200') + '">' +
                             self._escapeHtml(p.name) +
                             '<button class="remove-from-group text-current opacity-50 hover:opacity-100 transition ml-0.5" data-player-id="' + p.id + '" data-group-id="' + g.id + '">\u00d7</button>' +
                           '</span>';
@@ -612,13 +612,13 @@ const Members = {
                   // 멤버 추가 드롭다운
                   (availableMembers.length > 0
                     ? '<div class="flex items-center gap-2">' +
-                        '<select class="add-member-to-group flex-1 min-w-0 px-3 py-2 border border-gray-200 rounded-xl text-xs bg-white focus:outline-none focus:border-blue-500" data-group-id="' + g.id + '">' +
+                        '<select class="add-member-to-group flex-1 min-w-0 px-3 py-2 border border-gray-200 rounded-xl text-xs bg-white focus:outline-none focus:border-indigo-500" data-group-id="' + g.id + '">' +
                           '<option value="">멤버 추가...</option>' +
                           availableMembers.map(function(p) {
                             return '<option value="' + p.id + '">' + self._escapeHtml(p.name) + '</option>';
                           }).join('') +
                         '</select>' +
-                        '<button class="confirm-add-member px-3 py-2 bg-blue-500 text-white rounded-xl text-xs font-medium hover:bg-blue-600 active:scale-[0.97] transition-all flex-shrink-0" data-group-id="' + g.id + '">추가</button>' +
+                        '<button class="confirm-add-member px-3 py-2 bg-indigo-500 text-white rounded-xl text-xs font-medium hover:bg-indigo-600 active:scale-[0.97] transition-all flex-shrink-0" data-group-id="' + g.id + '">추가</button>' +
                       '</div>'
                     : '<p class="text-[10px] text-gray-400">모든 멤버가 이 조에 소속되어 있습니다.</p>') +
                 '</div>' +

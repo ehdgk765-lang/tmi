@@ -69,10 +69,10 @@ function buildGroupedPlayerListHtml(players, teamMap, renderOptionFn) {
   sortedTeams.forEach(teamName => {
     const esc = typeof Results !== 'undefined' ? Results.escapeHtml(teamName) : teamName;
     html += `<div class="picker-team-group divide-y divide-gray-50" data-team="${esc}">
-      <div class="picker-team-header sticky top-0 z-10 px-3 py-1.5 bg-green-50 border-b border-green-200 text-xs font-semibold text-green-700 flex items-center gap-1.5">
-        <span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>
+      <div class="picker-team-header sticky top-0 z-10 px-3 py-1.5 bg-indigo-50 border-b border-indigo-200 text-xs font-semibold text-indigo-700 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0"></span>
         ${esc}
-        <span class="text-green-400 font-normal">(${groups[teamName].length})</span>
+        <span class="text-indigo-400 font-normal">(${groups[teamName].length})</span>
       </div>
       ${groups[teamName].map(renderOptionFn).join('')}
     </div>`;
@@ -212,8 +212,8 @@ const Modal = {
       const box = document.createElement('div');
       box.className = 'custom-modal-box';
       box.innerHTML = `
-        <div class="w-11 h-11 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-3 flex-shrink-0">
-          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-11 h-11 rounded-full bg-indigo-50 flex items-center justify-center mx-auto mb-3 flex-shrink-0">
+          <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
         </div>
