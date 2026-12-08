@@ -2170,14 +2170,14 @@ html.dark .border-indigo-500 {
   line-height: 1.4 !important;
 }
 
-/* text-[10px], text-[11px] → 12px */
+/* text-[10px], text-[11px] → 11px (캡션 레벨, text-xs 13px과 2px 차이) */
 .\!text-\[10px\],
 .text-\[10px\] {
-  font-size: 12px !important;
+  font-size: 11px !important;
 }
 .\!text-\[11px\],
 .text-\[11px\] {
-  font-size: 12px !important;
+  font-size: 11px !important;
 }
 
 /* ============================================

@@ -987,7 +987,7 @@ const Calendar = {
       '<div class="cal-modal-inner relative bg-white rounded-t-2xl sm:rounded-xl shadow-xl w-full sm:max-w-sm overflow-y-auto">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 sm:hidden"></div>' +
         '<div class="p-3 sm:p-4 space-y-2.5">' +
-        '<h3 class="text-base font-bold text-gray-800">' + (isEdit ? '일정 수정' : '일정 추가') + '</h3>' +
+        '<h3 class="text-lg font-bold text-gray-800">' + (isEdit ? '일정 수정' : '일정 추가') + '</h3>' +
         // 제목
         '<input type="text" autocomplete="off" id="event-title" class="w-full px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-indigo-700 transition" placeholder="일정 제목" value="' + this._escapeAttr(ev.title) + '">' +
         // 코트 (칩 멀티선택) + 호스트 (검색)
@@ -1827,7 +1827,7 @@ const Calendar = {
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 sm:hidden flex-shrink-0"></div>' +
         // 헤더 (고정)
         '<div class="px-3 sm:px-4 pt-3 pb-2 flex-shrink-0">' +
-          '<h3 class="text-base font-bold text-gray-800 text-center">참석자 관리</h3>' +
+          '<h3 class="text-lg font-bold text-gray-800 text-center">참석자 관리</h3>' +
           '<div class="text-xs text-gray-500 text-center mt-0.5">' + self._escapeHtml(ev.title) + '</div>' +
         '</div>' +
         // 스크롤 영역
@@ -2848,7 +2848,7 @@ const Calendar = {
 
         // 헤더
         '<div class="px-3 pt-3 pb-2 flex-shrink-0 border-b border-gray-100">' +
-          '<h3 class="text-base font-bold text-gray-800 text-center">' + month + '월 코트 지원비 정산서</h3>' +
+          '<h3 class="text-lg font-bold text-gray-800 text-center">' + month + '월 코트 지원비 정산서</h3>' +
           '<div class="text-xs text-gray-400 text-center mt-0.5">' + self._escapeHtml(ev.title) + '</div>' +
           savedInfo +
         '</div>' +
@@ -3287,7 +3287,7 @@ const Calendar = {
       '<div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl w-full sm:max-w-md flex flex-col" style="max-height:90vh">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 sm:hidden flex-shrink-0"></div>' +
         '<div class="px-3 sm:px-4 pt-3 pb-2 flex-shrink-0 border-b border-gray-100">' +
-          '<h3 class="text-base font-bold text-gray-800 text-center">' + month + '월 코트 지원비 정산서</h3>' +
+          '<h3 class="text-lg font-bold text-gray-800 text-center">' + month + '월 코트 지원비 정산서</h3>' +
           '<div class="text-xs text-gray-400 text-center mt-0.5">' + self._escapeHtml(ev.title) + '</div>' +
           savedMeta +
         '</div>' +

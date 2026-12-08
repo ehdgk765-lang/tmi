@@ -3273,10 +3273,11 @@ const Schedule = {
       listHtml = '<p class="text-gray-400 text-sm text-center py-4">교체 가능한 멤버가 없습니다.</p>';
     }
 
+    const hasCandidates = listHtml.indexOf('replace-candidate') >= 0;
     const modalHtml = '<div id="replace-modal-overlay" class="fixed inset-0 bg-black/40 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="animation:fadeIn .15s">' +
-      '<div class="bg-white w-full sm:max-w-sm sm:rounded-xl rounded-t-2xl shadow-2xl max-h-[80vh] flex flex-col" style="animation:slideUp .2s">' +
+      '<div class="bg-white w-full sm:max-w-sm sm:rounded-xl rounded-t-2xl shadow-2xl max-h-[60vh] flex flex-col" style="animation:slideUp .2s">' +
         '<div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between flex-shrink-0">' +
-          '<h3 class="font-bold text-gray-800 text-base">' + Results.escapeHtml(oldName) + ' 교체</h3>' +
+          '<h3 class="font-bold text-gray-800 text-lg">' + Results.escapeHtml(oldName) + ' 교체</h3>' +
           '<button id="replace-modal-close" class="text-gray-400 hover:text-gray-600 p-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>' +
         '</div>' +
         '<div class="px-4 py-3 border-b border-gray-100 flex-shrink-0">' +
@@ -3291,8 +3292,8 @@ const Schedule = {
             '<button id="replace-custom-btn" class="px-3 py-2 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 active:scale-95 transition flex-shrink-0">교체</button>' +
           '</div>' +
         '</div>' +
-        (listHtml.indexOf('replace-candidate') >= 0 ? '<div class="px-4 pt-2 flex-shrink-0"><p class="text-xs text-gray-500">기존 멤버에서 선택</p></div>' : '') +
-        '<div class="flex-1 overflow-y-auto px-3 py-2 space-y-0.5">' +
+        (hasCandidates ? '<div class="px-4 pt-2 pb-1 flex-shrink-0"><p class="text-xs text-gray-500 mb-1.5">기존 멤버에서 선택</p><input type="text" id="replace-search-input" class="w-full px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500 transition" placeholder="이름 또는 초성 검색 (ㅎㄱㄷ)" autocomplete="off"></div>' : '') +
+        '<div id="replace-candidate-list" class="flex-1 overflow-y-auto px-3 py-2 space-y-0.5">' +
           listHtml +
         '</div>' +
       '</div>' +
@@ -3334,6 +3335,42 @@ const Schedule = {
         self._executeReplace(oldName, btn.dataset.name, tournament, container, { gender: btn.dataset.gender, isGuest: false });
       };
     });
+
+    // 초성 검색 필터
+    const searchInput = document.getElementById('replace-search-input');
+    if (searchInput) {
+      const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+      const getChosung = (str) => {
+        let result = '';
+        for (let i = 0; i < str.length; i++) {
+          const code = str.charCodeAt(i);
+          if (code >= 0xAC00 && code <= 0xD7A3) {
+            result += CHO[Math.floor((code - 0xAC00) / 588)];
+          } else {
+            result += str[i];
+          }
+        }
+        return result;
+      };
+      const isChosung = (ch) => CHO.includes(ch);
+      const allChosung = (str) => { for (let i = 0; i < str.length; i++) { if (!isChosung(str[i])) return false; } return str.length > 0; };
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const candidates = overlay.querySelectorAll('.replace-candidate');
+        candidates.forEach(btn => {
+          if (!q) { btn.style.display = ''; return; }
+          const name = btn.dataset.name;
+          const nameLower = name.toLowerCase();
+          if (allChosung(q)) {
+            const nameChosung = getChosung(name);
+            btn.style.display = nameChosung.includes(q) ? '' : 'none';
+          } else {
+            btn.style.display = nameLower.includes(q) ? '' : 'none';
+          }
+        });
+      });
+    }
   },
 
   // ── 일괄 교체 실행 ──
