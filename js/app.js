@@ -1083,8 +1083,9 @@ const App = {
     }
 
     patchDOM(container,
-      '<div class="max-w-lg mx-auto">' +
+      '<div class="max-w-lg mx-auto lg:max-w-none">' +
         '<h2 class="text-xl font-bold text-gray-800 mb-6">설정</h2>' +
+        '<div class="lg:grid lg:grid-cols-2 lg:gap-4">' +
         // 정규 일정 등록 (주차별)
         '<div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 mb-4">' +
           '<div class="px-4 py-3">' +
@@ -1287,6 +1288,7 @@ const App = {
             '<p class="text-gray-400 text-center py-4 text-sm">불러오는 중...</p>' +
           '</div>' +
         '</div>' : '') +
+        '</div>' +
       '</div>');
 
     // 역할 관리 (admin만)
@@ -2357,7 +2359,7 @@ const App = {
     const activeSubTab = this._createSubTab || 'auto';
 
     patchDOM(container, `
-      <div class="max-w-lg mx-auto">
+      <div class="max-w-lg mx-auto lg:max-w-none">
         <div class="flex gap-2 mb-4">
           <button data-subtab="auto"
             class="sub-tab flex-1 px-3 py-1.5 rounded-full text-xs font-semibold transition
@@ -2747,7 +2749,7 @@ const App = {
     const activeSubTab = this._scheduleSubTab || 'time-court';
 
     patchDOM(container, `
-      <div class="max-w-lg mx-auto">
+      <div class="max-w-lg mx-auto lg:max-w-none">
         <div class="flex gap-2 mb-4">
           <button data-subtab="time-court"
             class="sub-tab flex-1 px-3 py-1.5 rounded-full text-xs font-semibold transition
@@ -3807,7 +3809,7 @@ const App = {
 
     if (tournaments.length === 0) {
       patchDOM(container, `
-        <div class="max-w-lg mx-auto text-center py-12">
+        <div class="max-w-lg mx-auto lg:max-w-none text-center py-12">
           <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-3xl mb-3">🎾</div>
             <p class="text-sm font-semibold text-gray-600 mb-1">등록된 대진표가 없습니다</p>
@@ -3937,7 +3939,7 @@ const App = {
     };
 
     patchDOM(container, `
-      <div class="max-w-lg mx-auto">
+      <div class="max-w-lg mx-auto lg:max-w-none">
         <div class="space-y-2">
           ${monthKeys.map(key => {
             const items = monthGroups[key];
@@ -3957,7 +3959,7 @@ const App = {
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                   </svg>
                 </button>
-                <div class="month-content space-y-2 mt-2 pb-1 ${collapsed ? 'hidden' : ''}">
+                <div class="month-content space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 mt-2 pb-1 ${collapsed ? 'hidden' : ''}">
                   ${items.map(t => renderCard(t)).join('')}
                 </div>
               </div>`;

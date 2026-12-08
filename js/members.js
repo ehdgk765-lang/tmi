@@ -12,7 +12,7 @@ const Members = {
   render(container) {
     var self = this;
     var html =
-      '<div class="max-w-lg mx-auto">' +
+      '<div class="max-w-lg mx-auto lg:max-w-none">' +
         // 서브탭
         '<div class="flex gap-1 mb-4 bg-gray-100 rounded-xl p-1">' +
           '<button id="members-tab-list" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ' +
@@ -104,7 +104,7 @@ const Members = {
     var remaining = isSearchMode ? 0 : filtered.length - visible.length;
 
     html +=
-      '<div class="space-y-2" id="members-card-list">' +
+      '<div class="space-y-2 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0" id="members-card-list">' +
         (filtered.length === 0
           ? '<p class="text-gray-400 text-center py-8">해당하는 회원이 없습니다.</p>'
           : visible.map(function(p) { return self._renderMemberCard(p, groups, curMonthKey); }).join('')) +

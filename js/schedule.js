@@ -938,7 +938,7 @@ const Schedule = {
         <div class="space-y-4 mb-6">
           ${tournament.isCustom ? this._renderCourtLayout(tournament) : (() => {
             const courtCount = tournament.courts;
-            const gridCols = courtCount <= 1 ? 'grid-cols-1' : `grid-cols-2${courtCount > 2 ? ` sm:grid-cols-${courtCount}` : ''}`;
+            const gridCols = courtCount <= 1 ? 'grid-cols-1' : `grid-cols-2${courtCount > 2 ? ` sm:grid-cols-${Math.min(courtCount, 3)} lg:grid-cols-${courtCount}` : ''}`;
             const _gameMins = tournament.gameMinutes || 0;
             const _warmupMins = tournament.warmupMinutes || 0;
             const _breakSchedule = tournament.breakSchedule || (tournament.startTime && tournament.endTime ? Schedule.getBreakSchedule(tournament.startTime, tournament.endTime) : []);
@@ -2569,7 +2569,7 @@ const Schedule = {
       courtMatches[c].push({ match: m, mi });
     });
 
-    const gridCols = courtCount <= 1 ? 'grid-cols-1' : `grid-cols-2${courtCount > 2 ? ` sm:grid-cols-${courtCount}` : ''}`;
+    const gridCols = courtCount <= 1 ? 'grid-cols-1' : `grid-cols-2${courtCount > 2 ? ` sm:grid-cols-${Math.min(courtCount, 3)} lg:grid-cols-${courtCount}` : ''}`;
     return `<div class="grid gap-3 ${gridCols}">
       ${Array.from({length: courtCount}, (_, i) => {
         const c = i + 1;

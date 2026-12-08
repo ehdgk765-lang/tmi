@@ -158,43 +158,51 @@ const Calendar = {
     var upcomingHtml = this._buildUpcomingSection(events, isAdmin);
 
     patchDOM(container,
-      '<div class="max-w-lg mx-auto">' +
+      '<div class="max-w-lg mx-auto lg:max-w-none">' +
         // 다가오는 일정
         upcomingHtml +
-        // 헤더
-        '<div class="flex items-center justify-between mb-4">' +
-          '<button id="cal-prev" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition text-gray-500">' +
-            '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>' +
-          '</button>' +
-          '<h2 class="text-xl font-bold text-gray-800">' + monthLabel + '</h2>' +
-          '<div class="flex items-center gap-1">' +
-            (isClubUser ? '<button id="cal-filter-mine" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition' + (this._filterMine ? ' bg-indigo-500 text-white border-indigo-500' : ' border-gray-200 text-gray-400 hover:border-indigo-300 hover:text-indigo-500') + '">내 일정</button>' : '') +
-            '<button id="cal-next" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition text-gray-500">' +
-              '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
-            '</button>' +
+        // 데스크톱: 캘린더 + 이벤트 2분할
+        '<div class="lg:flex lg:gap-6">' +
+          // 좌측: 캘린더 그리드
+          '<div class="lg:flex-1 lg:min-w-0">' +
+            // 헤더
+            '<div class="flex items-center justify-between mb-4">' +
+              '<button id="cal-prev" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition text-gray-500">' +
+                '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>' +
+              '</button>' +
+              '<h2 class="text-xl font-bold text-gray-800">' + monthLabel + '</h2>' +
+              '<div class="flex items-center gap-1">' +
+                (isClubUser ? '<button id="cal-filter-mine" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition' + (this._filterMine ? ' bg-indigo-500 text-white border-indigo-500' : ' border-gray-200 text-gray-400 hover:border-indigo-300 hover:text-indigo-500') + '">내 일정</button>' : '') +
+                '<button id="cal-next" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition text-gray-500">' +
+                  '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            // 요일 헤더
+            '<div class="calendar-grid mb-1">' +
+              '<div class="calendar-weekday text-red-400">일</div>' +
+              '<div class="calendar-weekday">월</div>' +
+              '<div class="calendar-weekday">화</div>' +
+              '<div class="calendar-weekday">수</div>' +
+              '<div class="calendar-weekday">목</div>' +
+              '<div class="calendar-weekday">금</div>' +
+              '<div class="calendar-weekday text-indigo-400">토</div>' +
+            '</div>' +
+            // 날짜 그리드
+            '<div class="calendar-grid calendar-dates mb-6 lg:mb-0">' + calendarGrid + '</div>' +
           '</div>' +
-        '</div>' +
-        // 요일 헤더
-        '<div class="calendar-grid mb-1">' +
-          '<div class="calendar-weekday text-red-400">일</div>' +
-          '<div class="calendar-weekday">월</div>' +
-          '<div class="calendar-weekday">화</div>' +
-          '<div class="calendar-weekday">수</div>' +
-          '<div class="calendar-weekday">목</div>' +
-          '<div class="calendar-weekday">금</div>' +
-          '<div class="calendar-weekday text-indigo-400">토</div>' +
-        '</div>' +
-        // 날짜 그리드
-        '<div class="calendar-grid calendar-dates mb-6">' + calendarGrid + '</div>' +
-        // 선택 날짜 일정
-        '<div class="bg-white rounded-xl border border-gray-100 p-4">' +
-          '<div class="flex items-center justify-between mb-3">' +
-            '<h3 class="font-bold text-gray-800">' + this._formatDisplayDate(this._selectedDate) + '</h3>' +
-            '<div class="flex items-center gap-1.5">' +
-              (isAdmin ? '<button id="cal-add-event" class="px-3 py-1.5 bg-indigo-500 text-white text-xs font-semibold rounded-lg hover:bg-indigo-600 transition">+ 일정 추가</button>' : '') +
+          // 우측: 선택 날짜 이벤트 패널
+          '<div class="lg:w-[380px] lg:flex-shrink-0">' +
+            '<div class="bg-white rounded-xl border border-gray-100 p-4">' +
+              '<div class="flex items-center justify-between mb-3">' +
+                '<h3 class="font-bold text-gray-800">' + this._formatDisplayDate(this._selectedDate) + '</h3>' +
+                '<div class="flex items-center gap-1.5">' +
+                  (isAdmin ? '<button id="cal-add-event" class="px-3 py-1.5 bg-indigo-500 text-white text-xs font-semibold rounded-lg hover:bg-indigo-600 transition">+ 일정 추가</button>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div id="cal-events-list">' + eventsList + '</div>' +
             '</div>' +
           '</div>' +
-          '<div id="cal-events-list">' + eventsList + '</div>' +
         '</div>' +
       '</div>');
 

@@ -13,7 +13,7 @@ const Stats = {
 
     if (tournaments.length === 0 && groups.length === 0) {
       patchDOM(container, `
-        <div class="max-w-lg mx-auto text-center py-12">
+        <div class="max-w-lg mx-auto lg:max-w-none text-center py-12">
           <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-3xl mb-3">📊</div>
             <p class="text-sm font-semibold text-gray-600 mb-1">통계가 없습니다</p>
@@ -32,7 +32,7 @@ const Stats = {
     const { groups: monthGroups, sortedKeys } = this._groupByMonth(tournaments);
 
     patchDOM(container, `
-      <div class="max-w-lg mx-auto">
+      <div class="max-w-lg mx-auto lg:max-w-none">
         <div class="flex gap-2 mb-4">
           <button data-stats-mode="monthly"
             class="sub-tab flex-1 px-4 py-2 rounded-full text-sm font-semibold transition
@@ -189,8 +189,10 @@ const Stats = {
         `).join('')}
       </div>
       <p class="text-sm text-gray-500 mb-4">${this._formatMonthLabel(this._selectedMonth)} - 완료 대진표 ${monthTournaments.length}개</p>
-      <div id="stats-medal-section"></div>
-      <div id="stats-participation-section"></div>
+      <div class="lg:grid lg:grid-cols-2 lg:gap-6">
+        <div id="stats-medal-section"></div>
+        <div id="stats-participation-section"></div>
+      </div>
     `;
 
     container.querySelectorAll('.month-select-btn').forEach(btn => {
@@ -214,8 +216,10 @@ const Stats = {
 
     container.innerHTML = `
       <p class="text-sm text-gray-500 mb-4">전체 완료 대진표 ${tournaments.length}개 종합</p>
-      <div id="stats-medal-section"></div>
-      <div id="stats-participation-section"></div>
+      <div class="lg:grid lg:grid-cols-2 lg:gap-6">
+        <div id="stats-medal-section"></div>
+        <div id="stats-participation-section"></div>
+      </div>
     `;
 
     if (medalData.length > 0) {
@@ -242,7 +246,7 @@ const Stats = {
       ? 'bg-indigo-500 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200';
 
     container.innerHTML = `
-      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden mb-4 lg:mb-0">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between cursor-pointer stats-section-header">
           <div class="flex items-center gap-2">
             <span class="font-semibold text-gray-700 text-sm">메달 순위</span>

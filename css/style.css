@@ -840,6 +840,29 @@ html.dark .custom-modal-box .text-indigo-500 {
   }
 }
 
+/* ============================================
+   데스크톱 셸: 앱 윈도우 컨테이너
+   ============================================ */
+@media (min-width: 1024px) {
+  body {
+    background-color: #e2e8f0 !important;
+  }
+  #app-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    background-color: #f9fafb;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+    border-left: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+  }
+  #main-content {
+    max-width: none;
+  }
+  header > div {
+    max-width: none;
+  }
+}
+
 /* 모바일 최적화 */
 @media (max-width: 640px) {
   /* 대진표: 모바일에서 1열로 */
@@ -1133,6 +1156,18 @@ html.dark .bottom-nav-item.tab-active::before {
   }
   html.dark .bottom-nav-item.tab-active {
     background-color: rgba(99, 102, 241, 0.12);
+  }
+}
+
+/* 데스크톱 셸 (다크모드) */
+@media (min-width: 1024px) {
+  html.dark body {
+    background: #020617 !important;
+  }
+  html.dark #app-container {
+    background: linear-gradient(to bottom right, #0f172a, #1e293b, #0f172a);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.3);
+    border-color: #1e293b;
   }
 }
 

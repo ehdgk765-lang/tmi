@@ -169,7 +169,7 @@ const SettlementList = {
               '</button>';
 
           if (!hmCollapsed) {
-            hostSection += '<div class="mt-1 grid grid-cols-2 gap-2">';
+            hostSection += '<div class="mt-1 grid grid-cols-2 lg:grid-cols-4 gap-2">';
             for (var h = 0; h < hmHosts.length; h++) {
               var name = hmHosts[h];
               var info = hmData[name];
@@ -232,7 +232,7 @@ const SettlementList = {
             '</button>';
 
         if (!collapsed) {
-          listHtml += '<div class="mt-1.5 space-y-1.5 overflow-y-auto" style="max-height:400px">';
+          listHtml += '<div class="mt-1.5 space-y-1.5 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 overflow-y-auto" style="max-height:400px">';
           for (var k = 0; k < monthItems.length; k++) {
             listHtml += this._renderSettlementCard(monthItems[k]);
           }
@@ -244,7 +244,7 @@ const SettlementList = {
     }
 
     patchDOM(container,
-      '<div class="max-w-lg mx-auto">' +
+      '<div class="max-w-lg mx-auto lg:max-w-none">' +
         '<h2 class="text-2xl font-bold text-gray-800 mb-4">TMI CLUB 정산 리스트</h2>' +
         rewardSection +
         hostSection +

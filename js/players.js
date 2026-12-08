@@ -7,7 +7,7 @@ const Players = {
     var self = this;
 
     patchDOM(container, `
-      <div class="max-w-lg mx-auto">
+      <div class="max-w-lg mx-auto lg:max-w-none">
         <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-1 mb-4 flex gap-1">
           <button id="players-tab-list" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ${this._subTab === 'list' ? 'bg-white text-indigo-700' : 'text-gray-500 hover:text-gray-700'}">멤버 목록</button>
           <button id="players-tab-groups" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ${this._subTab === 'groups' ? 'bg-white text-indigo-700' : 'text-gray-500 hover:text-gray-700'}">조별 관리</button>
