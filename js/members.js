@@ -149,7 +149,7 @@ const Members = {
     var paidThisMonth = curDues && curDues.paid;
 
     var html =
-      '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 overflow-hidden">' +
+      '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">' +
         // 카드 헤더 (클릭하면 확장)
         '<div class="member-card-header flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-gray-50/50 transition" data-id="' + player.id + '">' +
           '<span class="text-gray-800 font-medium text-sm">' + this._escapeHtml(player.name) + '</span>' +
@@ -476,7 +476,7 @@ const Members = {
     modal.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4';
     modal.innerHTML =
       '<div class="absolute inset-0 bg-black/50" id="dues-memo-backdrop"></div>' +
-      '<div class="relative bg-white rounded-t-2xl sm:rounded-2xl shadow-xl w-full sm:max-w-sm p-3 sm:p-5 space-y-3">' +
+      '<div class="relative bg-white rounded-t-2xl sm:rounded-xl shadow-xl w-full sm:max-w-sm p-3 sm:p-5 space-y-3">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto sm:hidden"></div>' +
         '<h3 class="text-sm font-bold text-gray-800">' + self._escapeHtml(player.name) + ' - ' + label + ' 회비</h3>' +
         '<div class="flex items-center gap-3">' +
@@ -491,7 +491,7 @@ const Members = {
         '</div>' +
         '<div class="flex gap-2 pt-1">' +
           '<button id="dues-memo-cancel" class="flex-1 py-2.5 border border-gray-200 text-gray-600 rounded-xl text-sm font-medium hover:bg-gray-50 transition">취소</button>' +
-          '<button id="dues-memo-save" class="flex-1 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-medium hover:from-blue-600 hover:to-indigo-600 transition">저장</button>' +
+          '<button id="dues-memo-save" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition">저장</button>' +
         '</div>' +
       '</div>';
 
@@ -552,7 +552,7 @@ const Members = {
 
     var html =
       // 조 추가
-      '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mb-4">' +
+      '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-4">' +
         '<div class="px-4 py-3">' +
           '<h3 class="font-semibold text-gray-700 text-sm mb-2">조 추가</h3>' +
           '<div class="flex items-center gap-2">' +
@@ -566,7 +566,7 @@ const Members = {
               '<option value="4">목요일</option>' +
               '<option value="5">금요일</option>' +
             '</select>' +
-            '<button id="add-group-btn" class="px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm shadow-blue-200/50">추가</button>' +
+            '<button id="add-group-btn" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm">추가</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -583,7 +583,7 @@ const Members = {
                 return (p.groups || []).indexOf(g.id) < 0;
               }).sort(function(a, b) { return (a.name || '').localeCompare(b.name || '', 'ko'); });
 
-              return '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 overflow-hidden">' +
+              return '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">' +
                 // 헤더
                 '<div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">' +
                   '<div class="flex items-center gap-2 min-w-0">' +

@@ -218,7 +218,7 @@ const App = {
     modal.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4';
     modal.innerHTML =
       '<div class="absolute inset-0 bg-black/50"></div>' +
-      '<div class="member-name-inner relative bg-white rounded-t-2xl sm:rounded-2xl shadow-xl w-full sm:max-w-sm p-4 sm:p-6 space-y-4 overflow-y-auto">' +
+      '<div class="member-name-inner relative bg-white rounded-t-2xl sm:rounded-xl shadow-xl w-full sm:max-w-sm p-4 sm:p-6 space-y-4 overflow-y-auto">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto sm:hidden"></div>' +
         '<button id="member-name-close" class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition" title="닫기">' +
           '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
@@ -227,7 +227,7 @@ const App = {
         '<p class="text-sm text-gray-500 text-center">멤버 목록에 등록된 본인의 이름을 입력해주세요.</p>' +
         '<input type="text" autocomplete="off" id="member-name-input" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-700 transition" placeholder="이름 입력">' +
         '<p id="member-name-error" class="text-sm text-red-500 hidden text-center"></p>' +
-        '<button id="member-name-submit" class="w-full py-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 font-semibold transition">확인</button>' +
+        '<button id="member-name-submit" class="w-full py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-semibold transition">확인</button>' +
       '</div>';
 
     document.body.appendChild(modal);
@@ -384,13 +384,12 @@ const App = {
       }
     }
 
-    // 멤버: 좌측 메뉴 버튼 숨기고 멤버 정보 표시
-    // 관리자 + 권한 부여 멤버: 햄버거 메뉴 표시
+    // 멤버/관리자 헤더 UI 분기
     var menuBtn = document.getElementById('menu-btn');
     var memberHeaderInfo = document.getElementById('member-header-info');
     if (menuBtn && memberHeaderInfo) {
       if (!RolesConfig.hasAdminAccess()) {
-        // 일반 멤버: 햄버거 숨기고 이름 헤더 표시
+        // 일반 멤버: 햄버거 숨기고 헤더 이름 뱃지 + 로그아웃 표시
         menuBtn.classList.add('hidden');
         memberHeaderInfo.classList.remove('hidden');
         memberHeaderInfo.classList.add('flex');
@@ -400,14 +399,14 @@ const App = {
           nameEl.textContent = (mName || '멤버') + '님';
         }
       } else {
-        // 관리자 + 권한 부여 멤버: 햄버거 메뉴 표시
+        // 관리자: 햄버거 메뉴 표시
         menuBtn.classList.remove('hidden');
         memberHeaderInfo.classList.add('hidden');
         memberHeaderInfo.classList.remove('flex');
       }
     }
 
-    // 공지사항 갤러리
+    // 공지사항 갤러리 (서브 헤더 버튼, 사이드 메뉴는 index.html에서 바인딩)
     var noticeBtn = document.getElementById('btn-notice');
     if (noticeBtn) {
       noticeBtn.onclick = function() { App._showNoticeGallery(); };
@@ -678,7 +677,7 @@ const App = {
             (isReg
               ? '<button class="res-reg-btn px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-xs hover:bg-blue-50 hover:text-blue-500 transition font-medium" data-week="' + wk + '">재등록</button>' +
                 '<button class="res-unreg-btn text-orange-400 hover:text-orange-600 px-2 py-1 text-xs rounded-lg transition" data-week="' + wk + '">취소</button>'
-              : '<button class="res-reg-btn px-3 py-1.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-lg text-xs hover:from-blue-600 hover:to-indigo-600 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
+              : '<button class="res-reg-btn px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs hover:bg-blue-700 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
           '</div>' +
         '</div>';
 
@@ -1087,7 +1086,7 @@ const App = {
       '<div class="max-w-lg mx-auto">' +
         '<h2 class="text-2xl font-bold text-gray-800 mb-6">설정</h2>' +
         // 정규 일정 등록 (주차별)
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mb-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">정규 일정 등록</h3>' +
             '<div class="flex items-center gap-2">' +
@@ -1104,7 +1103,7 @@ const App = {
           '<div id="regular-weeks-area"></div>' +
         '</div>' +
         // 정규 일정 확인
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mb-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">정규 일정 확인</h3>' +
             '<div class="flex items-center gap-2 mb-2">' +
@@ -1118,11 +1117,11 @@ const App = {
               '</select>' +
               '<select id="reg-check-day" class="flex-1 min-w-0 px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-blue-700 focus:border-blue-700"></select>' +
             '</div>' +
-            '<button id="reg-check-btn" class="w-full px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-medium shadow-md shadow-blue-200/50">참석자 확인</button>' +
+            '<button id="reg-check-btn" class="w-full px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium shadow-sm">참석자 확인</button>' +
           '</div>' +
         '</div>' +
         // 대관 일정 업로드
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mb-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">대관 일정 업로드</h3>' +
             '<div class="flex gap-2">' +
@@ -1137,7 +1136,7 @@ const App = {
                 }
                 return '<select id="reservation-month-select" class="px-3 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-white focus:ring-2 focus:ring-violet-500 focus:border-violet-500">' + resMonthOpts + '</select>';
               })() +
-              '<button id="reservation-upload-btn" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-violet-500 to-purple-500 text-white rounded-xl hover:from-violet-600 hover:to-purple-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm shadow-violet-200/50 text-sm">엑셀 업로드</button>' +
+              '<button id="reservation-upload-btn" class="flex-1 px-4 py-2.5 bg-slate-700 text-white rounded-xl hover:bg-slate-800 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm text-sm">엑셀 업로드</button>' +
               '<input type="file" id="reservation-file-input" accept=".xlsx,.xls" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none">' +
               '<button id="reservation-clear-btn" class="px-4 py-2.5 bg-gray-100 text-gray-500 rounded-xl hover:bg-gray-200 active:scale-[0.98] transition-all font-medium whitespace-nowrap text-sm">초기화</button>' +
             '</div>' +
@@ -1146,12 +1145,12 @@ const App = {
           '<div id="reservation-weeks-area"></div>' +
         '</div>' +
         // 코트 관리
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700">' +
           '<div class="px-4 py-3 border-b border-gray-100">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-2">코트 관리</h3>' +
             '<div class="flex gap-2">' +
               '<input type="text" autocomplete="off" id="court-name-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-base" placeholder="코트 이름 입력" maxlength="30">' +
-              '<button id="add-court-btn" class="px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm shadow-blue-200/50">추가</button>' +
+              '<button id="add-court-btn" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm">추가</button>' +
             '</div>' +
           '</div>' +
           '<div class="px-4 py-2 border-b border-gray-100 bg-gray-50/50">' +
@@ -1221,7 +1220,7 @@ const App = {
           '</div>' +
         '</div>' +
         // 계좌 정보 설정
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">계좌 정보</h3>' +
             '<p class="text-xs text-gray-400 mb-2">정산서에서 게스트 비용 안내 시 계좌번호 복사 버튼이 표시됩니다.</p>' +
@@ -1229,29 +1228,29 @@ const App = {
               '<input type="text" autocomplete="off" id="bank-name-input" class="w-20 flex-shrink-0 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm" placeholder="은행명" value="' + (Storage.getSettings().bankName || '') + '">' +
               '<input type="text" autocomplete="off" id="bank-holder-input" class="w-20 flex-shrink-0 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm" placeholder="계좌주" value="' + (Storage.getSettings().bankHolder || '') + '">' +
               '<input type="text" autocomplete="off" id="bank-account-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm" placeholder="계좌번호" value="' + (Storage.getSettings().bankAccount || '') + '">' +
-              '<button id="bank-account-save" class="px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-md shadow-blue-200/50 text-sm">저장</button>' +
+              '<button id="bank-account-save" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm text-sm">저장</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
         // 공휴일 API 설정
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">공휴일 API 설정</h3>' +
             '<p class="text-xs text-gray-400 mb-2">공공데이터포털(data.go.kr)의 특일 정보 API 키를 입력하면 캘린더에 공휴일이 표시됩니다.</p>' +
             '<div class="flex gap-2">' +
               '<input type="text" autocomplete="off" id="holiday-api-key-input" class="min-w-0 flex-1 px-3 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-700 focus:border-blue-700 text-sm" placeholder="API 키 입력" value="' + (Storage.getSettings().holidayApiKey || '') + '">' +
-              '<button id="holiday-api-key-save" class="px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-md shadow-blue-200/50 text-sm">저장</button>' +
+              '<button id="holiday-api-key-save" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm text-sm">저장</button>' +
             '</div>' +
             '<div id="holiday-api-status" class="text-xs mt-2 text-gray-400"></div>' +
           '</div>' +
         '</div>' +
         // 데이터 백업/복원
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-3">데이터 백업 / 복원</h3>' +
             '<div class="flex gap-2">' +
-              '<button id="backup-export-btn" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl hover:from-green-600 hover:to-emerald-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm shadow-green-200/50">내보내기</button>' +
-              '<button id="backup-import-btn" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-xl hover:from-orange-600 hover:to-amber-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm shadow-orange-200/50">가져오기</button>' +
+              '<button id="backup-export-btn" class="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm">내보내기</button>' +
+              '<button id="backup-import-btn" class="flex-1 px-4 py-2.5 bg-amber-600 text-white rounded-xl hover:bg-amber-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm">가져오기</button>' +
               '<input type="file" id="backup-file-input" accept=".json" class="hidden">' +
             '</div>' +
             '<p class="text-xs text-gray-400 mt-2">내보내기: 전체 데이터를 JSON 파일로 다운로드 / 가져오기: 백업 파일에서 복원</p>' +
@@ -1259,7 +1258,7 @@ const App = {
         '</div>' +
         // 관리자 권한 부여 (admin만 표시)
         (RolesConfig.isAdmin() ?
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3 border-b border-gray-100">' +
             '<h3 class="font-semibold text-gray-700 text-sm">관리자 권한 부여</h3>' +
             '<p class="text-xs text-gray-400 mt-1">멤버에게 대진표 관리 등 관리자 권한을 부여합니다. (멤버 관리 제외)</p>' +
@@ -1271,7 +1270,7 @@ const App = {
         '</div>' : '') +
         // 역할 관리 (관리자만 표시)
         (RolesConfig.isAdmin() ?
-        '<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 mt-4">' +
+        '<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mt-4">' +
           '<div class="px-4 py-3 border-b border-gray-100">' +
             '<h3 class="font-semibold text-gray-700 text-sm mb-2">역할 관리</h3>' +
             '<p class="text-xs text-gray-400 mb-2">멤버 계정의 아이디를 등록하면 멤버 권한이 부여됩니다.</p>' +
@@ -1281,7 +1280,7 @@ const App = {
                 '<option value="member">멤버</option>' +
                 '<option value="admin">관리자</option>' +
               '</select>' +
-              '<button id="add-role-btn" class="px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm shadow-blue-200/50">추가</button>' +
+              '<button id="add-role-btn" class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm">추가</button>' +
             '</div>' +
           '</div>' +
           '<div id="role-list" class="divide-y divide-gray-50">' +
@@ -1800,7 +1799,7 @@ const App = {
             '<button class="reg-toggle-btn text-gray-400 hover:text-gray-600 px-2 py-1 text-xs rounded-lg transition" data-week="' + wk + '">상세</button>' +
             (isAllReg
               ? '<button class="reg-week-btn px-2.5 py-1 bg-gray-100 text-gray-500 rounded-lg text-xs hover:bg-blue-50 hover:text-blue-500 transition font-medium" data-week="' + wk + '">재등록</button>'
-              : '<button class="reg-week-btn px-3 py-1.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-lg text-xs hover:from-blue-600 hover:to-indigo-600 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
+              : '<button class="reg-week-btn px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs hover:bg-blue-700 active:scale-[0.97] transition-all font-medium" data-week="' + wk + '">등록</button>') +
           '</div>' +
         '</div>' +
         // 상세 (접힌 상태)
@@ -2394,7 +2393,7 @@ const App = {
 
     if (allPlayers.length < 2) {
       patchDOM(container, `
-        <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 text-center">
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-center">
           <p class="text-yellow-800 font-medium mb-2">멤버를 2명 이상 등록해주세요.</p>
           <button onclick="App.navigate('players')" class="text-blue-700 font-semibold hover:underline">멤버 관리로 이동</button>
         </div>`);
@@ -2402,7 +2401,7 @@ const App = {
     }
 
     patchDOM(container, `
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 p-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-4">
       <form id="create-form" class="form-compact space-y-3">
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">대회명</label>
@@ -2466,7 +2465,7 @@ const App = {
         <div id="participants-section"></div>
 
         <button type="submit"
-          class="mt-2 py-2.5 px-10 mx-auto block bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-semibold text-sm shadow-md shadow-blue-200/50">
+          class="mt-2 py-2.5 px-10 mx-auto block bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-semibold text-sm shadow-sm">
           대회 생성
         </button>
       </form>
@@ -2560,7 +2559,7 @@ const App = {
           <span id="selected-count" class="text-sm text-gray-500">0명 선택</span>
           <button type="button" id="select-all-btn" class="text-sm text-blue-700 font-medium hover:underline">전체 선택</button>
         </div>
-        <div id="player-checkbox-list" class="bg-white/80 backdrop-blur-sm border border-white/60 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
+        <div id="player-checkbox-list" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
           ${eligible.map(p => {
             const pGroups = (p.groups || []).map(gid => groups.find(g => g.id === gid)).filter(Boolean);
             return `
@@ -2632,7 +2631,7 @@ const App = {
           <span class="text-sm text-gray-500">${players.length}명 중 선택</span>
           <button type="button" id="${prefix}-all-btn" class="text-sm text-blue-700 font-medium hover:underline">전체 선택</button>
         </div>
-        <div class="bg-white/80 backdrop-blur-sm border border-white/60 rounded-xl max-h-40 overflow-y-auto divide-y divide-gray-50">
+        <div class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl max-h-40 overflow-y-auto divide-y divide-gray-50">
           ${players.map(p => `
             <label class="${prefix}-item player-item flex items-center px-4 py-2.5 hover:bg-gray-50 cursor-pointer transition" data-name="${Results.escapeHtml(p.name.toLowerCase())}">
               <input type="checkbox" name="${prefix}" value="${Results.escapeHtml(p.name)}" class="${prefix}-cb w-4 h-4 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
@@ -2782,7 +2781,7 @@ const App = {
   _renderCustomScheduleForm(container) {
     patchDOM(container, `
       <p class="text-[11px] text-gray-400 mb-3">빈 대진표를 생성한 후, 직접 매치를 추가할 수 있습니다.</p>
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 p-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-4">
       <form id="custom-schedule-form" class="form-compact space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
@@ -2840,7 +2839,7 @@ const App = {
         </div>
 
         <button type="submit"
-          class="mt-2 py-2.5 px-10 mx-auto block bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-semibold text-sm shadow-md shadow-blue-200/50">
+          class="mt-2 py-2.5 px-10 mx-auto block bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-semibold text-sm shadow-sm">
           빈 대진표 생성
         </button>
       </form>
@@ -2892,7 +2891,7 @@ const App = {
 
     if (allPlayers.length < 2) {
       patchDOM(container, `
-        <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 text-center">
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-center">
           <p class="text-yellow-800 font-medium mb-2">최소 2명의 멤버가 필요합니다.</p>
           <p class="text-yellow-700 text-sm mb-3">현재: 남 ${males.length}명, 여 ${females.length}명</p>
           <button onclick="App.navigate('players')" class="text-blue-700 font-semibold hover:underline">멤버 관리로 이동</button>
@@ -2901,7 +2900,7 @@ const App = {
     }
 
     patchDOM(container, `
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 px-3 py-2.5 mb-2">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 px-3 py-2.5 mb-2">
       <div class="flex items-center justify-between gap-3">
         <div class="flex gap-1.5">
           <label class="cursor-pointer">
@@ -2932,7 +2931,7 @@ const App = {
       </div>
       </div>
 
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 px-3 py-3">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 px-3 py-3">
       <form id="schedule-form" class="form-compact space-y-2.5">
         <!-- 대진표 이름 + 게임 날짜 (한 줄) -->
         <div class="flex gap-2">
@@ -3031,15 +3030,15 @@ const App = {
             <span class="text-xs text-gray-500">${males.length}명 중 선택</span>
             <button type="button" id="sch-male-all-btn" class="text-xs text-blue-700 font-medium hover:underline">전체 선택</button>
           </div>
-          <div id="male-list" class="bg-white/80 backdrop-blur-sm border border-white/60 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
+          <div id="male-list" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
             ${males.map(p => {
               const tn = _teamMap[p.name];
               return `
               <label class="sch-male-item flex items-center px-3 py-1.5 hover:bg-gray-50 cursor-pointer transition" data-name="${Results.escapeHtml(p.name.toLowerCase())}">
                 <input type="checkbox" name="males" value="${Results.escapeHtml(p.name)}" class="male-cb w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
                 <span class="ml-2 text-xs text-gray-800">${Results.escapeHtml(p.name)}</span>
-                <span class="ml-1.5 text-[10px] px-1 py-0.5 rounded font-medium bg-blue-100 text-blue-700">남</span>
-                ${tn ? `<span class="sch-team-badge text-[10px] px-1 py-0.5 rounded font-medium bg-blue-50 text-blue-700 border border-blue-200 hidden">${Results.escapeHtml(tn)}</span>` : ''}
+                <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded font-medium bg-blue-100 text-blue-700">남</span>
+                ${tn ? `<span class="sch-team-badge text-[10px] px-1.5 py-0.5 rounded font-medium bg-blue-50 text-blue-700 border border-blue-200 hidden">${Results.escapeHtml(tn)}</span>` : ''}
               </label>`;
             }).join('')}
           </div>
@@ -3056,15 +3055,15 @@ const App = {
             <span class="text-xs text-gray-500">${females.length}명 중 선택</span>
             <button type="button" id="sch-female-all-btn" class="text-xs text-blue-700 font-medium hover:underline">전체 선택</button>
           </div>
-          <div id="female-list" class="bg-white/80 backdrop-blur-sm border border-white/60 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
+          <div id="female-list" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl max-h-48 overflow-y-auto divide-y divide-gray-50">
             ${females.map(p => {
               const tn = _teamMap[p.name];
               return `
               <label class="sch-female-item flex items-center px-3 py-1.5 hover:bg-gray-50 cursor-pointer transition" data-name="${Results.escapeHtml(p.name.toLowerCase())}">
                 <input type="checkbox" name="females" value="${Results.escapeHtml(p.name)}" class="female-cb w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700">
                 <span class="ml-2 text-xs text-gray-800">${Results.escapeHtml(p.name)}</span>
-                <span class="ml-1.5 text-[10px] px-1 py-0.5 rounded font-medium bg-pink-100 text-pink-700">여</span>
-                ${tn ? `<span class="sch-team-badge text-[10px] px-1 py-0.5 rounded font-medium bg-blue-50 text-blue-700 border border-blue-200 hidden">${Results.escapeHtml(tn)}</span>` : ''}
+                <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded font-medium bg-pink-100 text-pink-700">여</span>
+                ${tn ? `<span class="sch-team-badge text-[10px] px-1.5 py-0.5 rounded font-medium bg-blue-50 text-blue-700 border border-blue-200 hidden">${Results.escapeHtml(tn)}</span>` : ''}
               </label>`;
             }).join('')}
           </div>
@@ -3081,7 +3080,7 @@ const App = {
               쉬는 사람 배정
             </button>
             <button type="submit"
-              class="flex-1 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-semibold text-sm shadow-md shadow-blue-200/50">
+              class="flex-1 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-semibold text-sm shadow-sm">
               대진표 생성
             </button>
           </div>
@@ -3103,7 +3102,7 @@ const App = {
         <div class="flex gap-2">
           <button type="button" id="sch-rest-back2" class="flex-1 py-2.5 bg-gray-100 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-200 transition">돌아가기</button>
           <button type="button" id="sch-rest-auto" class="flex-1 py-2.5 bg-amber-50 border border-amber-200 text-amber-700 rounded-xl text-sm font-semibold hover:bg-amber-100 transition">자동추천</button>
-          <button type="button" id="sch-rest-generate" class="flex-1 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-semibold hover:from-blue-600 hover:to-indigo-600 transition">생성</button>
+          <button type="button" id="sch-rest-generate" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition">생성</button>
         </div>
       </div>`);
 
@@ -3147,8 +3146,8 @@ const App = {
         label.innerHTML = `
           <input type="checkbox" name="${genderName}" value="${Results.escapeHtml(name)}" class="${prefix}-cb w-3.5 h-3.5 text-blue-700 rounded border-gray-300 focus:ring-blue-700" checked>
           <span class="ml-2 text-xs text-gray-800">${Results.escapeHtml(name)}</span>
-          <span class="ml-1.5 text-[10px] px-1 py-0.5 rounded font-medium ${genderBadgeCls}">${genderLabel}</span>
-          <span class="ml-1 text-[10px] px-1 py-0.5 rounded font-medium bg-amber-100 text-amber-700">게스트</span>
+          <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded font-medium ${genderBadgeCls}">${genderLabel}</span>
+          <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded font-medium bg-amber-100 text-amber-700">게스트</span>
           <button type="button" class="guest-remove-btn ml-auto text-gray-400 hover:text-red-500 text-xs" title="제거">✕</button>`;
         label.querySelector('.guest-remove-btn').onclick = (e) => {
           e.preventDefault(); e.stopPropagation();
@@ -3809,7 +3808,7 @@ const App = {
     if (tournaments.length === 0) {
       patchDOM(container, `
         <div class="max-w-lg mx-auto text-center py-12">
-          <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 p-8">
+          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-3xl mb-3">🎾</div>
             <p class="text-sm font-semibold text-gray-600 mb-1">등록된 대진표가 없습니다</p>
             <p class="text-xs text-gray-400">새로운 매치를 만들어보세요!</p>
@@ -3858,7 +3857,7 @@ const App = {
           }
         }
       }
-      const myCardClass = isMember && hasMyName ? 'my-card' : 'border-white/60';
+      const myCardClass = isMember && hasMyName ? 'my-card' : 'border-gray-200 dark:border-slate-700';
 
       if (t.format === 'schedule') {
         const allMatches = Schedule.getAllMatches(t);
@@ -3880,7 +3879,7 @@ const App = {
         const _dayNames = ['일','월','화','수','목','금','토'];
         const _dateLabel = `${_gd.getMonth()+1}/${_gd.getDate()}(${_dayNames[_gd.getDay()]})`;
         return `
-          <div class="tournament-card relative bg-white/80 backdrop-blur-sm border ${myCardClass} rounded-xl px-3 py-2.5 cursor-pointer hover:shadow-lg hover:shadow-blue-100/50 hover:border-blue-200 transition-all shadow-sm shadow-blue-50/30"
+          <div class="tournament-card relative bg-white dark:bg-slate-800 border ${myCardClass} rounded-xl px-3 py-2.5 cursor-pointer hover:shadow-md hover:border-gray-300 transition-all shadow-sm"
                data-id="${t.id}">
             ${canEditT ? `<button type="button" class="delete-tournament-btn absolute top-1.5 right-1.5 w-6 h-6 flex items-center justify-center rounded-full text-gray-300 hover:bg-red-50 hover:text-red-500 transition" data-id="${t.id}">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -3911,7 +3910,7 @@ const App = {
       const isDoubles = t.gameType ? GAME_TYPES[t.gameType]?.doubles : false;
       const countLabel = isDoubles ? `${t.players.length}팀` : `${t.players.length}명`;
       return `
-        <div class="tournament-card relative bg-white/80 backdrop-blur-sm border ${myCardClass} rounded-xl px-3 py-2.5 cursor-pointer hover:shadow-lg hover:shadow-blue-100/50 hover:border-blue-200 transition-all shadow-sm shadow-blue-50/30"
+        <div class="tournament-card relative bg-white dark:bg-slate-800 border ${myCardClass} rounded-xl px-3 py-2.5 cursor-pointer hover:shadow-md hover:border-gray-300 transition-all shadow-sm"
              data-id="${t.id}">
           ${canEditT ? `<button type="button" class="delete-tournament-btn absolute top-1.5 right-1.5 w-6 h-6 flex items-center justify-center rounded-full text-gray-300 hover:bg-red-50 hover:text-red-500 transition" data-id="${t.id}">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>

@@ -8,7 +8,7 @@ const Players = {
 
     patchDOM(container, `
       <div class="max-w-lg mx-auto">
-        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60 p-1 mb-4 flex gap-1">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-1 mb-4 flex gap-1">
           <button id="players-tab-list" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ${this._subTab === 'list' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}">멤버 목록</button>
           <button id="players-tab-groups" class="flex-1 py-2 text-sm font-semibold rounded-lg transition ${this._subTab === 'groups' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}">조별 관리</button>
         </div>
@@ -41,7 +41,7 @@ const Players = {
     const females = players.filter(p => p.gender === 'F');
 
     container.innerHTML = `
-        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-100/30 border border-white/60">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700">
           <!-- 멤버 추가 입력 -->
           <div class="px-4 py-3 border-b border-gray-100">
             <div class="flex gap-2 overflow-hidden">
@@ -55,7 +55,7 @@ const Players = {
               </select>
 
               <button id="add-player-btn"
-                class="px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm shadow-blue-200/50">
+                class="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-medium whitespace-nowrap flex-shrink-0 shadow-sm">
                 추가
               </button>
             </div>

@@ -206,13 +206,13 @@ header {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 8px 4px 6px;
-  font-size: 10px;
+  padding: 10px 4px 8px;
+  font-size: 11px;
   font-weight: 500;
-  color: #9ca3af;
+  color: #6b7280;
   transition: color 0.15s;
   position: relative;
-  min-height: 0;
+  min-height: 48px;
   border: none;
   background: none;
   cursor: pointer;
@@ -1054,10 +1054,7 @@ html.dark header {
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.3) !important;
 }
 html.dark header h1 {
-  background-image: linear-gradient(to right, #60a5fa, #93c5fd) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
+  color: #f1f5f9 !important;
 }
 
 /* 하단 탭 (다크모드) */
@@ -1127,29 +1124,8 @@ html.dark .tournament-card:hover {
 }
 html.dark .tournament-card.my-card:hover,
 html.dark .tournament-card.ring-2:hover {
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5), 0 4px 12px rgba(59, 130, 246, 0.25) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
   border-color: #60a5fa !important;
-}
-html.dark .shadow-blue-50\/30 {
-  --tw-shadow-color: transparent !important;
-}
-html.dark .shadow-blue-200\/50 {
-  --tw-shadow-color: rgba(37, 99, 235, 0.15) !important;
-}
-html.dark .shadow-green-200\/50 {
-  --tw-shadow-color: rgba(16, 185, 129, 0.15) !important;
-}
-html.dark .shadow-orange-200\/50 {
-  --tw-shadow-color: rgba(249, 115, 22, 0.15) !important;
-}
-html.dark .shadow-blue-100\/30 {
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1) !important;
-}
-html.dark .shadow-blue-100\/50 {
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15) !important;
-}
-html.dark .border-white\/60 {
-  border-color: rgba(51, 65, 85, 0.5) !important;
 }
 
 /* 텍스트 오버라이드 */
@@ -1904,15 +1880,9 @@ html.dark .hover\:bg-blue-50\/50:hover {
 /* 다크모드: blend 해제 + 가장자리 페이드 + 글로우 */
 html.dark .auth-logo-bg {
   mix-blend-mode: normal;
-  -webkit-mask-image: radial-gradient(circle, #000 50%, transparent 75%);
-  mask-image: radial-gradient(circle, #000 50%, transparent 75%);
-  box-shadow: 0 0 24px 10px rgba(255, 255, 255, 0.08);
 }
 html.dark .header-logo-bg {
   mix-blend-mode: normal;
-  -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 70%);
-  mask-image: radial-gradient(circle, #000 45%, transparent 70%);
-  box-shadow: 0 0 10px 4px rgba(255, 255, 255, 0.08);
 }
 
 /* 로그인 페이지 다크 모드 */
@@ -1920,9 +1890,7 @@ html.dark #auth-container {
   background: linear-gradient(to bottom right, #0f172a, #1e293b, #0f172a) !important;
 }
 html.dark #auth-container h1 {
-  background-image: linear-gradient(to right, #60a5fa, #93c5fd) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
+  color: #f1f5f9 !important;
 }
 html.dark #auth-container p.text-gray-400,
 html.dark #auth-container .text-gray-400 {
@@ -1944,12 +1912,6 @@ html.dark #auth-container input:focus {
 html.dark #auth-container label {
   color: #94a3b8 !important;
 }
-html.dark #auth-container .shadow-blue-200 {
-  --tw-shadow-color: rgba(37, 99, 235, 0.15) !important;
-}
-html.dark #auth-container .shadow-blue-100\/50 {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
-}
 html.dark #auth-theme-toggle {
   background-color: rgba(51, 65, 85, 0.5) !important;
   border-color: rgba(71, 85, 105, 0.5) !important;
@@ -1967,21 +1929,7 @@ html.dark .pwa-install-banner .text-gray-800 { color: #e2e8f0 !important; }
 html.dark .pwa-install-banner .text-gray-500 { color: #94a3b8 !important; }
 html.dark .pwa-install-banner .bg-blue-100 { background-color: rgba(59, 130, 246, 0.15) !important; }
 
-/* ── 누락된 다크모드 배경 오버라이드 보완 (2차) ── */
-
-/* 반투명 화이트 배경 */
-html.dark .bg-white\/30 {
-  background-color: rgba(30, 41, 59, 0.3) !important;
-}
-html.dark .bg-white\/50 {
-  background-color: rgba(30, 41, 59, 0.5) !important;
-}
-html.dark .bg-white\/60 {
-  background-color: rgba(30, 41, 59, 0.6) !important;
-}
-html.dark .bg-white\/90 {
-  background-color: rgba(30, 41, 59, 0.9) !important;
-}
+/* ── 다크모드 배경 오버라이드 보완 ── */
 
 /* 추가 배경색 */
 html.dark .bg-indigo-100 {
@@ -2027,12 +1975,6 @@ html.dark .hover\:bg-white\/50:hover {
 html.dark .border-green-200 {
   border-color: rgba(34, 197, 94, 0.3) !important;
 }
-html.dark .border-white\/40 {
-  border-color: rgba(71, 85, 105, 0.4) !important;
-}
-html.dark .border-white\/60 {
-  border-color: rgba(71, 85, 105, 0.5) !important;
-}
 html.dark .border-indigo-200 {
   border-color: rgba(99, 102, 241, 0.3) !important;
 }
@@ -2054,34 +1996,45 @@ html.dark .text-teal-600 {
   color: #2dd4bf !important;
 }
 
-/* ============================================
-   Light-mode 카드 시인성 개선 오버라이드
-   ============================================ */
-
-/* 반투명 카드 → 불투명 */
-.bg-white\/80 {
-  background-color: #fff !important;
+/* ── 다크모드: 누락 배경 오버라이드 ── */
+html.dark .bg-gray-100 {
+  background-color: #334155 !important;
 }
-.bg-white\/95 {
-  background-color: #fff !important;
+html.dark .bg-gray-50:not(body) {
+  background-color: #1e293b !important;
 }
-.backdrop-blur-sm,
-.backdrop-blur-md {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+html.dark .bg-gray-50\/50 {
+  background-color: rgba(30, 41, 59, 0.5) !important;
 }
-
-/* 투명 테두리 → 회색 테두리 */
-.border-white\/60 {
-  border-color: #e5e7eb !important;
+html.dark .bg-gray-200 {
+  background-color: #475569 !important;
 }
-
-/* 컬러 섀도 → 중성 (카드) */
-.shadow-blue-100\/30,
-.shadow-blue-50\/30,
-.shadow-green-50\/30,
-.shadow-blue-100\/50 {
-  --tw-shadow-color: transparent !important;
+html.dark .hover\:bg-gray-200:hover {
+  background-color: #475569 !important;
+}
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+html.dark .bg-amber-50\/80 {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+}
+html.dark .hover\:bg-amber-50:hover {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+html.dark .hover\:bg-amber-600:hover {
+  background-color: #d97706 !important;
+}
+html.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+html.dark .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+html.dark .text-yellow-800 {
+  color: #fde047 !important;
+}
+html.dark .text-yellow-700 {
+  color: #facc15 !important;
 }
 
 /* ============================================
@@ -2105,12 +2058,78 @@ html.dark .text-teal-600 {
 }
 
 /* ============================================
-   버튼 컬러 섀도 → 중성 (통일)
+   모바일 터치 최적화
    ============================================ */
-.shadow-blue-200\/50,
-.shadow-blue-200,
-.shadow-green-200\/50,
-.shadow-orange-200\/50 {
-  --tw-shadow-color: rgba(0, 0, 0, 0.08) !important;
+
+/* 터치 피드백: active 상태 (hover 없는 터치 기기용) */
+@media (hover: none) {
+  .bottom-nav-item:active {
+    background-color: #f3f4f6;
+  }
+  html.dark .bottom-nav-item:active {
+    background-color: rgba(51, 65, 85, 0.5);
+  }
+  .calendar-day:active:not(.empty) {
+    background-color: #f3f4f6;
+  }
+  html.dark .calendar-day:active:not(.empty) {
+    background-color: rgba(51, 65, 85, 0.5);
+  }
+  .menu-item:active {
+    background-color: #eff6ff;
+  }
+  html.dark .menu-item:active {
+    background-color: rgba(30, 58, 138, 0.2);
+  }
+  .tournament-card:active {
+    background-color: #f9fafb;
+  }
+  html.dark .tournament-card:active {
+    background-color: #1e293b;
+  }
+}
+
+/* 체크박스/라디오 터치 영역 확대 */
+input[type="checkbox"],
+input[type="radio"] {
+  min-width: 18px;
+  min-height: 18px;
+}
+/* 체크박스 라벨 행 높이 확대 (보이는 입력만, sr-only 카드 제외) */
+label:has(input[type="checkbox"]:not(.sr-only)),
+label:has(input[type="radio"]:not(.sr-only)) {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 인라인 버튼 최소 터치 영역 */
+@media (pointer: coarse) {
+  button:not(.bottom-nav-item):not(.calendar-day):not(#menu-close):not(#menu-btn) {
+    min-height: 36px;
+  }
+}
+
+/* 캘린더 소형 텍스트 가독성 개선 */
+.calendar-holiday-name {
+  font-size: 9px;
+  line-height: 11px;
+}
+.calendar-label {
+  font-size: 10px;
+  line-height: 14px;
+}
+
+/* 하단 네비 320px 대응 */
+@media (max-width: 374px) {
+  .bottom-nav-item {
+    font-size: 10px;
+    padding: 8px 2px 6px;
+    gap: 1px;
+  }
+  .bottom-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
 }
 

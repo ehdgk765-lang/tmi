@@ -14,7 +14,7 @@ const Stats = {
     if (tournaments.length === 0 && groups.length === 0) {
       patchDOM(container, `
         <div class="max-w-lg mx-auto text-center py-12">
-          <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 p-8">
+          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-3xl mb-3">📊</div>
             <p class="text-sm font-semibold text-gray-600 mb-1">통계가 없습니다</p>
             <p class="text-xs text-gray-400">완료된 대진표가 있으면 통계가 표시됩니다.</p>
@@ -242,7 +242,7 @@ const Stats = {
       ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200';
 
     container.innerHTML = `
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 overflow-hidden mb-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between cursor-pointer stats-section-header">
           <div class="flex items-center gap-2">
             <span class="font-semibold text-gray-700 text-sm">메달 순위</span>
@@ -320,7 +320,7 @@ const Stats = {
     if (groups.length === 0) {
       container.innerHTML = `
         <div class="text-center py-8">
-          <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 p-8">
+          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-2xl mb-2">👥</div>
             <p class="text-sm text-gray-500">등록된 조가 없습니다.</p>
             <p class="text-xs text-gray-400 mt-1">회원 관리에서 조를 추가하면 조별 통계가 표시됩니다.</p>
@@ -332,7 +332,7 @@ const Stats = {
     if (tournaments.length === 0) {
       container.innerHTML = `
         <div class="text-center py-8">
-          <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 p-8">
+          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-8">
             <div class="text-2xl mb-2">📊</div>
             <p class="text-sm text-gray-500">완료된 대진표가 없습니다.</p>
           </div>
@@ -413,7 +413,7 @@ const Stats = {
 
   _renderGroupRankingTable(container, groupStats) {
     container.innerHTML = `
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 overflow-hidden mb-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
           <span class="font-semibold text-gray-700 text-sm">조별 순위</span>
         </div>
@@ -465,7 +465,7 @@ const Stats = {
       if (members.length === 0) return '';
 
       return `
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 overflow-hidden mb-3">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden mb-3">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
           <span class="font-semibold text-gray-700 text-sm">${Results.escapeHtml(g.name)}</span>
           <span class="text-xs text-gray-400 ml-2">${members.length}명</span>
@@ -521,7 +521,7 @@ const Stats = {
       ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200';
 
     container.innerHTML = `
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 overflow-hidden mb-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
         <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between cursor-pointer stats-section-header">
           <div class="flex items-center gap-2">
             <span class="font-semibold text-gray-700 text-sm">개인 순위</span>

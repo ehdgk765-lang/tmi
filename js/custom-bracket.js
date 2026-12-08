@@ -99,7 +99,7 @@ const CustomBracket = {
         </div>
 
         <button type="submit"
-          class="w-full py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl hover:from-green-600 hover:to-emerald-700 active:scale-[0.98] transition-all font-semibold text-lg shadow-md shadow-green-200/50">
+          class="w-full py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 active:scale-[0.98] transition-all font-semibold text-lg shadow-sm">
           대회 생성
         </button>
       </form>`);
@@ -324,7 +324,7 @@ const CustomBracket = {
     picker.className = 'cb-player-picker fixed inset-0 z-50 flex items-end sm:items-center justify-center';
     picker.style.backgroundColor = 'rgba(0,0,0,0.5)';
     picker.innerHTML = `
-      <div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl sm:max-w-sm w-full p-3 sm:p-4 max-h-[70vh] flex flex-col">
+      <div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl sm:max-w-sm w-full p-3 sm:p-4 max-h-[70vh] flex flex-col">
         <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-3 sm:hidden"></div>
         <h3 class="text-lg font-bold text-center mb-3">멤버 선택</h3>
 
@@ -411,7 +411,7 @@ const CustomBracket = {
       const allUsed = new Set([...usedNames, ...pickedSet]);
 
       return `
-        <div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl sm:max-w-sm w-full p-3 sm:p-4 max-h-[70vh] flex flex-col">
+        <div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl sm:max-w-sm w-full p-3 sm:p-4 max-h-[70vh] flex flex-col">
           <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-3 sm:hidden"></div>
           <h3 class="text-lg font-bold text-center mb-3">복식 팀 구성</h3>
 

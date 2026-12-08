@@ -187,7 +187,7 @@ const Calendar = {
         // 날짜 그리드
         '<div class="calendar-grid calendar-dates mb-6">' + calendarGrid + '</div>' +
         // 선택 날짜 일정
-        '<div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">' +
+        '<div class="bg-white rounded-xl border border-gray-100 shadow-sm p-4">' +
           '<div class="flex items-center justify-between mb-3">' +
             '<h3 class="font-bold text-gray-800">' + this._formatDisplayDate(this._selectedDate) + '</h3>' +
             '<div class="flex items-center gap-1.5">' +
@@ -575,7 +575,7 @@ const Calendar = {
         '</div>' +
       '</div>';
 
-      html += '<div class="p-4 rounded-2xl ' + color.bg + cardExtra + myEventClass + ' mb-3" data-event-id="' + ev.id + '">' +
+      html += '<div class="p-4 rounded-xl ' + color.bg + cardExtra + myEventClass + ' mb-3" data-event-id="' + ev.id + '">' +
                 '<div class="flex items-start gap-3">' +
                   '<div class="w-1 self-stretch rounded-full ' + color.dot + ' flex-shrink-0 mt-0.5"></div>' +
                   '<div class="flex-1 min-w-0">' +
@@ -984,7 +984,7 @@ const Calendar = {
     modal.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4';
     modal.innerHTML =
       '<div class="absolute inset-0 bg-black/40" id="cal-modal-overlay"></div>' +
-      '<div class="cal-modal-inner relative bg-white rounded-t-2xl sm:rounded-2xl shadow-xl w-full sm:max-w-sm overflow-y-auto">' +
+      '<div class="cal-modal-inner relative bg-white rounded-t-2xl sm:rounded-xl shadow-xl w-full sm:max-w-sm overflow-y-auto">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 sm:hidden"></div>' +
         '<div class="p-3 sm:p-4 space-y-2.5">' +
         '<h3 class="text-base font-bold text-gray-800">' + (isEdit ? '일정 수정' : '일정 추가') + '</h3>' +
@@ -1491,7 +1491,7 @@ const Calendar = {
     modal.className = 'fixed inset-0 z-[60] flex items-center justify-center p-4';
     modal.innerHTML =
       '<div class="absolute inset-0 bg-black/40" id="cal-cancel-overlay"></div>' +
-      '<div class="relative bg-white rounded-2xl shadow-xl w-full max-w-xs p-5 text-center">' +
+      '<div class="relative bg-white rounded-xl shadow-xl w-full max-w-xs p-5 text-center">' +
         '<div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-100 flex items-center justify-center">' +
           '<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' +
         '</div>' +
@@ -1530,7 +1530,7 @@ const Calendar = {
     modal.className = 'fixed inset-0 z-[60] flex items-center justify-center p-4';
     modal.innerHTML =
       '<div class="absolute inset-0 bg-black/40" id="cal-cancel-overlay"></div>' +
-      '<div class="relative bg-white rounded-2xl shadow-xl w-full max-w-xs p-5 text-center">' +
+      '<div class="relative bg-white rounded-xl shadow-xl w-full max-w-xs p-5 text-center">' +
         '<div class="w-12 h-12 mx-auto mb-3 rounded-full bg-yellow-100 flex items-center justify-center">' +
           '<svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' +
         '</div>' +
@@ -1714,7 +1714,7 @@ const Calendar = {
     var dates = Object.keys(dateGroups).sort();
 
     var isOpen = this._upcomingExpanded;
-    var html = '<div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-4 mb-4">' +
+    var html = '<div class="bg-white rounded-xl border border-blue-100 shadow-sm p-4 mb-4">' +
       '<h3 id="upcoming-toggle" class="font-bold text-gray-800 flex items-center gap-1.5 cursor-pointer select-none hover:text-blue-600 transition">' +
         '<svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>' +
         '다가오는 일정 <span class="text-xs font-normal text-gray-400 ml-1">' + upcoming.length + '건</span>' +
@@ -1823,7 +1823,7 @@ const Calendar = {
     modal.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4';
     modal.style.backgroundColor = 'rgba(0,0,0,0.5)';
     modal.innerHTML =
-      '<div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-sm flex flex-col" style="max-height:85vh">' +
+      '<div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl w-full sm:max-w-sm flex flex-col" style="max-height:85vh">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 sm:hidden flex-shrink-0"></div>' +
         // 헤더 (고정)
         '<div class="px-3 sm:px-4 pt-3 pb-2 flex-shrink-0">' +
@@ -2061,7 +2061,7 @@ const Calendar = {
     modal.className = 'fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4';
     modal.style.backgroundColor = 'rgba(0,0,0,0.5)';
     modal.innerHTML =
-      '<div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-sm p-3 sm:p-5 overflow-y-auto" style="max-height:90vh">' +
+      '<div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl w-full sm:max-w-sm p-3 sm:p-5 overflow-y-auto" style="max-height:90vh">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto sm:hidden mb-3"></div>' +
         // === 설정 화면 ===
         '<div id="bm-settings-view" class="space-y-4">' +
@@ -2160,7 +2160,7 @@ const Calendar = {
           // 버튼
           '<div class="flex gap-2">' +
             '<button type="button" class="bm-cancel flex-1 py-2.5 bg-gray-100 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-200 transition">취소</button>' +
-            '<button type="button" class="bm-submit flex-1 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-semibold hover:from-blue-600 hover:to-indigo-600 transition">생성</button>' +
+            '<button type="button" class="bm-submit flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition">생성</button>' +
           '</div>' +
         '</div>' +
         // === 쉬는 사람 배정 화면 ===
@@ -2176,7 +2176,7 @@ const Calendar = {
           '<div class="flex gap-2">' +
             '<button type="button" id="bm-rest-back2" class="flex-1 py-2.5 bg-gray-100 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-200 transition">돌아가기</button>' +
             '<button type="button" id="bm-rest-auto" class="flex-1 py-2.5 bg-amber-50 border border-amber-200 text-amber-700 rounded-xl text-sm font-semibold hover:bg-amber-100 transition">자동추천</button>' +
-            '<button type="button" id="bm-rest-generate" class="flex-1 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl text-sm font-semibold hover:from-blue-600 hover:to-indigo-600 transition">생성</button>' +
+            '<button type="button" id="bm-rest-generate" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition">생성</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -2843,7 +2843,7 @@ const Calendar = {
     modal.id = 'settlement-modal';
     modal.className = 'fixed inset-0 bg-black/50 z-[9999] flex items-end sm:items-center justify-center';
     modal.innerHTML =
-      '<div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-md flex flex-col" style="max-height:90vh">' +
+      '<div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl w-full sm:max-w-md flex flex-col" style="max-height:90vh">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 sm:hidden flex-shrink-0"></div>' +
 
         // 헤더
@@ -3284,7 +3284,7 @@ const Calendar = {
     modal.id = 'settlement-modal';
     modal.className = 'fixed inset-0 bg-black/50 z-[9999] flex items-end sm:items-center justify-center';
     modal.innerHTML =
-      '<div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-md flex flex-col" style="max-height:90vh">' +
+      '<div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl w-full sm:max-w-md flex flex-col" style="max-height:90vh">' +
         '<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 sm:hidden flex-shrink-0"></div>' +
         '<div class="px-3 sm:px-4 pt-3 pb-2 flex-shrink-0 border-b border-gray-100">' +
           '<h3 class="text-base font-bold text-gray-800 text-center">' + month + '월 코트 지원비 정산서</h3>' +

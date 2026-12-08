@@ -927,7 +927,7 @@ const Schedule = {
         ${isComplete && tournament.isTeamMode ? (() => {
           const teamStats = this.calcTeamStats(tournament);
           return teamStats.length > 0 ? `
-            <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 mb-6 text-center">
+            <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6 text-center">
               <div class="text-yellow-600 text-sm font-medium mb-1">우승 팀</div>
               <div class="text-2xl font-bold text-yellow-800">${Results.escapeHtml(teamStats[0].name)}</div>
               <div class="text-sm text-yellow-700 mt-1">승점 ${teamStats[0].matchPoints} · 득실 ${teamStats[0].scorePoints}</div>
@@ -1039,11 +1039,11 @@ const Schedule = {
           }).sort((a, b) => a.games - b.games || a.name.localeCompare(b.name, 'ko'));
           return `
           <div class="assignment-overview mb-4" style="display:none">
-            <button type="button" class="assignment-toggle w-full flex items-center justify-between px-4 py-2.5 bg-white/80 border border-gray-200 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50 transition">
+            <button type="button" class="assignment-toggle w-full flex items-center justify-between px-4 py-2.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50 transition">
               <span>배정 현황</span>
               <svg class="assignment-arrow w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
-            <div class="assignment-body hidden mt-2 bg-white/80 backdrop-blur-sm rounded-xl border border-gray-200">
+            <div class="assignment-body hidden mt-2 bg-white dark:bg-slate-800 rounded-xl border border-gray-200">
               <div class="overflow-x-auto">
               <table class="w-full text-xs">
                 <thead>
@@ -1094,7 +1094,7 @@ const Schedule = {
           const medalPos = ['0%', '50%', '100%'];
           return `
           <!-- 팀별 통계 -->
-          <div id="stats-section" class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-green-50/30 border border-white/60 overflow-hidden mb-4">
+          <div id="stats-section" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm shadow-green-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden mb-4">
             <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
               <span class="font-semibold text-gray-700 text-sm">팀별 통계</span>
             </div>
@@ -1129,7 +1129,7 @@ const Schedule = {
             ${teamStats.length > 10 ? '<button data-toggle="sch-team" class="w-full py-2 text-sm text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition border-t border-gray-100">더보기 (' + (teamStats.length - 10) + '팀)</button>' : ''}
           </div>
           <!-- 멤버별 통계 -->
-          <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-green-50/30 border border-white/60 overflow-hidden">
+          <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm shadow-green-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden">
             <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
               <span class="font-semibold text-gray-700 text-sm">멤버별 통계</span>
             </div>
@@ -1180,7 +1180,7 @@ const Schedule = {
           </div>`;
         })() : `
         <!-- 멤버별 통계 -->
-        <div id="stats-section" class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-green-50/30 border border-white/60 overflow-hidden">
+        <div id="stats-section" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm shadow-green-50/30 border border-gray-200 dark:border-slate-700 overflow-hidden">
           <div class="px-4 py-3 bg-gray-50/50 border-b border-gray-100">
             <span class="font-semibold text-gray-700 text-sm">멤버별 통계</span>
           </div>
@@ -2733,7 +2733,7 @@ const Schedule = {
       };
 
       return `
-        <div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl sm:max-w-md w-full flex flex-col max-h-[85vh]">
+        <div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl sm:max-w-md w-full flex flex-col max-h-[85vh]">
           <div class="flex-shrink-0 pt-4 px-3 sm:px-5">
             <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-2 sm:hidden"></div>
             <h3 class="text-lg font-bold text-center mb-3">대진 추가</h3>
@@ -2974,7 +2974,7 @@ const Schedule = {
     picker.className = 'am-player-picker fixed inset-0 z-[60] flex items-end sm:items-center justify-center';
     picker.style.backgroundColor = 'rgba(0,0,0,0.5)';
     picker.innerHTML = `
-      <div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl sm:max-w-sm w-full flex flex-col max-h-[85vh]">
+      <div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl sm:max-w-sm w-full flex flex-col max-h-[85vh]">
         <div class="flex-shrink-0 pt-4 px-3 sm:px-4">
           <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-2 sm:hidden"></div>
           <h3 class="text-lg font-bold text-center mb-3">${pickerTitle}</h3>
@@ -3093,7 +3093,7 @@ const Schedule = {
     picker.className = 'am-player-picker fixed inset-0 z-[60] flex items-end sm:items-center justify-center';
     picker.style.backgroundColor = 'rgba(0,0,0,0.5)';
     picker.innerHTML = `
-      <div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl sm:max-w-sm w-full p-3 sm:p-4 max-h-[70vh] flex flex-col">
+      <div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl sm:max-w-sm w-full p-3 sm:p-4 max-h-[70vh] flex flex-col">
         <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-3 sm:hidden"></div>
         <h3 class="text-lg font-bold text-center mb-3">${pickerTitle}</h3>
         <div class="mb-3">
@@ -3210,7 +3210,7 @@ const Schedule = {
     modal.className = 'change-gametype-modal fixed inset-0 z-50 flex items-end sm:items-center justify-center';
     modal.style.backgroundColor = 'rgba(0,0,0,0.5)';
     modal.innerHTML = `
-      <div class="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl sm:max-w-sm w-full p-3 sm:p-5">
+      <div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl sm:max-w-sm w-full p-3 sm:p-5">
         <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-3 sm:hidden"></div>
         <h3 class="text-lg font-bold text-center mb-4">경기 종류 변경</h3>
         <div class="grid grid-cols-2 gap-2 mb-4">
@@ -3274,7 +3274,7 @@ const Schedule = {
     }
 
     const modalHtml = '<div id="replace-modal-overlay" class="fixed inset-0 bg-black/40 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="animation:fadeIn .15s">' +
-      '<div class="bg-white w-full sm:max-w-sm sm:rounded-2xl rounded-t-2xl shadow-2xl max-h-[80vh] flex flex-col" style="animation:slideUp .2s">' +
+      '<div class="bg-white w-full sm:max-w-sm sm:rounded-xl rounded-t-2xl shadow-2xl max-h-[80vh] flex flex-col" style="animation:slideUp .2s">' +
         '<div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between flex-shrink-0">' +
           '<h3 class="font-bold text-gray-800 text-base">' + Results.escapeHtml(oldName) + ' 교체</h3>' +
           '<button id="replace-modal-close" class="text-gray-400 hover:text-gray-600 p-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>' +

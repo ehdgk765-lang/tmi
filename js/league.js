@@ -142,7 +142,7 @@ const League = {
 
     // 순위표
     html += `
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 mb-6 overflow-hidden">
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 mb-6 overflow-hidden">
         <div class="px-4 py-3 border-b border-gray-100 font-semibold text-gray-700">순위표</div>
         <div class="overflow-x-auto">
           <table class="standings-table w-full text-sm">
@@ -179,7 +179,7 @@ const League = {
       </div>`;
 
     // 경기 일정
-    html += `<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-50/30 border border-white/60 overflow-hidden">
+    html += `<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">
       <div class="px-4 py-3 border-b border-gray-100 font-semibold text-gray-700">경기 일정</div>`;
 
     for (let r = 0; r < rounds.length; r++) {

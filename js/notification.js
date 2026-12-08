@@ -144,7 +144,7 @@ var Notification_ = {
     var banner = document.createElement('div');
     banner.id = 'notif-permission-banner';
     banner.className = 'fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto ' +
-      'bg-white border border-blue-200 rounded-2xl shadow-lg p-3 flex items-center gap-3';
+      'bg-white border border-blue-200 rounded-xl shadow-lg p-3 flex items-center gap-3';
     banner.innerHTML =
       '<div class="flex-shrink-0 w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center">' +
         '<svg class="w-4.5 h-4.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +

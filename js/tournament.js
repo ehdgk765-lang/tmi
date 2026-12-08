@@ -130,7 +130,7 @@ const Tournament = {
 
     if (isComplete) {
       html += `
-        <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 border border-yellow-200 rounded-2xl p-4 mb-6 text-center">
+        <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 border border-yellow-200 rounded-xl p-4 mb-6 text-center">
           <div class="text-yellow-600 text-sm font-medium mb-1">우승</div>
           <div class="text-2xl font-bold text-yellow-800">${Results.escapeHtml(rounds[totalRounds - 1][0].winner)}</div>
           ${_teamBadge(rounds[totalRounds - 1][0].winner) ? `<div class="mt-1">${_teamBadge(rounds[totalRounds - 1][0].winner)}</div>` : ''}

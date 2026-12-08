@@ -161,7 +161,7 @@ const Auth = {
     container.innerHTML = `
       <div class="min-h-full flex items-center justify-center py-8 relative">
       <!-- 테마 토글 -->
-      <button id="auth-theme-toggle" class="fixed top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-xl bg-white/30 backdrop-blur-sm border border-white/40 hover:bg-white/50 transition-all" title="테마 전환" aria-label="테마 전환">
+      <button id="auth-theme-toggle" class="fixed top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-xl bg-white/80 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-700 transition-all" title="테마 전환" aria-label="테마 전환">
         <svg class="auth-icon-sun w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
         </svg>
@@ -170,17 +170,17 @@ const Auth = {
         </svg>
       </button>
 
-      <div class="w-full max-w-sm mx-auto px-6">
+      <div class="w-full max-w-sm mx-auto px-4 sm:px-6">
         <!-- 로고 영역 -->
         <div id="auth-logo-section" class="text-center mb-8 transition-all duration-200 overflow-hidden">
           <div class="relative inline-block mb-3">
             <div class="auth-logo-bg w-24 h-24 rounded-3xl mx-auto" role="img" aria-label="Tennis"></div>
           </div>
-          <h1 class="text-sm font-bold tracking-widest bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">테니스에 미친 아이들</h1>
+          <h1 class="text-sm font-bold tracking-widest text-blue-600 dark:text-blue-400">테니스에 미친 아이들</h1>
         </div>
 
         <!-- 로그인 카드 -->
-        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl shadow-blue-200/50 border border-white/60 overflow-hidden">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-gray-200 dark:border-slate-700 overflow-hidden">
           <!-- 탭 -->
           <div class="flex border-b border-gray-200">
             <button type="button" id="auth-tab-admin" class="flex-1 py-3 text-sm font-bold text-gray-400 border-b-2 border-transparent hover:text-gray-600 transition">관리자</button>
@@ -218,7 +218,7 @@ const Auth = {
             </label>
             <p id="auth-error" class="text-sm text-red-500 hidden"></p>
             <button type="submit" id="auth-submit-btn"
-              class="w-full py-3.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 active:scale-[0.98] transition-all font-bold text-lg shadow-md shadow-blue-200">
+              class="w-full py-3.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-[0.98] transition-all font-bold text-lg shadow-sm">
               로그인
             </button>
           </form>

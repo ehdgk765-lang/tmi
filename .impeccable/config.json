@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/style.css"
+        ],
+        "createdAt": "2026-12-08T05:20:24.308Z",
+        "reason": "Legitimate calendar memo callout indicator, not decorative side-tab"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "js/calendar.js"
+        ],
+        "createdAt": "2026-12-08T05:20:29.550Z",
+        "reason": "Ternary expression: gray-400 is inactive state, not on blue-500 background"
+      }
+    ]
+  }
+}
