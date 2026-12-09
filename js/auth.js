@@ -464,6 +464,8 @@ const Auth = {
       Storage.clearData();
       localStorage.removeItem('tennis_last_uid');
       localStorage.removeItem('tennis_member_name');
+      // 해시 라우팅 히스토리 초기화
+      history.replaceState(null, '', window.location.pathname);
       fbAuth.signOut();
     }
   }

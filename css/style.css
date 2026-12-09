@@ -111,7 +111,8 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: none;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
 }
 
 /* Webkit 커스텀 스크롤바 (Chrome, Safari, Edge) — 앱 전체 */
@@ -205,12 +206,14 @@ header {
 /* 하단 탭 네비게이션 */
 .bottom-nav {
   flex-shrink: 0;
-  background: white;
-  border-top: 1px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(229, 231, 235, 0.6);
   display: flex;
   justify-content: space-around;
   padding-bottom: 0;
-  box-shadow: 0 -1px 3px rgba(0,0,0,0.05);
+  box-shadow: none;
   touch-action: manipulation;
 }
 /* PWA 독립실행 모드에서만 safe-area 패딩 적용 */
@@ -710,6 +713,14 @@ html.dark .custom-modal-box .text-indigo-500 {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
 @keyframes event-highlight-pulse {
   0% { box-shadow: 0 0 0 0 rgba(87, 78, 230, 0.5); }
   50% { box-shadow: 0 0 0 6px rgba(87, 78, 230, 0.2); }
@@ -719,7 +730,14 @@ html.dark .custom-modal-box .text-indigo-500 {
   animation: event-highlight-pulse 1s ease-in-out 3;
 }
 
-#main-content > * {
+/* 탭 전환 방향별 애니메이션 */
+#main-content.slide-right > * {
+  animation: slideInRight 0.25s ease-out;
+}
+#main-content.slide-left > * {
+  animation: slideInLeft 0.25s ease-out;
+}
+#main-content.slide-fade > * {
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -861,6 +879,20 @@ html.dark .custom-modal-box .text-indigo-500 {
   header > div {
     max-width: none;
   }
+  /* 데스크톱 카드 호버 효과 */
+  .bg-white.rounded-xl.border {
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .bg-white.rounded-xl.border:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+  }
+}
+
+/* 터치 피드백 */
+.bottom-nav-item:active {
+  transform: scale(0.93);
+  transition: transform 0.1s;
 }
 
 /* 모바일 최적화 */
@@ -1130,9 +1162,11 @@ html.dark header h1 {
 
 /* 하단 탭 (다크모드) */
 html.dark .bottom-nav {
-  background: #1e293b;
-  border-top-color: #334155;
-  box-shadow: 0 -1px 3px rgba(0,0,0,0.2);
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top-color: rgba(51, 65, 85, 0.5);
+  box-shadow: none;
 }
 html.dark .bottom-nav-item {
   color: #64748b;

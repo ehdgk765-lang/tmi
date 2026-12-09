@@ -7,6 +7,8 @@ const App = {
   _createSubTab: 'custom-bracket',
   _scheduleSubTab: 'time-court',
   _viewMode: 'home', // 'home' | 'calendar' | 'settings'
+  _navFromPopstate: false, // popstate 중복 방지 플래그
+  _tabOrder: { players: 0, calendar: 1, create: 2, schedule: 3, active: 4, stats: 5, members: 6, settings: 7, settlement: 8 },
 
   init() {
     // 재로그인 시 이전 화면 잔존 방지
@@ -14,12 +16,91 @@ const App = {
     if (content) content.innerHTML = '';
     this.applyRoleUI();
     this.bindTabs();
-    this.navigate(RolesConfig.getDefaultTab());
+    this._initRouter();
     // PWA 설치 유도 배너
     this._pwaInstallReady = true;
     this._checkPwaInstall();
     // 딥링크 처리
     this._handleDeepLink();
+  },
+
+  // ── 해시 라우팅 ──
+  // 라우트 권한 체크: 접근 불가 시 null 반환
+  _checkRouteAccess(route) {
+    // 정산: 관리자 전용
+    if (route === 'settlement') {
+      return RolesConfig.isAdmin() ? route : null;
+    }
+    // 사이드 메뉴 (회원관리, 설정, 통계): 관리자 + 권한 부여 멤버
+    if (['members', 'settings', 'players'].includes(route)) {
+      return RolesConfig.hasAdminAccess() ? route : null;
+    }
+    // 하단 탭: getVisibleTabs 기준
+    var visibleTabs = RolesConfig.getVisibleTabs();
+    if (visibleTabs.includes(route)) return route;
+    return null;
+  },
+
+  _initRouter() {
+    var self = this;
+    // 뒤로가기/앞으로가기 지원
+    window.addEventListener('popstate', function(e) {
+      var hash = window.location.hash.slice(1) || '';
+      var parts = hash.split('/');
+      var route = parts[0];
+
+      // 권한 체크
+      if (route && !self._checkRouteAccess(route)) {
+        var defaultTab = RolesConfig.getDefaultTab();
+        history.replaceState({ route: defaultTab }, '', '#' + defaultTab);
+        route = defaultTab;
+      }
+
+      self._navFromPopstate = true;
+      if (['members', 'settings', 'settlement'].includes(route)) {
+        if (route === 'members') self.showMembers();
+        else if (route === 'settings') self.showSettings();
+        else if (route === 'settlement') self.showSettlement();
+      } else {
+        var tabName = route || RolesConfig.getDefaultTab();
+        var tid = parts[1] || null;
+        self.navigate(tabName, tid);
+      }
+      self._navFromPopstate = false;
+    });
+
+    // 초기 로드 시 해시 복원
+    var hash = window.location.hash.slice(1);
+    if (hash) {
+      var parts = hash.split('/');
+      var route = parts[0];
+
+      // 권한 체크
+      if (route && !this._checkRouteAccess(route)) {
+        var defaultTab = RolesConfig.getDefaultTab();
+        history.replaceState({ route: defaultTab }, '', '#' + defaultTab);
+        route = defaultTab;
+        parts = [defaultTab];
+      }
+
+      if (['members', 'settings', 'settlement'].includes(route)) {
+        if (route === 'members') this.showMembers();
+        else if (route === 'settings') this.showSettings();
+        else if (route === 'settlement') this.showSettlement();
+      } else {
+        this.navigate(route || RolesConfig.getDefaultTab(), parts[1] || null);
+      }
+    } else {
+      this.navigate(RolesConfig.getDefaultTab());
+    }
+  },
+
+  _pushHash(hash) {
+    if (this._navFromPopstate) return;
+    var newHash = '#' + hash;
+    if (window.location.hash !== newHash) {
+      history.pushState({ route: hash }, '', newHash);
+    }
   },
 
   // PWA 설치 유도
@@ -302,6 +383,8 @@ const App = {
       Storage.clearData();
       localStorage.removeItem('tennis_last_uid');
       localStorage.removeItem('tennis_member_name');
+      // 해시 라우팅 히스토리 초기화
+      history.replaceState(null, '', window.location.pathname);
       fbAuth.signOut();
     });
   },
@@ -993,17 +1076,21 @@ const App = {
     this._viewMode = 'calendar';
     var tabNav = document.getElementById('bottom-nav');
     if (tabNav) tabNav.style.display = 'none';
-    // 탭 active 스타일 제거
     document.querySelectorAll('[data-tab]').forEach(function(tab) {
       tab.classList.remove('tab-active');
       tab.classList.add('text-gray-500');
     });
     this._updateMenuActive();
+    this._pushHash('calendar');
     var content = document.getElementById('main-content');
+    content.classList.remove('slide-left', 'slide-right', 'slide-fade');
+    void content.offsetWidth;
+    content.classList.add('slide-fade');
     Calendar.render(content);
   },
 
   showMembers() {
+    if (!RolesConfig.hasAdminAccess()) { this.navigate(RolesConfig.getDefaultTab()); return; }
     this._viewMode = 'members';
     var tabNav = document.getElementById('bottom-nav');
     if (tabNav) tabNav.style.display = 'none';
@@ -1012,11 +1099,16 @@ const App = {
       tab.classList.add('text-gray-500');
     });
     this._updateMenuActive();
+    this._pushHash('members');
     var content = document.getElementById('main-content');
+    content.classList.remove('slide-left', 'slide-right', 'slide-fade');
+    void content.offsetWidth;
+    content.classList.add('slide-fade');
     Members.render(content);
   },
 
   showPlayers() {
+    if (!RolesConfig.hasAdminAccess()) { this.navigate(RolesConfig.getDefaultTab()); return; }
     this._viewMode = 'players';
     var tabNav = document.getElementById('bottom-nav');
     if (tabNav) tabNav.style.display = 'none';
@@ -1025,11 +1117,16 @@ const App = {
       tab.classList.add('text-gray-500');
     });
     this._updateMenuActive();
+    this._pushHash('players');
     var content = document.getElementById('main-content');
+    content.classList.remove('slide-left', 'slide-right', 'slide-fade');
+    void content.offsetWidth;
+    content.classList.add('slide-fade');
     Players.render(content);
   },
 
   showStats() {
+    if (!RolesConfig.hasAdminAccess() && !RolesConfig.getVisibleTabs().includes('stats')) { this.navigate(RolesConfig.getDefaultTab()); return; }
     this._viewMode = 'stats';
     var tabNav = document.getElementById('bottom-nav');
     if (tabNav) tabNav.style.display = 'none';
@@ -1038,11 +1135,16 @@ const App = {
       tab.classList.add('text-gray-500');
     });
     this._updateMenuActive();
+    this._pushHash('stats');
     var content = document.getElementById('main-content');
+    content.classList.remove('slide-left', 'slide-right', 'slide-fade');
+    void content.offsetWidth;
+    content.classList.add('slide-fade');
     Stats.render(content);
   },
 
   showSettlement() {
+    if (!RolesConfig.isAdmin()) { this.navigate(RolesConfig.getDefaultTab()); return; }
     this._viewMode = 'settlement';
     var tabNav = document.getElementById('bottom-nav');
     if (tabNav) tabNav.style.display = 'none';
@@ -1051,11 +1153,16 @@ const App = {
       tab.classList.add('text-gray-500');
     });
     this._updateMenuActive();
+    this._pushHash('settlement');
     var content = document.getElementById('main-content');
+    content.classList.remove('slide-left', 'slide-right', 'slide-fade');
+    void content.offsetWidth;
+    content.classList.add('slide-fade');
     SettlementList.render(content);
   },
 
   showSettings() {
+    if (!RolesConfig.hasAdminAccess()) { this.navigate(RolesConfig.getDefaultTab()); return; }
     this._viewMode = 'settings';
     var tabNav = document.getElementById('bottom-nav');
     if (tabNav) tabNav.style.display = 'none';
@@ -1064,7 +1171,11 @@ const App = {
       tab.classList.add('text-gray-500');
     });
     this._updateMenuActive();
+    this._pushHash('settings');
     var content = document.getElementById('main-content');
+    content.classList.remove('slide-left', 'slide-right', 'slide-fade');
+    void content.offsetWidth;
+    content.classList.add('slide-fade');
     this.renderSettings(content);
   },
 
@@ -1959,7 +2070,7 @@ const App = {
         var baseName = tmpl.courts && tmpl.courts.length > 0
           ? tmpl.courts[0].replace(/\s*\d*면$/, '')
           : this._getCourtBaseName();
-        var eventTitle = this._formatDateWithDay(wd.dateStr) + (baseName ? ' ' + baseName : '') + ' ' + timeLabel + ' 대진표';
+        var eventTitle = this._formatDateWithDay(wd.dateStr) + (baseName ? ' ' + baseName : '') + ' ' + timeLabel + ' 정규 일정';
 
         var guestKey = wd.dateStr + '|' + tmpl.startTime + '|' + tmpl.endTime;
         var guestList = regGuests[guestKey] || [];
@@ -2310,6 +2421,22 @@ const App = {
     if (!visibleTabs.includes(tabName)) {
       tabName = RolesConfig.getDefaultTab();
     }
+
+    // 슬라이드 방향 결정
+    const content = document.getElementById('main-content');
+    const prevIdx = this._tabOrder[this.currentTab] ?? -1;
+    const nextIdx = this._tabOrder[tabName] ?? -1;
+    content.classList.remove('slide-left', 'slide-right', 'slide-fade');
+    // reflow 강제 → 같은 클래스 재적용 시에도 애니메이션 재실행
+    void content.offsetWidth;
+    if (prevIdx >= 0 && prevIdx < nextIdx) {
+      content.classList.add('slide-right');
+    } else if (prevIdx > nextIdx) {
+      content.classList.add('slide-left');
+    } else {
+      content.classList.add('slide-fade');
+    }
+
     this.currentTab = tabName;
 
     document.querySelectorAll('[data-tab]').forEach(tab => {
@@ -2322,7 +2449,9 @@ const App = {
       }
     });
 
-    const content = document.getElementById('main-content');
+    // 해시 라우팅
+    var hash = tabName + (tournamentId ? '/' + tournamentId : '');
+    this._pushHash(hash);
 
     switch (tabName) {
       case 'players':

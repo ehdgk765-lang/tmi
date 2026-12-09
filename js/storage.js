@@ -2557,7 +2557,6 @@ const Storage = {
 
   _setupCollectionListeners(parent) {
     var self = this;
-
     // events: 컬렉션 리스너 (문서별 추가/수정/삭제 반영, 참석 데이터는 RTDB가 관리)
     this._unsubEvents = parent.collection('events').onSnapshot(function(snap) {
       var changed = false;
@@ -2584,7 +2583,7 @@ const Storage = {
           }
           return;
         }
-        if (self._eJson[id] === remoteJson) return;
+        if (self._eJson[id] === remoteJson) return; // 동일 데이터 → 무시 (로그 생략)
 
         // 다른 클라이언트의 변경 → 메모리 반영 (RTDB 참석 데이터 보존)
         var ev;
@@ -2778,6 +2777,7 @@ const Storage = {
       if (typeof App !== 'undefined') {
         // 원격 변경 시 권한 UI 갱신 (adminAccess 변경 반영)
         if (typeof App.applyRoleUI === 'function') App.applyRoleUI();
+        // 사이드 메뉴 모드별 리렌더링
         if (App._viewMode === 'calendar') {
           App.showCalendar();
         } else if (App._viewMode === 'players') {
@@ -2786,6 +2786,11 @@ const Storage = {
           App.showMembers();
         } else if (App._viewMode === 'settings') {
           App.showSettings();
+        } else if (App._viewMode === 'stats') {
+          App.showStats();
+        } else if (App._viewMode === 'settlement') {
+          var sc = document.getElementById('main-content');
+          if (sc && typeof SettlementList !== 'undefined') SettlementList.render(sc);
         } else if (App.currentTab === 'active' && App.currentTournamentId) {
           var t = self.getTournamentById(App.currentTournamentId);
           if (t) {
@@ -2795,11 +2800,12 @@ const Storage = {
         } else if (App.currentTab) {
           // 폼 편집 중에는 재렌더링 스킵 (체크박스/입력 상태 보존)
           if (App.currentTab === 'schedule' || App.currentTab === 'create') return;
-          // navigate 대신 탭별 render 직접 호출 (깜빡임 방지)
+          // 탭별 render 직접 호출 (깜빡임 방지)
           var c = document.getElementById('main-content');
           if (c) {
             var tab = App.currentTab;
-            if (tab === 'active') App.renderTournamentList(c);
+            if (tab === 'calendar' && typeof Calendar !== 'undefined') Calendar.render(c);
+            else if (tab === 'active') App.renderTournamentList(c);
             else if (tab === 'stats' && typeof Stats !== 'undefined') Stats.render(c);
           }
         }
