@@ -868,10 +868,11 @@ html.dark .custom-modal-box .text-indigo-500 {
 
 /* 다가오는 일정 섹션 */
 .cal-upcoming-section {
-  background: linear-gradient(135deg, #eef2ff 0%, #f0f4ff 100%);
-  border-radius: 16px;
-  padding: 14px 16px;
+  background-color: #ffffff;
   border: 1px solid #e0e7ff;
+  border-radius: 14px; /* 모서리를 부드럽게 (원하는 크기로 조절 가능) */
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.06);
+  padding: 14px 16px;
 }
 html.dark .cal-upcoming-section {
   background: linear-gradient(135deg, rgba(87,78,230,0.08) 0%, rgba(87,78,230,0.04) 100%);
