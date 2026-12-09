@@ -166,17 +166,16 @@ const Calendar = {
           // 좌측: 캘린더 그리드
           '<div class="lg:flex-1 lg:min-w-0">' +
             // 헤더
-            '<div class="flex items-center justify-between mb-4">' +
-              '<button id="cal-prev" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition text-gray-500">' +
-                '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>' +
+            '<div class="flex items-center gap-2 mb-4">' +
+              '<h2 class="text-lg font-bold text-gray-800 mr-auto">' + monthLabel + '</h2>' +
+              '<button id="cal-today" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-gray-200 text-gray-500 hover:border-indigo-400 hover:text-indigo-500 hover:bg-indigo-50/50 transition">오늘</button>' +
+              (isClubUser ? '<button id="cal-filter-mine" class="px-2.5 py-1 text-xs font-semibold rounded-lg border transition' + (this._filterMine ? ' bg-indigo-500 text-white border-indigo-500' : ' border-gray-200 text-gray-500 hover:border-indigo-400 hover:text-indigo-500 hover:bg-indigo-50/50') + '">내 일정</button>' : '') +
+              '<button id="cal-prev" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition text-gray-400">' +
+                '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>' +
               '</button>' +
-              '<h2 class="text-xl font-bold text-gray-800">' + monthLabel + '</h2>' +
-              '<div class="flex items-center gap-1">' +
-                (isClubUser ? '<button id="cal-filter-mine" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition' + (this._filterMine ? ' bg-indigo-500 text-white border-indigo-500' : ' border-gray-200 text-gray-400 hover:border-indigo-300 hover:text-indigo-500') + '">내 일정</button>' : '') +
-                '<button id="cal-next" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition text-gray-500">' +
-                  '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
-                '</button>' +
-              '</div>' +
+              '<button id="cal-next" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition text-gray-400">' +
+                '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+              '</button>' +
             '</div>' +
             // 요일 헤더
             '<div class="calendar-grid mb-1">' +
@@ -193,12 +192,11 @@ const Calendar = {
           '</div>' +
           // 우측: 선택 날짜 이벤트 패널
           '<div class="lg:w-[380px] lg:flex-shrink-0">' +
-            '<div class="bg-white rounded-xl border border-gray-100 p-4">' +
-              '<div class="flex items-center justify-between mb-3">' +
-                '<h3 class="font-bold text-gray-800">' + this._formatDisplayDate(this._selectedDate) + '</h3>' +
-                '<div class="flex items-center gap-1.5">' +
-                  (isAdmin ? '<button id="cal-add-event" class="px-3 py-1.5 bg-indigo-500 text-white text-xs font-semibold rounded-lg hover:bg-indigo-600 transition">+ 일정 추가</button>' : '') +
-                '</div>' +
+            '<div class="cal-events-panel">' +
+              '<div class="flex items-center gap-2 mb-3">' +
+                '<h3 class="text-base font-bold text-gray-800">' + this._formatDisplayDate(this._selectedDate) + '</h3>' +
+                '<span class="text-xs text-gray-400 font-medium">' + dayEvents.length + '건</span>' +
+                (isAdmin ? '<button id="cal-add-event" class="ml-auto w-8 h-8 flex items-center justify-center rounded-lg bg-indigo-500 text-white hover:bg-indigo-600 transition shadow-sm"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></button>' : '') +
               '</div>' +
               '<div id="cal-events-list">' + eventsList + '</div>' +
             '</div>' +
@@ -263,7 +261,7 @@ const Calendar = {
         holidayLabel = '<span class="calendar-holiday-name">' + this._escapeHtml(holidayName) + '</span>';
       }
 
-      // 이벤트 도트 (색상 점으로 표시)
+      // 이벤트 도트 (색상 점)
       var labels = '';
       if (dayEvents.length > 0) {
         labels = '<div class="calendar-dots">';
@@ -567,21 +565,27 @@ const Calendar = {
         '</div>' +
       '</div>';
 
-      html += '<div class="p-4 rounded-xl ' + color.bg + cardExtra + myEventClass + ' mb-3" data-event-id="' + ev.id + '">' +
-                '<div class="flex items-start gap-3">' +
-                  '<div class="w-1 self-stretch rounded-full ' + color.dot + ' flex-shrink-0 mt-0.5"></div>' +
-                  '<div class="flex-1 min-w-0">' +
-                    '<div class="font-semibold text-sm ' + color.text + ' flex items-center gap-1.5">' +
+      // 시간/코트/호스트를 메타 행으로 조합
+      var metaItems = [];
+      if (this._formatTimeRange(ev)) metaItems.push('<span>' + (ev.date ? this._formatShortDate(ev.date) + ' ' : '') + this._formatTimeRange(ev) + '</span>');
+      else if (ev.date) metaItems.push('<span>' + this._formatShortDate(ev.date) + '</span>');
+      if (ev.courts && ev.courts.length > 0) metaItems.push('<span>' + this._escapeHtml(ev.courts.map(function(c) { var b = ev.courtBookers && ev.courtBookers[c]; return c + (b ? '(' + b + ')' : ''); }).join(', ')) + '</span>');
+      if (ev.host) metaItems.push('<span>호스트: ' + this._escapeHtml(ev.host) + '</span>');
+      var metaHtml = metaItems.length > 0 ? '<div class="cal-card-meta">' + metaItems.join('<span class="cal-meta-dot"></span>') + '</div>' : '';
+
+      html += '<div class="cal-event-card ' + color.bg + cardExtra + myEventClass + '" data-event-id="' + ev.id + '">' +
+                '<div class="flex items-stretch gap-3">' +
+                  '<div class="w-1.5 rounded-full ' + color.dot + ' flex-shrink-0"></div>' +
+                  '<div class="flex-1 min-w-0 py-0.5">' +
+                    '<div class="flex items-center gap-1.5">' +
                       (isFull || isGenderFull ? '<span class="cal-closed-badge flex-shrink-0">(마감)</span>' : '') +
-                      '<span class="min-w-0 truncate">' + this._escapeHtml(ev.title) + '</span>' +
+                      '<span class="cal-card-title">' + this._escapeHtml(ev.title) + '</span>' +
                       (statusBadge ? '<span class="flex-shrink-0">' + statusBadge + '</span>' : '') +
                       actionBtns +
                     '</div>' +
-                    (this._formatTimeRange(ev) || ev.date ? '<div class="text-xs text-gray-500 mt-1 flex items-center gap-1.5"><svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/></svg><span>' + (ev.date ? this._formatShortDate(ev.date) + ' ' : '') + (this._formatTimeRange(ev) || '') + '</span></div>' : '') +
-                    (ev.description ? '<div class="text-xs text-gray-400 mt-1.5 italic">' + this._escapeHtml(ev.description) + '</div>' : '') +
-                    (ev.courts && ev.courts.length > 0 ? '<div class="text-xs text-gray-500 mt-1.5 flex items-center gap-1.5"><svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>' + this._escapeHtml(ev.courts.map(function(c) { var b = ev.courtBookers && ev.courtBookers[c]; return c + (b ? '(' + b + ')' : ''); }).join(', ')) + '</span></div>' : '') +
-                    (ev.host ? '<div class="text-xs text-gray-500 mt-1.5 flex items-center gap-1.5"><svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg><span>호스트: ' + this._escapeHtml(ev.host) + '</span></div>' : '') +
-                    (ev.createdBy ? '<div class="text-xs text-gray-400 mt-1.5">' + this._escapeHtml(ev.createdBy) + ' 등록</div>' : '') +
+                    metaHtml +
+                    (ev.description ? '<div class="text-xs text-gray-400 mt-1 italic leading-relaxed">' + this._escapeHtml(ev.description) + '</div>' : '') +
+                    (ev.createdBy ? '<div class="text-xs text-gray-400 mt-1">' + this._escapeHtml(ev.createdBy) + ' 등록</div>' : '') +
                     attendInfo +
                   '</div>' +
                 '</div>' +
@@ -598,6 +602,16 @@ const Calendar = {
   _bindEvents(container) {
     var self = this;
 
+    // 오늘 버튼
+    var todayBtn = document.getElementById('cal-today');
+    if (todayBtn) {
+      todayBtn.onclick = function() {
+        var now = new Date();
+        self._currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        self._selectedDate = self._formatDate(now);
+        self.render(self._container);
+      };
+    }
     // 이전/다음 월
     document.getElementById('cal-prev').onclick = function() {
       self._currentMonth.setMonth(self._currentMonth.getMonth() - 1);
@@ -1739,10 +1753,11 @@ const Calendar = {
     var dates = Object.keys(dateGroups).sort();
 
     var isOpen = this._upcomingExpanded;
-    var html = '<div class="bg-white rounded-xl border border-indigo-100 p-4 mb-4">' +
-      '<h3 id="upcoming-toggle" class="font-bold text-gray-800 flex items-center gap-1.5 cursor-pointer select-none hover:text-indigo-600 transition">' +
+    var html = '<div class="cal-upcoming-section mb-5">' +
+      '<h3 id="upcoming-toggle" class="cal-upcoming-header">' +
         '<svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>' +
-        '다가오는 일정 <span class="text-xs font-normal text-gray-400 ml-1">' + upcoming.length + '건</span>' +
+        '<span class="font-bold text-gray-800">다가오는 일정</span>' +
+        '<span class="cal-upcoming-count">' + upcoming.length + '</span>' +
         '<svg class="w-4 h-4 ml-auto text-gray-400 transition-transform' + (isOpen ? ' rotate-180' : '') + '" id="upcoming-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>' +
       '</h3>' +
       '<div id="upcoming-scroll" class="' + (isOpen ? '' : 'hidden') + ' mt-3">';

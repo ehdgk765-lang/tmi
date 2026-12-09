@@ -1,8 +1,13 @@
 /* style.css - 커스텀 스타일 */
 
-/* 기본 폰트 */
+/* 기본 폰트 — iOS/Android 통일 */
 body {
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* 토스트 알림 */
@@ -68,10 +73,32 @@ html.dark #offline-banner {
   border-bottom-color: #92400e;
 }
 
-/* 기본 설정 */
+/* 기본 설정 — iOS/Android 렌더링 통일 */
 * {
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* iOS 폼 요소 네이티브 스타일 완전 리셋 */
+button, input, select, textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+/* border-radius 복원 (리셋 후 앱 디자인대로 재적용) */
+button { border-radius: 8px; cursor: pointer; }
+input, textarea { border-radius: 8px; }
+select { border-radius: 8px; }
+/* iOS input/textarea 내부 그림자 제거 */
+input, textarea {
+  -webkit-appearance: none;
+  background-clip: padding-box;
 }
 
 :root {
@@ -192,6 +219,12 @@ html.dark select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
 
+/* iOS Safari 고정 요소 렌더링 보정 */
+header, .bottom-nav {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
 /* safe-area 대응 (노치 폰) */
 
 header {
@@ -212,15 +245,9 @@ header {
   border-top: 1px solid rgba(229, 231, 235, 0.6);
   display: flex;
   justify-content: space-around;
-  padding-bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   box-shadow: none;
   touch-action: manipulation;
-}
-/* PWA 독립실행 모드에서만 safe-area 패딩 적용 */
-@media (display-mode: standalone) {
-  .bottom-nav {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
 }
 .bottom-nav-item {
   flex: 1;
@@ -283,35 +310,38 @@ header {
 /* 캘린더 */
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
   touch-action: pan-y;
+  width: 100%;
 }
 .calendar-dates {
-  grid-auto-rows: 1fr;
+  grid-auto-rows: minmax(60px, auto);
 }
 .calendar-weekday {
   text-align: center;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: #9ca3af;
-  padding: 6px 0;
+  padding: 8px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .calendar-day {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 3px 1px 2px;
-  border-radius: 10px;
+  padding: 4px 1px 3px;
+  border-radius: 12px;
   cursor: pointer;
   transition: background-color 0.15s;
-  min-height: 56px;
+  min-height: 60px;
   overflow: hidden;
   touch-action: pan-y;
 }
 .calendar-day:hover {
-  background-color: #f3f4f6;
+  background-color: #f8f9fa;
 }
 .calendar-day.empty {
   cursor: default;
@@ -320,10 +350,17 @@ header {
   background-color: transparent;
 }
 .calendar-day .day-number {
-  font-size: 12px;
-  font-weight: 600;
-  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4b5563;
   line-height: 1;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s;
 }
 .calendar-day.sunday .day-number {
   color: #ef4444;
@@ -346,33 +383,24 @@ header {
   width: 100%;
   padding: 0 1px;
 }
-.calendar-day.today {
-  background-color: #eef2ff;
-}
 .calendar-day.today .day-number {
   background-color: #574ee6;
-  color: white;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 13px;
 }
 .calendar-day.selected {
+  background-color: #eef2ff;
+}
+.calendar-day.selected .day-number {
   background-color: #e0e7ff;
-  box-shadow: inset 0 0 0 2px #574ee6;
+  font-weight: 700;
+  color: #574ee6;
 }
-.calendar-dots {
-  display: flex;
-  gap: 3px;
-  margin-top: 4px;
-}
-.calendar-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
+.calendar-day.today.selected .day-number {
+  background-color: #574ee6;
+  color: #fff !important;
+  box-shadow: 0 0 0 2px #c7d2fe;
 }
 .calendar-dots {
   display: flex;
@@ -393,6 +421,74 @@ header {
   line-height: 6px;
   color: #9ca3af;
   font-weight: 700;
+}
+
+/* 이벤트 카드 */
+.cal-event-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  transition: box-shadow 0.15s;
+  /* iOS flex 렌더링 보정 */
+  -webkit-transform: translateZ(0);
+  min-width: 0;
+  overflow: hidden;
+  word-break: break-word;
+}
+.cal-event-card:last-child {
+  margin-bottom: 0;
+}
+.cal-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.dark .cal-card-title {
+  color: #e2e8f0;
+}
+.cal-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+html.dark .cal-card-meta {
+  color: #94a3b8;
+}
+.cal-meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d1d5db;
+  flex-shrink: 0;
+}
+html.dark .cal-meta-dot {
+  background: #475569;
+}
+
+/* 이벤트 패널 */
+.cal-events-panel {
+  padding: 16px 0 0;
+}
+@media (min-width: 1024px) {
+  .cal-events-panel {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
+    padding: 16px;
+  }
+  html.dark .cal-events-panel {
+    background: #1e293b;
+    border-color: #334155;
+  }
 }
 
 /* 캘린더 참석자 이름 */
@@ -768,6 +864,44 @@ html.dark .custom-modal-box .text-indigo-500 {
   animation: event-highlight-pulse 1s ease-in-out 3;
 }
 
+/* 다가오는 일정 섹션 */
+.cal-upcoming-section {
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f4ff 100%);
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 1px solid #e0e7ff;
+}
+html.dark .cal-upcoming-section {
+  background: linear-gradient(135deg, rgba(87,78,230,0.08) 0%, rgba(87,78,230,0.04) 100%);
+  border-color: rgba(87,78,230,0.15);
+}
+.cal-upcoming-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cal-upcoming-header:hover span.font-bold {
+  color: #574ee6;
+}
+html.dark .cal-upcoming-header span.font-bold {
+  color: #e2e8f0;
+}
+html.dark .cal-upcoming-header:hover span.font-bold {
+  color: #a5b4fc;
+}
+.cal-upcoming-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: #574ee6;
+  border-radius: 10px;
+  padding: 1px 7px;
+  line-height: 16px;
+}
+
 /* 탭 전환 방향별 애니메이션 */
 #main-content.slide-right > * {
   animation: slideInRight 0.25s ease-out;
@@ -994,9 +1128,12 @@ html.dark .custom-modal-box .text-indigo-500 {
   .cb-player-picker .cb-inner {
     margin: 0;
     padding: 16px !important;
+    padding-bottom: 16px !important;
     padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    /* iOS 모달 내부 스크롤 보정 */
+    -webkit-transform: translateZ(0);
   }
 
   /* 모달 max-width 안전 마진 - 320px 기기 대응 */
@@ -1547,6 +1684,22 @@ html.dark .calendar-day.holiday .day-number {
 html.dark .calendar-holiday-name {
   color: #f87171;
 }
+html.dark .calendar-day.today .day-number {
+  background-color: #574ee6;
+  color: #fff !important;
+}
+html.dark .calendar-day.selected {
+  background-color: rgba(87, 78, 230, 0.1);
+}
+html.dark .calendar-day.selected .day-number {
+  background-color: rgba(87, 78, 230, 0.2);
+  color: #a5b4fc;
+}
+html.dark .calendar-day.today.selected .day-number {
+  background-color: #574ee6;
+  color: #fff !important;
+  box-shadow: 0 0 0 2px rgba(87, 78, 230, 0.3);
+}
 html.dark .cal-memo-section {
   border-top-color: #334155;
 }
@@ -1584,21 +1737,10 @@ html.dark .cal-memo-section.has-memos {
   border-top-color: #1e3a5f;
 }
 html.dark .calendar-day:hover {
-  background-color: #334155;
+  background-color: rgba(255,255,255,0.04);
 }
 html.dark .cal-closed-badge {
   color: #f87171;
-}
-html.dark .calendar-day.today {
-  background-color: rgba(87, 78, 230, 0.12);
-}
-html.dark .calendar-day.today .day-number {
-  background-color: #574ee6;
-  color: white;
-}
-html.dark .calendar-day.selected {
-  background-color: rgba(87, 78, 230, 0.08);
-  box-shadow: inset 0 0 0 2px #574ee6;
 }
 html.dark #cal-modal > div:not(:first-child) {
   background-color: #1e293b !important;
@@ -2344,10 +2486,6 @@ label:has(input[type="radio"]:not(.sr-only)) {
 .calendar-holiday-name {
   font-size: 9px;
   line-height: 11px;
-}
-.calendar-label {
-  font-size: 10px;
-  line-height: 14px;
 }
 
 /* 하단 네비 320px 대응 */
