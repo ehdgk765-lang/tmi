@@ -374,55 +374,25 @@ header {
   height: 5px;
   border-radius: 50%;
 }
-.calendar-labels {
+.calendar-dots {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin-top: 2px;
-  width: 100%;
-  padding: 0 1px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 4px;
+  padding: 0 2px;
 }
-.calendar-label {
-  font-size: 9px;
-  line-height: 13px;
-  border-radius: 3px;
-  padding: 0 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #fff;
-  font-weight: 600;
-  position: relative;
-}
-.cal-stl-dot {
-  position: absolute;
-  right: 1px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 4px;
+.calendar-dot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.2);
+  flex-shrink: 0;
 }
-.calendar-label.bg-yellow-500 {
-  color: #713f12;
-}
-.calendar-label.bg-orange-400 {
-  color: #7c2d12;
-}
-.calendar-label.bg-pink-400 {
-  color: #fff;
-}
-.calendar-label.bg-teal-500 {
-  color: #fff;
-}
-.calendar-label-more {
+.calendar-dot-more {
   font-size: 9px;
-  line-height: 13px;
+  line-height: 6px;
   color: #9ca3af;
-  text-align: center;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* 캘린더 참석자 이름 */
@@ -439,6 +409,74 @@ header {
 .cal-participant-name {
   font-size: 12px;
   line-height: 16px;
+}
+
+/* 오버플로 메뉴 */
+.cal-overflow-wrap {
+  position: relative;
+}
+.cal-overflow-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 50;
+  min-width: 140px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  padding: 4px 0;
+  animation: fadeIn 0.15s ease-out;
+}
+.cal-overflow-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s;
+}
+.cal-overflow-item:hover {
+  background: #f3f4f6;
+}
+.cal-overflow-item.text-red-500 {
+  color: #ef4444;
+}
+.cal-overflow-item.text-red-500:hover {
+  background: #fef2f2;
+}
+.cal-overflow-item.text-orange-500 {
+  color: #f97316;
+}
+.cal-overflow-item.text-orange-500:hover {
+  background: #fff7ed;
+}
+.cal-overflow-item.text-indigo-500 {
+  color: #6366f1;
+}
+html.dark .cal-overflow-menu {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+html.dark .cal-overflow-item {
+  color: #d1d5db;
+}
+html.dark .cal-overflow-item:hover {
+  background: #334155;
+}
+html.dark .cal-overflow-item.text-red-500:hover {
+  background: #450a0a;
+}
+html.dark .cal-overflow-item.text-orange-500:hover {
+  background: #431407;
 }
 
 /* 메모 영역 */

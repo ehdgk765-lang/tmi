@@ -263,18 +263,17 @@ const Calendar = {
         holidayLabel = '<span class="calendar-holiday-name">' + this._escapeHtml(holidayName) + '</span>';
       }
 
-      // 이벤트 라벨 (제목 표시)
+      // 이벤트 도트 (색상 점으로 표시)
       var labels = '';
       if (dayEvents.length > 0) {
-        labels = '<div class="calendar-labels">';
-        var maxLabels = Math.min(dayEvents.length, 3);
-        for (var j = 0; j < maxLabels; j++) {
+        labels = '<div class="calendar-dots">';
+        var maxDots = Math.min(dayEvents.length, 4);
+        for (var j = 0; j < maxDots; j++) {
           var color = this._getColor(dayEvents[j].color);
-          var stlMark = dayEvents[j].settlement ? '<span class="cal-stl-dot"></span>' : '';
-          labels += '<div class="calendar-label ' + color.dot + '">' + this._escapeHtml(dayEvents[j].title) + stlMark + '</div>';
+          labels += '<span class="calendar-dot ' + color.dot + '"></span>';
         }
-        if (dayEvents.length > 3) {
-          labels += '<div class="calendar-label-more">+' + (dayEvents.length - 3) + '</div>';
+        if (dayEvents.length > 4) {
+          labels += '<span class="calendar-dot-more">+' + (dayEvents.length - 4) + '</span>';
         }
         labels += '</div>';
       }
@@ -476,7 +475,7 @@ const Calendar = {
       }
       var myEventClass = (isAttending || isWaiting) ? ' cal-my-event' : '';
 
-      // 액션 버튼 HTML 생성 (제목 줄에 포함)
+      // 오버플로 메뉴 (⋮ 버튼 → 드롭다운)
       var actionBtns = (function() {
         var isRegular = Storage.isRegularEvent(ev);
         var isCreator = memberName && ev.createdBy === memberName;
@@ -488,34 +487,19 @@ const Calendar = {
         var hasSettlement = !!ev.settlement;
         var showShare = isClub;
         if (!canEditThis && !canDeleteThis && !canBracket && !canSettlement && !showShare) return '';
-        return '<div class="flex gap-0.5 flex-shrink-0 ml-auto">' +
-          (showShare ?
-            '<button class="cal-share-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/60 transition text-gray-400 hover:text-indigo-500" data-id="' + ev.id + '" title="공유">' +
-              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>' +
-            '</button>' : '') +
-          (canBracket ?
-            '<button class="cal-bracket-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-indigo-100 transition text-gray-400 hover:text-indigo-600" data-id="' + ev.id + '" title="대진표 생성">' +
-              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 6v12M16 6v12"/></svg>' +
-            '</button>' : '') +
-          (canSettlement ?
-            '<button class="cal-settlement-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-indigo-100 transition ' + (hasSettlement ? 'text-indigo-500' : 'text-gray-400') + ' hover:text-indigo-600" data-id="' + ev.id + '" title="정산서">' +
-              '<svg class="w-3.5 h-3.5" fill="' + (hasSettlement ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>' +
-            '</button>' : '') +
-          (canEditThis ?
-            '<button class="cal-transfer-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-orange-100 transition text-gray-400 hover:text-orange-500" data-id="' + ev.id + '" title="양도">' +
-              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>' +
-            '</button>' +
-            '<button class="cal-cancelev-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-200 transition text-gray-400 hover:text-gray-600" data-id="' + ev.id + '" title="취소">' +
-              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>' +
-            '</button>' : '') +
-          (canEditThis ?
-            '<button class="cal-edit-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/60 transition text-gray-400" data-id="' + ev.id + '" title="수정">' +
-              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>' +
-            '</button>' : '') +
-          (canDeleteThis ?
-            '<button class="cal-delete-btn w-7 h-7 flex items-center justify-center rounded-lg hover:bg-red-100 transition text-gray-400 hover:text-red-500" data-id="' + ev.id + '" title="삭제">' +
-              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
-            '</button>' : '') +
+        var items = [];
+        if (showShare) items.push('<button class="cal-share-btn cal-overflow-item" data-id="' + ev.id + '"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>공유</button>');
+        if (canBracket) items.push('<button class="cal-bracket-btn cal-overflow-item" data-id="' + ev.id + '"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 6v12M16 6v12"/></svg>대진표</button>');
+        if (canSettlement) items.push('<button class="cal-settlement-btn cal-overflow-item' + (hasSettlement ? ' text-indigo-500' : '') + '" data-id="' + ev.id + '"><svg class="w-4 h-4" fill="' + (hasSettlement ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>정산서</button>');
+        if (canEditThis) items.push('<button class="cal-transfer-btn cal-overflow-item" data-id="' + ev.id + '"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>양도</button>');
+        if (canEditThis) items.push('<button class="cal-edit-btn cal-overflow-item" data-id="' + ev.id + '"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>수정</button>');
+        if (canEditThis) items.push('<button class="cal-cancelev-btn cal-overflow-item text-orange-500" data-id="' + ev.id + '"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>취소</button>');
+        if (canDeleteThis) items.push('<button class="cal-delete-btn cal-overflow-item text-red-500" data-id="' + ev.id + '"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>삭제</button>');
+        return '<div class="cal-overflow-wrap flex-shrink-0 ml-auto relative">' +
+          '<button class="cal-overflow-toggle w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/60 transition text-gray-400" data-id="' + ev.id + '">' +
+            '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg>' +
+          '</button>' +
+          '<div class="cal-overflow-menu hidden" data-id="' + ev.id + '">' + items.join('') + '</div>' +
         '</div>';
       })();
 
@@ -631,6 +615,13 @@ const Calendar = {
       dayEl.onclick = function() {
         self._selectedDate = this.dataset.date;
         self.render(self._container);
+        // 모바일: 이벤트 목록으로 자동 스크롤
+        if (window.innerWidth < 1024) {
+          requestAnimationFrame(function() {
+            var el = document.getElementById('cal-events-list');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
       };
     });
 
@@ -673,6 +664,32 @@ const Calendar = {
         self._currentMonth = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, 1);
         self.render(self._container);
       };
+    });
+
+    // 오버플로 메뉴 토글
+    container.querySelectorAll('.cal-overflow-toggle').forEach(function(btn) {
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        var menu = this.nextElementSibling;
+        var wasOpen = !menu.classList.contains('hidden');
+        // 다른 열린 메뉴 모두 닫기
+        container.querySelectorAll('.cal-overflow-menu').forEach(function(m) { m.classList.add('hidden'); });
+        if (!wasOpen) menu.classList.remove('hidden');
+      };
+    });
+    // 메뉴 외부 클릭 시 닫기
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.cal-overflow-wrap')) {
+        container.querySelectorAll('.cal-overflow-menu').forEach(function(m) { m.classList.add('hidden'); });
+      }
+    });
+    // 메뉴 항목 클릭 시 메뉴 닫기
+    container.querySelectorAll('.cal-overflow-item').forEach(function(item) {
+      var origClick = item.onclick;
+      item.addEventListener('click', function() {
+        var menu = this.closest('.cal-overflow-menu');
+        if (menu) menu.classList.add('hidden');
+      });
     });
 
     // 수정 버튼
