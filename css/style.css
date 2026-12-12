@@ -937,6 +937,55 @@ html.dark .cal-upcoming-header:hover span.font-bold {
   gap: 8px;
 }
 
+/* 라운드 라벨 */
+.round-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #6366f1;
+  background: #eef2ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 6px;
+  padding: 2px 10px;
+  line-height: 20px;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+html.dark .round-label {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+.round-label-next {
+  color: #a5b4fc;
+  background: #f5f3ff;
+  border-color: #ede9fe;
+  border-style: dashed;
+}
+html.dark .round-label-next {
+  color: #7c82b8;
+  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(99, 102, 241, 0.1);
+}
+
+/* 매치 카드 코트 번호 뱃지 */
+.court-num-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #0d9488;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 6px;
+  padding: 1px 6px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+html.dark .court-num-badge {
+  color: #5eead4;
+  background: rgba(13, 148, 136, 0.1);
+  border-color: rgba(94, 234, 212, 0.2);
+}
+
 .schedule-match-card {
   min-height: 80px;
 }

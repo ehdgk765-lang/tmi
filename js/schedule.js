@@ -790,9 +790,9 @@ const Schedule = {
       }
     }
 
-    // 승점 계산: 승=3, 무=1, 패=0
+    // 승점 계산: 승=2, 무=1, 패=0
     Object.values(stats).forEach(s => {
-      s.matchPoints = s.wins * 3 + s.draws * 1;
+      s.matchPoints = s.wins * 2 + s.draws * 1;
     });
 
     // 현재 멤버 목록 + 게스트 포함
@@ -848,7 +848,7 @@ const Schedule = {
     }
 
     Object.values(stats).forEach(s => {
-      s.matchPoints = s.wins * 3 + s.draws * 1;
+      s.matchPoints = s.wins * 2 + s.draws * 1;
     });
 
     return Object.values(stats).sort((a, b) => b.scorePoints - a.scorePoints || b.matchPoints - a.matchPoints || b.wins - a.wins || b.games - a.games);
@@ -972,13 +972,13 @@ const Schedule = {
                     const c = ci + 1;
                     const items = courtMap[c];
                     return `<div>
-                      <div class="text-xs font-semibold text-gray-500 mb-1 pl-1">코트 ${c}</div>
+                      <div class="text-xs font-semibold text-gray-500 mb-1 pl-1">코트 ${Results.escapeHtml(this._getCourtLabel(c))}</div>
                       ${items.length > 0
                         ? `<div class="space-y-2">
                             ${items.map(item => this.renderMatchCard(item.match, si, item.mi)).join('')}
                             <button type="button" class="slot-add-extra-btn w-full py-1.5 border-2 border-dashed border-gray-200 rounded-xl text-xs text-gray-400 hover:border-indigo-400 hover:text-indigo-600 hover:bg-indigo-50/50 transition flex items-center justify-center gap-1" data-slot-idx="${si}" data-court="${c}" style="display:none">
                               <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                              코트${c}
+                              코트${Results.escapeHtml(this._getCourtLabel(c))}
                             </button>
                           </div>`
                         : `<button type="button" class="slot-add-match-btn w-full py-2.5 border-2 border-dashed border-gray-200 rounded-xl text-sm text-gray-400 hover:border-indigo-400 hover:text-indigo-600 hover:bg-indigo-50/50 transition flex items-center justify-center gap-1" data-slot-idx="${si}" data-court="${c}" style="display:none">
@@ -1370,13 +1370,33 @@ const Schedule = {
         };
       });
 
-      // 코트별 대진 추가 버튼 (커스텀 모드)
-      container.querySelectorAll('.court-add-match-btn').forEach(btn => {
+      // 코트별·라운드별 대진 추가 버튼 (커스텀 모드)
+      container.querySelectorAll('.court-round-add-btn').forEach(btn => {
         btn.onclick = () => {
           const court = parseInt(btn.dataset.court);
-          this.showAddMatchModal(container, tournament, court);
+          const round = parseInt(btn.dataset.round);
+          this.showAddMatchModal(container, tournament, court, undefined, round);
         };
       });
+
+      // 코트 이름 수정 (관리자 전용)
+      if (this._canEdit) {
+        container.querySelectorAll('.court-header-label').forEach(el => {
+          el.onclick = () => {
+            const c = parseInt(el.dataset.court);
+            const currentLabel = tournament.courtNames?.[c - 1] || String(c);
+            const newLabel = prompt(`코트 ${c} 번호(이름)를 입력하세요`, currentLabel);
+            if (newLabel !== null && newLabel.trim()) {
+              if (!tournament.courtNames) {
+                tournament.courtNames = Array.from({length: tournament.courts}, (_, i) => String(i + 1));
+              }
+              tournament.courtNames[c - 1] = newLabel.trim();
+              Storage.saveTournamentDirect(tournament);
+              this.render(container, tournament);
+            }
+          };
+        });
+      }
 
       // 대진표 이름 수정
       const titleEl = container.querySelector('#schedule-title');
@@ -1959,23 +1979,30 @@ const Schedule = {
       return teams.join(' / ');
     };
 
-    // ─ 커스텀 대진표: 단일 슬롯 → 코트별 가상 행으로 변환 ─
+    // ─ 커스텀 대진표: 단일 슬롯 → 라운드별 가상 행으로 변환 ─
     if (isCustom && slots.length === 1) {
       const allMatches = slots[0].matches || [];
-      const perCourt = {};
-      for (let c = 1; c <= courtCount; c++) perCourt[c] = [];
+      // round 자동 할당 (round 없는 매치 하위호환)
+      const _courtExpRounds = {};
+      for (let c = 1; c <= courtCount; c++) _courtExpRounds[c] = new Set();
+      allMatches.forEach(m => { if (m.round) { const c = m.court || 1; if (!_courtExpRounds[c]) _courtExpRounds[c] = new Set(); _courtExpRounds[c].add(m.round); } });
+      allMatches.forEach(m => { if (!m.round) { const c = m.court || 1; if (!_courtExpRounds[c]) _courtExpRounds[c] = new Set(); let r = 1; while (_courtExpRounds[c].has(r)) r++; m.round = r; _courtExpRounds[c].add(r); } });
+      // 라운드별 그룹핑
+      const roundMap = {};
+      let maxRnd = 0;
       allMatches.forEach(m => {
-        const c = m.court || 1;
-        if (perCourt[c]) perCourt[c].push(m);
+        const r = m.round;
+        if (!roundMap[r]) roundMap[r] = {};
+        roundMap[r][m.court || 1] = m;
+        if (r > maxRnd) maxRnd = r;
       });
-      const maxMatches = Math.max(0, ...Object.values(perCourt).map(a => a.length));
       const virtualSlots = [];
-      for (let r = 0; r < maxMatches; r++) {
+      for (let r = 1; r <= maxRnd; r++) {
         const matches = [];
         for (let c = 1; c <= courtCount; c++) {
-          if (perCourt[c][r]) matches.push(perCourt[c][r]);
+          if (roundMap[r] && roundMap[r][c]) matches.push(roundMap[r][c]);
         }
-        virtualSlots.push({ time: `${r + 1}경기`, matches });
+        virtualSlots.push({ time: `${r}R`, matches });
       }
       slots = virtualSlots;
     }
@@ -2225,7 +2252,8 @@ const Schedule = {
       ctx.font = `bold 14px ${FONT}`;
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
-      ctx.fillText(`코트 ${ci + 1}`, colX + courtColW / 2, tblY + tblHeaderH / 2);
+      const _cLabel = tournament.courtNames?.[ci] || String(ci + 1);
+      ctx.fillText(`코트 ${_cLabel}`, colX + courtColW / 2, tblY + tblHeaderH / 2);
     }
     // 오른쪽 정보 열 헤더
     const rightColX = tblX + tblW - rightInfoW;
@@ -2557,38 +2585,99 @@ const Schedule = {
       data-name="${Results.escapeHtml(name)}">${Results.escapeHtml(name)}${genderHtml}${guestHtml}</span>`;
   },
 
-  // 커스텀 대진표: 코트별 세로 레이아웃
+  // 커스텀 대진표: 코트별 세로 레이아웃 (라운드 구분 표시)
   _renderCourtLayout(tournament) {
     const allMatches = tournament.timeSlots[0]?.matches || [];
     const courtCount = tournament.courts;
-    const courtMatches = {};
-    for (let c = 1; c <= courtCount; c++) courtMatches[c] = [];
-    allMatches.forEach((m, mi) => {
-      const c = m.court || 1;
-      if (!courtMatches[c]) courtMatches[c] = [];
-      courtMatches[c].push({ match: m, mi });
+
+    // 1) 명시적 round가 있는 매치의 라운드 수집 (코트별)
+    const courtExplicitRounds = {};
+    for (let c = 1; c <= courtCount; c++) courtExplicitRounds[c] = new Set();
+    allMatches.forEach(m => {
+      if (m.round) {
+        const c = m.court || 1;
+        if (!courtExplicitRounds[c]) courtExplicitRounds[c] = new Set();
+        courtExplicitRounds[c].add(m.round);
+      }
     });
 
+    // 2) round 없는 매치에 자동 할당 (기존 데이터 하위호환)
+    allMatches.forEach(m => {
+      if (!m.round) {
+        const c = m.court || 1;
+        if (!courtExplicitRounds[c]) courtExplicitRounds[c] = new Set();
+        let r = 1;
+        while (courtExplicitRounds[c].has(r)) r++;
+        m.round = r;
+        courtExplicitRounds[c].add(r);
+      }
+    });
+
+    // 3) roundMap[round][court] = { match, mi } 구축
+    const roundMap = {};
+    let maxRound = 0;
+    allMatches.forEach((m, mi) => {
+      const c = m.court || 1;
+      const r = m.round;
+      if (!roundMap[r]) roundMap[r] = {};
+      roundMap[r][c] = { match: m, mi };
+      if (r > maxRound) maxRound = r;
+    });
+
+    // 항상 +1행을 추가로 표시 (다음 라운드 추가용)
+    const totalRows = maxRound + 1;
+
+    // 코트 헤더 행
     const gridCols = courtCount <= 1 ? 'grid-cols-1' : `grid-cols-2${courtCount > 2 ? ` sm:grid-cols-${Math.min(courtCount, 3)} lg:grid-cols-${courtCount}` : ''}`;
-    return `<div class="grid gap-3 ${gridCols}">
+    const _canEdit = this._canEdit || false;
+    let courtHeaders = `<div class="grid gap-3 ${gridCols} mb-2">
       ${Array.from({length: courtCount}, (_, i) => {
         const c = i + 1;
-        const matches = courtMatches[c];
-        return `<div>
-          <div class="flex items-center gap-2 mb-2">
-            <span class="text-sm font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-full">코트 ${c}</span>
-            <div class="flex-1 border-t border-gray-200"></div>
-          </div>
-          <div class="space-y-2">
-            ${matches.map(({ match, mi }) => this.renderMatchCard(match, 0, mi)).join('')}
-            <button type="button" class="court-add-match-btn w-full py-2.5 border-2 border-dashed border-gray-200 rounded-xl text-sm text-gray-400 hover:border-indigo-400 hover:text-indigo-600 hover:bg-indigo-50/50 transition flex items-center justify-center gap-1" data-court="${c}">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-              대진 추가
-            </button>
-          </div>
+        const label = this._getCourtLabel(c);
+        return `<div class="flex items-center gap-2">
+          <span class="court-header-label text-sm font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-full${_canEdit ? ' cursor-pointer hover:bg-indigo-100 hover:text-indigo-700 transition' : ''}" data-court="${c}">코트 ${Results.escapeHtml(label)}${_canEdit ? ' <svg class="w-3 h-3 inline-block opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>' : ''}</span>
+          <div class="flex-1 border-t border-gray-200"></div>
         </div>`;
       }).join('')}
     </div>`;
+
+    // 라운드별 행 렌더링
+    let roundsHtml = '';
+    for (let r = 1; r <= totalRows; r++) {
+      const isExtraRow = r > maxRound;
+      // 라운드 구분 라벨
+      roundsHtml += `<div class="flex items-center gap-2 ${r > 1 ? 'mt-3' : ''} mb-2">
+        <span class="round-label${isExtraRow ? ' round-label-next' : ''}">${r}R</span>
+        <div class="flex-1 border-t border-dashed border-gray-200"></div>
+      </div>`;
+      // 해당 라운드의 코트별 매치 그리드
+      roundsHtml += `<div class="grid gap-3 ${gridCols}">
+        ${Array.from({length: courtCount}, (_, i) => {
+          const c = i + 1;
+          const entry = roundMap[r] && roundMap[r][c];
+          if (entry) {
+            return `<div>${this.renderMatchCard(entry.match, 0, entry.mi)}</div>`;
+          }
+          // 빈 셀 → "+" 추가 버튼
+          return `<div>
+            <button type="button" class="court-round-add-btn w-full py-3 border-2 border-dashed border-gray-200 rounded-xl text-gray-300 hover:border-indigo-400 hover:text-indigo-500 hover:bg-indigo-50/30 transition flex items-center justify-center" data-court="${c}" data-round="${r}">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            </button>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+
+    return courtHeaders + roundsHtml;
+  },
+
+  // 코트 라벨 반환 (커스텀 이름 or 기본 번호)
+  _getCourtLabel(courtNum) {
+    const t = this._tournament;
+    if (t?.courtNames && t.courtNames[courtNum - 1]) {
+      return t.courtNames[courtNum - 1];
+    }
+    return String(courtNum);
   },
 
   // 매치에 멤버 본인 이름이 포함되어 있는지 확인
@@ -2660,15 +2749,25 @@ const Schedule = {
     const myMatchClass = isMember && isMyMatch ? 'my-match' : '';
     const myBorderColor = isMember && isMyMatch ? 'border-indigo-400 ring-2 ring-indigo-200' : borderColor;
 
+    // 코트 뱃지 (모바일에서 그리드 줄바꿈 시 코트 식별용)
+    const courtNum = match.court;
+    const courtLabel = courtNum ? this._getCourtLabel(courtNum) : '';
+    const courtBadgeHtml = courtLabel ? `<span class="court-num-badge">코트${Results.escapeHtml(courtLabel)}</span>` : '';
+
+    // 상단 뱃지 행 (코트 + 경기종류)
+    const hasTopBadge = courtBadgeHtml || cfg;
+    const topBadgesHtml = hasTopBadge ? `<div class="flex items-center gap-1.5 mb-2 pr-5">
+      ${courtBadgeHtml}
+      ${cfg ? `<span class="change-gametype-btn text-xs px-2 py-0.5 rounded-full font-medium ${cfg.badgeClass} cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-indigo-400 transition" data-match-id="${match.id}">${cfg.label}</span>` : ''}
+    </div>` : '';
+
     return `
       <div class="schedule-match-card ${myMatchClass} relative bg-white border ${myBorderColor} rounded-xl p-3 cursor-pointer hover:shadow-md transition"
            ${_canEdit ? 'draggable="true"' : ''} data-match-id="${match.id}" data-slot-idx="${slotIdx}" data-match-idx="${matchIdx}" data-my-match="${isMember && isMyMatch}">
         <button type="button" class="delete-match-btn absolute -top-2 -right-2 w-6 h-6 flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-400 hover:bg-red-50 hover:border-red-300 hover:text-red-500 shadow-sm transition z-10" data-slot-idx="${slotIdx}" data-match-idx="${matchIdx}">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
-        ${cfg ? `<div class="flex items-center mb-2 pr-5">
-          <span class="change-gametype-btn text-xs px-2 py-0.5 rounded-full font-medium ${cfg.badgeClass} cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-indigo-400 transition" data-match-id="${match.id}">${cfg.label}</span>
-        </div>` : ''}
+        ${topBadgesHtml}
         <div class="space-y-0.5">
           <div class="${t1Bg} ${t1Border} rounded-lg px-2 ${t1TeamName ? 'pt-1.5 pb-2' : 'py-2'}">
             ${t1TeamName ? `<div class="text-center mb-1"><span class="inline-block text-[10px] leading-tight px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-200 font-medium">${t1TeamName}</span></div>` : ''}
@@ -2694,7 +2793,7 @@ const Schedule = {
   },
 
   // 커스텀 대진 추가 모달
-  showAddMatchModal(container, tournament, presetCourt, presetSlot) {
+  showAddMatchModal(container, tournament, presetCourt, presetSlot, presetRound) {
     const existing = document.querySelector('.add-match-modal');
     if (existing) existing.remove();
 
@@ -2744,7 +2843,7 @@ const Schedule = {
               ? `<div class="flex items-center gap-2 text-sm text-gray-600">
                   <span class="font-medium bg-gray-100 px-3 py-1.5 rounded-lg">${tournament.timeSlots[selectedSlot].time}</span>
                   <span>·</span>
-                  <span class="font-medium">코트 ${selectedCourt}번</span>
+                  <span class="font-medium">코트 ${Results.escapeHtml(tournament.courtNames?.[selectedCourt - 1] || String(selectedCourt))}</span>
                   <input type="hidden" id="am-slot" value="${selectedSlot}">
                 </div>`
               : `<div class="grid grid-cols-2 gap-3">
@@ -2776,7 +2875,7 @@ const Schedule = {
                 ${Array.from({length: tournament.courts}, (_, i) => `
                   <label class="flex-1 cursor-pointer">
                     <input type="radio" name="am-court" value="${i + 1}" ${i + 1 === selectedCourt ? 'checked' : ''} class="sr-only peer">
-                    <div class="border-2 border-gray-200 rounded-xl py-2 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition text-sm font-medium">${i + 1}번</div>
+                    <div class="border-2 border-gray-200 rounded-xl py-2 text-center peer-checked:border-indigo-500 peer-checked:bg-indigo-50 transition text-sm font-medium">${Results.escapeHtml(tournament.courtNames?.[i] || String(i + 1))}번</div>
                   </label>
                 `).join('')}
               </div>
@@ -2892,6 +2991,7 @@ const Schedule = {
           winner: null,
         };
         if (gameType) newMatch.gameType = gameType;
+        if (presetRound) newMatch.round = presetRound;
         tournament.timeSlots[slotIdx].matches.push(newMatch);
         if (tournament.status === 'completed') {
           tournament.status = 'active';
